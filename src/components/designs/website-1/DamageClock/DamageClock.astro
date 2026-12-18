@@ -1,0 +1,125 @@
+---
+const stages = [
+  {
+    time: 'Minutes 1–15',
+    description: 'Water spreads across flooring, saturates baseboards, and seeps into subfloor seams and drywall edges.',
+  },
+  {
+    time: 'Hours 1–4',
+    description: 'Drywall swells and loses strength; hardwood floors cup; ceilings above a burst line begin to sag and risk collapsing.',
+  },
+  {
+    time: 'Hours 24–48',
+    description: 'Mold spores activate inside damp Georgia crawlspaces, wall cavities, and carpet pads—turning a plumbing job into mold remediation.',
+  },
+  {
+    time: 'Day 3+',
+    description: 'Structural wood warps, electrical wiring faces corrosion risk, and sewage backups create severe biohazard cleanup costs.',
+  },
+];
+---
+
+<section class="damage-clock" id="damage-clock" aria-labelledby="damage-clock-heading">
+  <div class="inner">
+    <header class="intro">
+      <h2 id="damage-clock-heading">The Emergency Water Damage Clock — Why Waiting Costs More</h2>
+      <p>In Atlanta’s humidity, standing water turns a simple pipe fix into a major restoration bill fast.</p>
+    </header>
+
+    <div class="clock-layout">
+      <div class="clock-panel">
+        <div class="clock-face">
+          <svg class="clock-svg" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+            <circle class="outer-ring" cx="150" cy="150" r="143" />
+            <circle class="track" cx="150" cy="150" r="126" />
+            <g transform="rotate(-90 150 150)"><circle class="progress" cx="150" cy="150" r="126" stroke-dasharray="792" /></g>
+          </svg>
+          <div class="clock-content">
+            <svg class="drop" viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2C10.4 8.2 4 14.1 4 20a10 10 0 0 0 20 0c0-5.9-6.4-11.8-10-18Z" /><path d="M9 21a5 5 0 0 0 5 5" stroke-linecap="round" /></svg>
+            <strong class="active-time" aria-live="polite">Minutes 1–15</strong>
+          </div>
+        </div>
+        <span class="clock-caption">What Happens Inside Your Home</span>
+      </div>
+
+      <ol class="phases">
+        {stages.map((stage, index) => <li class:list={['phase', { 'is-active': index === 0 }]} data-time={stage.time}>
+          <button class="phase-toggle" type="button" data-stage={index} aria-pressed={index === 0} aria-label={`Show ${stage.time} on the damage clock`}>
+            <span class="phase-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="phase-time">{stage.time}</span>
+            <span class="phase-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p>{stage.description}</p>
+        </li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.damage-clock');
+  if (section) {
+    const phases = [...section.querySelectorAll<HTMLElement>('.phase')];
+    const label = section.querySelector<HTMLElement>('.active-time');
+    const offsets = [594, 396, 198, 0];
+
+    phases.forEach((phase, index) => {
+      phase.querySelector('button')?.addEventListener('click', () => {
+        phases.forEach((item, itemIndex) => {
+          const active = itemIndex === index;
+          item.classList.toggle('is-active', active);
+          item.querySelector('button')?.setAttribute('aria-pressed', String(active));
+        });
+        if (label) label.textContent = phase.dataset.time ?? '';
+        section.style.setProperty('--offset', String(offsets[index]));
+      });
+    });
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      section.classList.add('will-animate');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add('is-visible');
+          observer.disconnect();
+        }
+      }, { threshold: 0.18 });
+      observer.observe(section);
+    }
+  }
+</script>
+
+<style>
+  .damage-clock{--offset:594;background:#19343e;color:#fff;font-family:'Segoe UI',Arial,sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:88px 0 96px}
+  .intro{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:8%;align-items:end;margin-bottom:60px}
+  h2{max-width:790px;margin:0;font-size:clamp(35px,3.7vw,51px);font-weight:650;line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+  .intro p{max-width:410px;margin:0 0 5px;color:#cfdddd;font-size:17px;line-height:1.65}
+  .clock-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(48px,7vw,100px);align-items:center}
+  .clock-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+  .clock-face{width:min(100%,330px);aspect-ratio:1;position:relative;display:grid;place-items:center}
+  .clock-svg{position:absolute;inset:0;width:100%;height:100%}
+  .outer-ring{stroke:#49626a;stroke-width:1;stroke-dasharray:2 9}
+  .track{stroke:#49626a;stroke-width:8}
+  .progress{stroke:#e9b675;stroke-width:8;stroke-linecap:round;stroke-dashoffset:var(--offset);transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)}
+  .will-animate:not(.is-visible) .progress{stroke-dashoffset:792}
+  .clock-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:17px;text-align:center}
+  .drop{width:31px;height:36px;color:#e9b675}
+  .active-time{max-width:225px;color:#fff;font:400 clamp(28px,2.9vw,38px)/1.15 Georgia,serif;letter-spacing:-.04em}
+  .clock-caption{margin-top:24px;color:#adc3c5;font-size:10px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+  .phases{list-style:none;margin:0;padding:0;border-top:1px solid #48636a}
+  .phase{padding:17px 21px 20px;border-bottom:1px solid #48636a;border-left:3px solid transparent;transition:background-color .3s ease,border-color .3s ease}
+  .phase:hover{background:#21404a}
+  .phase.is-active{background:#294851;border-left-color:#e9b675}
+  .phase-toggle{width:100%;display:flex;align-items:center;gap:15px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+  .phase-toggle:focus-visible{outline:2px solid #e9b675;outline-offset:5px}
+  .phase-index{color:#a4b8b9;font:600 15px Georgia,serif}
+  .phase.is-active .phase-index{color:#e9b675}
+  .phase-time{font:400 clamp(23px,2.15vw,29px)/1.2 Georgia,serif;letter-spacing:-.035em}
+  .phase-arrow{margin-left:auto;color:#e9b675;font-size:16px;opacity:.55;transition:opacity .25s ease,transform .25s ease}
+  .phase:hover .phase-arrow,.phase.is-active .phase-arrow{opacity:1;transform:translate(2px,-2px)}
+  .phase p{max-width:640px;margin:9px 0 0 32px;color:#c9d8d9;font-size:14px;line-height:1.6}
+  .phase.is-active p{color:#e1ebeb}
+  @media(max-width:900px){.inner{padding:70px 0 78px}.clock-layout{gap:30px}.clock-face{width:min(100%,280px)}.phase{padding:15px 15px 17px}.phase p{font-size:13px}}
+  @media(max-width:700px){.inner{width:calc(100% - 40px);padding:59px 0 68px}.intro{display:block;margin-bottom:35px}h2{font-size:clamp(33px,8vw,42px)}.intro p{max-width:650px;margin-top:19px;font-size:14px}.clock-layout{grid-template-columns:1fr;gap:37px}.clock-face{width:220px}.clock-content{gap:10px}.drop{width:25px;height:29px}.active-time{max-width:160px;font-size:27px}.clock-caption{margin-top:17px}.phase-time{font-size:23px}.phase p{font-size:13px}}
+  @media(prefers-reduced-motion:reduce){.progress,.phase,.phase-arrow{transition:none}.will-animate:not(.is-visible) .progress{stroke-dashoffset:var(--offset)}}
+</style>

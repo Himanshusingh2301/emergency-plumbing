@@ -1,0 +1,154 @@
+---
+interface PriceRange {
+  service: string;
+  range: string;
+  drivers: string;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  ranges?: PriceRange[];
+  phoneDisplay?: string;
+  phoneHref?: string;
+}
+
+const {
+  heading = 'Typical Metro Atlanta Emergency Plumbing Ranges',
+  intro = 'Emergency plumbing prices in Metro Atlanta vary by the hour of the day, how hard the pipe is to reach, and the parts required. Use these real Atlanta market ranges to know what to expect before you call:',
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+14040000000',
+  ranges = [
+    { service: 'Standard Hours Dispatch Fee', range: '$89 – $99', drivers: 'Often credited toward the repair if you approve the written quote.' },
+    { service: 'After-Hours, Weekend & Holiday Dispatch', range: '$150 – $300+', drivers: 'Overnight, weekend, or holiday call-outs; labor may carry an after-hours rate.' },
+    { service: 'Burst Pipe / Active Leak Repair', range: '$150 – $1,000+', drivers: 'Open crawlspace or basement pipe vs. cutting drywall or a concrete slab.' },
+    { service: 'Main Sewer Backup Clearing (Auger)', range: '$150 – $450+', drivers: 'Accessible outdoor cleanout vs. pulling a toilet to reach the main line.' },
+    { service: 'Hydro-Jetting (Main Sewer / Roots)', range: '$250 – $1,400', drivers: 'Branch line clearing vs. full main lateral scouring with root-cutting nozzles.' },
+    { service: 'Sewer Camera Inspection', range: '$175 – $600', drivers: 'Standard video check vs. HD recording with electronic depth locating.' },
+    { service: 'Emergency Water Heater Replacement', range: '$800 – $2,500+', drivers: 'Tank capacity (40–50 gal), unit type, code upgrades, and haul-away.' },
+    { service: 'Main Water Line Repair / Replacement', range: '$650–$1,000 repair / $2,200–$4,000+ replace', drivers: 'Depth in Georgia red clay, total linear footage, and yard restoration.' },
+  ],
+} = Astro.props;
+---
+
+<section class="pricing-ranges" aria-labelledby="pricing-ranges-heading">
+  <div class="inner">
+    <header class="intro">
+      <h2 id="pricing-ranges-heading">{heading}</h2>
+      <p>{intro}</p>
+    </header>
+
+    <div class="table-shell">
+      <div class="pricing-head" aria-hidden="true">
+        <span>Service or fee</span>
+        <span>Typical Atlanta range</span>
+        <span>What usually drives the range</span>
+      </div>
+      <div class="pricing-rows">
+        {ranges.map((item, index) => (
+          <article class="pricing-row" data-range-row={index}>
+            <div class="service-name"><span>{String(index + 1).padStart(2, '0')}</span><h3>{item.service}</h3></div>
+            <p class="price"><span>Typical range</span><strong>{item.range}</strong></p>
+            <p class="drivers"><span>Range drivers</span>{item.drivers}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <aside class="pricing-note">
+      <div class="note-mark" aria-hidden="true">i</div>
+      <div>
+        <p class="note-title">Important pricing note</p>
+        <p>These figures are typical Metro Atlanta market ranges, not a binding quote. Independent Georgia-licensed plumbing partners set their own rates.</p>
+      </div>
+      <a href={phoneHref}>Hear the exact dispatch fee <strong>{phoneDisplay}</strong><b aria-hidden="true">↗</b></a>
+    </aside>
+
+    <div class="pricing-guidance">
+      <section class="price-factors" aria-labelledby="price-factors-heading">
+        <h3 id="price-factors-heading">What Moves Your Exact Price</h3>
+        <div class="factor-grid">
+          <article><span>01</span><h4>Pipe Access</h4><p>An exposed burst line in an unfinished basement costs far less than a leak behind tile, under a concrete slab, or four feet down in Georgia red clay.</p></article>
+          <article><span>02</span><h4>Pipe Material</h4><p>Repairing PEX or copper is fast; brittle 1980s–90s polybutylene or corroded intown cast-iron may require transition fittings or replacing a longer section.</p></article>
+          <article><span>03</span><h4>Time of Call</h4><p>Overnight, weekend, and holiday emergencies carry higher dispatch and labor rates than weekday business hours.</p></article>
+          <article><span>04</span><h4>Georgia Code Upgrades</h4><p>Emergency water heater replacements may require an expansion tank, drain pan, or updated shutoff valve to meet current local code.</p></article>
+        </div>
+      </section>
+
+      <aside class="fast-action">
+        <p class="fast-label">Why timing matters</p>
+        <h3>Why Fast Action Saves Thousands</h3>
+        <p>Waiting until morning to save on an after-hours dispatch fee almost always backfires when water is actively running. A <strong>$300–$800</strong> emergency pipe repair tonight prevents <strong>$5,000+</strong> in warped hardwood, collapsed ceilings, mold remediation, and runaway water bills. Paid plumber invoices may also help with utility leak-adjustment credits.</p>
+        <a href={phoneHref}>Want to know the exact dispatch fee for your ZIP? <strong>Call {phoneDisplay}</strong><b aria-hidden="true">↗</b></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  const pricingSection = document.querySelector<HTMLElement>('.pricing-ranges');
+  if (pricingSection) {
+    const rows = [...pricingSection.querySelectorAll<HTMLElement>('[data-range-row]')];
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pricingSection.classList.add('will-animate');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          rows.forEach((row, index) => row.style.setProperty('--row-delay', `${index * 55}ms`));
+          pricingSection.classList.add('is-visible');
+          observer.disconnect();
+        }
+      }, { threshold: 0.12 });
+      observer.observe(pricingSection);
+    }
+  }
+</script>
+
+<style>
+  .pricing-ranges{background:#f6f6f1;color:#1c3439;font-family:Aptos,"Segoe UI",Arial,sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:82px 0 88px}
+  .intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:6%;align-items:end;margin-bottom:34px}
+  h2{max-width:760px;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,3.7vw,52px);font-weight:500;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+  .intro>p{max-width:500px;margin:0 0 3px;color:#5e706f;font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.7}
+
+  .table-shell{border-top:1.5px solid #4f6768;border-bottom:1px solid #c9d1cd}
+  .pricing-head{display:grid;grid-template-columns:minmax(260px,1.05fr) minmax(210px,.72fr) minmax(300px,1.23fr);min-height:46px;align-items:center;background:#edf0ec;color:#627270;font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .pricing-head span{padding:0 18px}.pricing-head span+span{border-left:1px solid #ced7d2}
+
+  .pricing-row{display:grid;grid-template-columns:minmax(260px,1.05fr) minmax(210px,.72fr) minmax(300px,1.23fr);min-height:82px;align-items:stretch;border-top:1px solid #d7dfda;background:#fbfbf8;transition:background-color .22s ease}
+  .pricing-row:first-child{border-top:0}.pricing-row:hover{background:#fff}
+  .service-name{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;padding:12px 18px}
+  .service-name>span{color:#9b704a;font-family:Georgia,serif;font-size:15px;font-style:italic}
+  .service-name h3{max-width:360px;margin:0;font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.35;font-weight:750}
+  .price,.drivers{margin:0;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #d7dfda}
+  .price{padding:12px 20px}.price span,.drivers span{display:none}
+  .price strong{color:#1c3439;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:500;line-height:1.25}
+  .drivers{padding:12px 20px;color:#647470;font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:13px;line-height:1.55}
+
+  .pricing-note{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:22px;padding:18px 20px;border:1px solid #ccd5d1;background:#eff3ef}
+  .note-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #9d7250;border-radius:50%;color:#9d7250;font-family:Georgia,serif;font-size:16px;font-style:italic}
+  .note-title{margin:0 0 3px!important;color:#1c3439!important;font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:10px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .pricing-note>div p{margin:0;color:#607070;font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:12.5px;line-height:1.55}
+  .pricing-note>a{min-width:224px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:11px 13px;border:1px solid #1c3439;background:#1c3439;color:#fff;text-decoration:none;font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:10px;font-weight:750}.pricing-note>a strong{grid-row:2;font-size:14px}.pricing-note>a b{grid-column:2;grid-row:1/span 2;color:#e1b678;font-size:15px;transition:transform .22s ease}.pricing-note>a:hover b{transform:translate(2px,-2px)}.pricing-note>a:focus-visible{outline:3px solid #a36d43;outline-offset:4px}
+
+  .pricing-guidance{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(300px,.72fr);gap:38px;margin-top:38px;padding-top:28px;border-top:1.5px solid #4f6768}
+  .price-factors h3{margin:0 0 18px;font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:500;line-height:1.15;letter-spacing:-.025em}
+  .factor-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ced7d2}
+  .factor-grid article{min-height:150px;padding:18px 20px 18px 0;border-bottom:1px solid #ced7d2}.factor-grid article:nth-child(even){padding-left:20px;border-left:1px solid #ced7d2}.factor-grid article:nth-child(n+3){padding-top:18px}
+  .factor-grid article>span{display:block;margin-bottom:8px;color:#9b704a;font-family:Georgia,serif;font-size:14px;font-style:italic}
+  .factor-grid h4{margin:0 0 7px;font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:14px;font-weight:800}
+  .factor-grid p{max-width:360px;margin:0;color:#647470;font-size:13px;line-height:1.58}
+
+  .fast-action{min-height:100%;padding:30px 28px;background:#1c3439;color:#fff;border-left:4px solid #e1b678}
+  .fast-label{margin:0 0 10px;color:#e1b678;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .fast-action h3{max-width:420px;margin:0 0 16px;font-family:Georgia,"Times New Roman",serif;font-size:29px;font-weight:500;line-height:1.12;letter-spacing:-.025em}
+  .fast-action>p:not(.fast-label){margin:0;color:#d4dfdf;font-size:13.5px;line-height:1.72}.fast-action>p strong{color:#fff}
+  .fast-action>a{display:block;margin-top:22px;padding-top:18px;border-top:1px solid #536d70;color:#fff;text-decoration:none;font-size:12px;line-height:1.5}.fast-action>a strong{display:inline;color:#e8c48b}.fast-action>a b{float:right;color:#e1b678;font-size:16px;transition:transform .22s ease}.fast-action>a:hover b{transform:translate(3px,-3px)}.fast-action>a:focus-visible{outline:3px solid #e1b678;outline-offset:5px}
+
+  .will-animate .pricing-row{opacity:0;transform:translateY(8px)}
+  .will-animate.is-visible .pricing-row{animation:range-in .48s ease-out var(--row-delay,0ms) forwards}
+  @keyframes range-in{to{opacity:1;transform:translateY(0)}}
+
+  @media(max-width:1000px){.inner{padding:72px 0 78px}.intro{gap:28px}.pricing-head{grid-template-columns:minmax(220px,1fr) 190px 1fr}.pricing-row{grid-template-columns:minmax(220px,1fr) 190px 1fr}.service-name{grid-template-columns:38px 1fr}.pricing-note>a{min-width:210px}.pricing-guidance{grid-template-columns:1fr;gap:28px}}
+  @media(max-width:700px){.inner{width:calc(100% - 40px);padding:58px 0 64px}.intro{display:block;margin-bottom:26px}h2{font-size:clamp(34px,9vw,43px)}.intro>p{margin-top:16px;font-size:14px}.pricing-head{display:none}.table-shell{border-top:1.5px solid #4f6768}.pricing-row{display:grid;grid-template-columns:1fr;min-height:0}.service-name{grid-template-columns:38px 1fr;padding:17px 14px}.service-name h3{font-size:14px}.price,.drivers{min-height:0;border-left:0;border-top:1px solid #d7dfda}.price{display:grid;grid-template-columns:92px 1fr;align-items:center;padding:13px 14px}.price span,.drivers span{display:block;margin:0 0 4px;color:#8e6948;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.price strong{font-size:18px}.drivers{padding:13px 14px;font-size:13px}.pricing-note{grid-template-columns:34px minmax(0,1fr);padding:16px}.pricing-note>a{grid-column:1/-1;width:100%;min-width:0;margin-top:4px}.pricing-guidance{margin-top:32px}.price-factors h3{font-size:24px}.factor-grid{grid-template-columns:1fr}.factor-grid article,.factor-grid article:nth-child(even){min-height:0;padding:16px 0;border-left:0}.factor-grid article:nth-child(n+3){padding-top:16px}.fast-action{padding:24px 22px}.fast-action h3{font-size:26px}}
+  @media(prefers-reduced-motion:reduce){.pricing-row,.pricing-note>a b{transition:none}.will-animate .pricing-row{opacity:1;transform:none}.will-animate.is-visible .pricing-row{animation:none}}
+</style>

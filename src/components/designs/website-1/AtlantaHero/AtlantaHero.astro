@@ -1,0 +1,34 @@
+---
+import background from './plumber-hero.png';
+---
+<section class="hero" id="home" style={`--hero-image: url('${background.src}')`}>
+  <div class="hero-inner">
+    <div class="copy">
+
+      <h1>24/7 Emergency<br class="desktop" /> Plumbing in<br class="desktop" /> Atlanta, GA <span>— Fast Help, Upfront Pricing</span></h1>
+      <p class="lead">A burst pipe, backed-up sewer, or flooding water heater will not wait for morning. <strong>Josh Emergency Plumbers</strong> connects you fast with vetted, Georgia-licensed Master and Journeyman plumbers across Metro Atlanta—day, night, weekends, and holidays.</p>
+      <p class="detail" id="how-it-works">You hear the dispatch fee on the phone before anyone rolls out, and you approve a written flat-rate quote before any repair begins.</p>
+      <div class="actions" id="contact"><span class="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z" /></svg>Call Now: (404) XXX-XXXX</span><a href="#contact">Can’t talk right now? <strong>Request a fast callback ↓</strong></a></div>
+
+    </div>
+
+  </div>
+</section>
+<style>
+.hero{color:#fff;font-family:'Segoe UI',Arial,sans-serif;background:#21343c;position:relative;isolation:isolate}.hero:before{content:'';position:absolute;inset:0;z-index:-2;background-image:var(--hero-image);background-position:center 46%;background-size:cover}.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,34,43,.98) 0%,rgba(16,34,43,.92) 29%,rgba(16,34,43,.67) 47%,rgba(16,34,43,.08) 78%),linear-gradient(0deg,rgba(16,34,43,.35),transparent 40%)}.hero-inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:49px 0 50px;display:flex;align-items:flex-end;gap:70px}.copy{width:570px;max-width:100%}h1{font-size:clamp(40px,4.1vw,57px);font-weight:650;line-height:1.04;letter-spacing:-.04em;margin:0 0 23px}h1>span{display:block;font-size:22px;letter-spacing:-.02em;font-weight:400;line-height:1.4;margin-top:13px;color:#edc397}.lead,.detail{font-size:14px;line-height:1.75;color:#e0e6e7;margin:0;max-width:545px;font-weight:400}.lead strong{color:white;font-weight:650}.detail{margin-top:13px;color:#c5d0d3}.actions{margin-top:25px;display:flex;flex-direction:column;align-items:flex-start;gap:15px}.call{display:flex;align-items:center;gap:10px;padding:15px 20px;background:#e9b675;color:#182f3a;border-radius:2px;font-size:14px;font-weight:750}.call svg{width:18px;height:18px}.actions a{font-size:11px;color:#bfcdd0;text-decoration:none}.actions strong{color:#fff;font-weight:500;margin-left:5px;text-decoration:underline;text-underline-offset:4px}a:focus-visible{outline:2px solid #e9b675;outline-offset:5px}#how-it-works,#contact,#service-area{scroll-margin-top:20px}@media(min-width:1600px){.hero-inner{padding-top:70px;padding-bottom:70px}}@media(max-width:1000px){.hero:after{background:linear-gradient(90deg,rgba(16,34,43,.97),rgba(16,34,43,.87) 40%,rgba(16,34,43,.28))}}@media(max-width:700px){.hero-inner{width:calc(100% - 40px);padding:43px 0 40px}.hero:before{background-position:68% center}.hero:after{background:rgba(16,34,43,.84)}.copy{width:100%}.desktop{display:none}h1{font-size:42px;line-height:1.08}h1>span{font-size:20px}.lead,.detail{font-size:13px;line-height:1.75}.actions a{font-size:10px}.actions strong{display:block;margin:5px 0 0;font-size:12px}}
+/* Smooth interaction colors stay in the same warm brass palette as the photo. */
+.call{border:1px solid transparent;transition:background-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.call:hover{background:#f2cd9c;box-shadow:0 6px 20px #0003;transform:translateY(-2px)}
+.actions a{transition:color .25s ease}
+.actions strong{transition:color .25s ease,text-decoration-color .25s ease}
+.actions a:hover,.actions a:hover strong{color:#edc397;text-decoration-color:#edc397}
+
+
+
+
+@media(prefers-reduced-motion:reduce){.call,.actions a,.actions strong{transition:none}.call:hover{transform:none}}
+</style>
+
+
+
+

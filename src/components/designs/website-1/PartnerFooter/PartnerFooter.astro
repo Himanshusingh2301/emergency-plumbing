@@ -1,0 +1,80 @@
+---
+interface Props {
+  phoneDisplay?: string;
+  phoneHref?: string;
+}
+
+const {
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+14040000000',
+} = Astro.props;
+---
+
+<style>
+  .partner-footer{background:#18323a;color:#edf3f1;font-family:Arial,"Helvetica Neue",sans-serif;border-top:4px solid #deb77d}
+  .partner-footer .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:44px 0 20px}
+  .footer-columns{display:grid;grid-template-columns:minmax(220px,1.25fr) repeat(3,minmax(160px,.75fr));gap:38px;align-items:start}
+  .footer-brand a{display:flex;align-items:center;gap:12px;width:max-content;color:#fff;text-decoration:none}
+  .wordmark{font-family:Georgia,"Times New Roman",serif;font-size:34px;font-weight:700;letter-spacing:-.05em;line-height:1}.wordmark>span{color:#deb77d}
+  .brand-caption{border-left:1px solid #5a7277;padding-left:12px;font-size:8px;font-weight:800;line-height:1.45;letter-spacing:.12em}
+  .footer-brand>p{max-width:210px;margin:16px 0 0;color:#aebfbc;font-size:11px;line-height:1.6}
+  .footer-column h2{margin:0 0 14px;color:#e1b678;font-size:8.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .footer-column p,.footer-column nav span{display:block;margin:0 0 7px;color:#c3d0cd;font-size:10.5px;line-height:1.45}
+  .footer-column nav{display:grid}.footer-dispatch{text-align:right}
+  .footer-phone{display:block;margin:2px 0 8px;color:#fff;text-decoration:none}.footer-phone strong{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:500}
+  .footer-dispatch>p{margin:0;color:#9fb2af;font-size:9px}
+  .partner-disclaimer{margin:28px 0 18px;padding-top:16px;border-top:1px solid #49636a;color:#91a7a3;font-size:9.5px;line-height:1.65}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-bottom p{margin:0;color:#91a7a3;font-size:9.5px}.footer-bottom nav{display:flex;gap:20px}.footer-bottom nav a{color:#c4d0cd;font-size:9.5px;text-decoration:none}.footer-bottom nav a:hover{color:#deb77d}
+  @media(max-width:1000px){.footer-columns{grid-template-columns:1.1fr repeat(3,.9fr);gap:24px}.footer-dispatch{text-align:left}}
+  @media(max-width:700px){.partner-footer .inner{width:calc(100% - 40px);padding-top:34px}.footer-columns{grid-template-columns:1fr 1fr;gap:28px 20px}.footer-brand{grid-column:1/-1}.footer-brand>p{max-width:none}.footer-column h2{margin-bottom:10px}.footer-column p,.footer-column nav span{font-size:10.5px}.partner-disclaimer{margin-top:24px}.footer-bottom{align-items:flex-start;flex-direction:column}.footer-bottom nav{flex-wrap:wrap;gap:14px 18px}}
+  @media(max-width:430px){.footer-columns{grid-template-columns:1fr}.footer-dispatch{padding-top:4px}}
+</style>
+
+<footer class="partner-footer" aria-label="Partner and service disclosure">
+  <div class="inner">
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <a href="#home" aria-label="Josh Emergency Plumbers home">
+          <span class="wordmark">Josh<span>.</span></span>
+          <span class="brand-caption">EMERGENCY<br />PLUMBERS</span>
+        </a>
+        <p>Atlanta’s 24/7 emergency plumbing connection service.</p>
+      </div>
+
+      <div class="footer-column">
+        <h2>Service area</h2>
+        <p>Metro Atlanta</p>
+        <nav aria-label="Counties served">
+          <span>Fulton County</span>
+          <span>DeKalb County</span>
+          <span>Cobb County</span>
+          <span>Gwinnett County</span>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h2>Partner standards</h2>
+        <p>Vetted independent specialists</p>
+        <p>Georgia-licensed Master &amp; Journeyman plumbers</p>
+        <p>Written quotes before repairs begin</p>
+      </div>
+
+      <div class="footer-column footer-dispatch">
+        <h2>Emergency dispatch</h2>
+        <a class="footer-phone" href={phoneHref}><strong>{phoneDisplay}</strong></a>
+        <p>Available 24/7</p>
+      </div>
+    </div>
+
+    <p class="partner-disclaimer">Josh Emergency Plumbers is not a direct plumbing contractor. Independent local partners set their own dispatch fees, repair pricing, and warranties.</p>
+
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} Josh Emergency Plumbers</p>
+      <nav aria-label="Footer links">
+        <a href="#service-area">Service area</a>
+        <a href="#emergency-faq-heading">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,22 @@
+<header class="navbar">
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="Josh Emergency Plumbers home"><span class="wordmark">Josh<span>.</span></span><span class="brand-caption">EMERGENCY<br />PLUMBERS</span></a>
+    <nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#approval-promise">How it works</a><a href="#service-area">Metro Atlanta</a></nav>
+    <a class="phone" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z" /></svg><span><small>24/7 emergency dispatch</small><b>(404) XXX-XXXX</b></span></a>
+
+  </div>
+</header>
+<style>
+.navbar{background:#fff;color:#18313c;font-family:'Segoe UI',Arial,sans-serif;border-bottom:1px solid #e4e6e5}.bar{width:min(1240px,calc(100% - 80px));margin:auto;min-height:78px;display:flex;align-items:center;gap:34px}.brand{display:flex;align-items:center;gap:13px;text-decoration:none;margin-right:auto}.wordmark{font-size:36px;font-weight:750;letter-spacing:-2px;line-height:1}.wordmark>span{color:#a67136}.brand-caption{font-size:9px;line-height:1.5;letter-spacing:.12em;font-weight:700;border-left:1px solid #cdd4d4;padding-left:13px}.navbar nav{display:flex;gap:27px;align-items:center}.navbar nav a{color:#4f5e64;font-size:13px;font-weight:600;text-decoration:none;padding:7px 0}.navbar nav a[aria-current]{color:#17323f;border-bottom:2px solid #a67136}.phone{border-left:1px solid #dce1e0;padding-left:30px;display:flex;align-items:center;gap:10px;text-decoration:none}.phone svg{width:24px;height:24px;color:#a67136}.phone small{display:block;font-size:10px;color:#65767d;margin-bottom:2px}.phone b{font-size:17px;font-weight:700;letter-spacing:-.3px}.navbar a:focus-visible{outline:2px solid #a67136;outline-offset:5px}@media(max-width:1000px){.bar{gap:22px}.navbar nav{gap:18px}.phone{padding-left:20px}}@media(max-width:700px){.bar{width:calc(100% - 40px);flex-wrap:wrap;min-height:0;gap:15px;padding-top:18px}.wordmark{font-size:36px}.brand-caption{font-size:8px}.phone{padding-left:0;border:0}.phone svg{display:none}.phone b{font-size:14px}.phone small{font-size:8px}.navbar nav{width:100%;justify-content:center;order:3;border-top:1px solid #e7eae9;padding:4px 0;gap:38px}.navbar nav a{font-size:12px;padding:10px 0}}
+.navbar nav a{position:relative;border-bottom:0;transition:color .25s ease}
+.navbar nav a:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:#a67136;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.navbar nav a[aria-current]{border-bottom:0}
+.navbar nav a[aria-current]:after,.navbar nav a:hover:after,.navbar nav a:focus-visible:after{transform:scaleX(1)}
+.navbar nav a:hover,.phone:hover{color:#a67136}
+.phone{transition:color .25s ease}
+.phone svg{transition:transform .25s ease}
+.phone:hover svg{transform:rotate(-8deg)}
+@media(prefers-reduced-motion:reduce){.navbar nav a,.navbar nav a:after,.phone,.phone svg{transition:none}.phone:hover svg{transform:none}}
+</style>
+
+

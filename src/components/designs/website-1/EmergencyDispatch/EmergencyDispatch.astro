@@ -1,0 +1,126 @@
+---
+interface DispatchStep {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  heading?: string;
+  steps?: DispatchStep[];
+  phoneDisplay?: string;
+  phoneHref?: string;
+  ctaText?: string;
+}
+
+const {
+  heading = 'How Our 4-Step Emergency Dispatch Works',
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+14040000000',
+  ctaText = 'Ready to get a vetted specialist on the way?',
+  steps = [
+    {
+      title: 'Call & Stop the Water',
+      description: 'Call any hour of the day or night. If water is actively flooding, our live dispatcher walks you to your main shutoff valve while we locate the nearest available specialist.',
+    },
+    {
+      title: 'Upfront Fee & Specialist Match',
+      description: 'You hear the exact standard or after-hours dispatch fee on the phone—and whether it applies toward the repair—before we dispatch a vetted, licensed local plumber.',
+    },
+    {
+      title: 'On-Site Inspection & Written Quote',
+      description: 'Your plumber diagnoses the root cause and gives you a written, flat-rate quote. No repair or add-on begins without your signature.',
+    },
+    {
+      title: 'Tested Repair & Documentation',
+      description: 'Every fix is pressure-tested or flow-tested before the plumber packs up, and you receive an itemized receipt built for Georgia homeowners insurance or City of Atlanta DWM leak-adjustment credits.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="emergency-dispatch" aria-labelledby="emergency-dispatch-heading">
+  <div class="inner">
+    <header class="intro">
+      <h2 id="emergency-dispatch-heading">{heading}</h2>
+    </header>
+
+    <ol class="dispatch-list">
+      {steps.map((step, index) => (
+        <li class:list={['dispatch-step', { 'is-active': index === 0 }]} data-dispatch-step={index}>
+          <button type="button" aria-expanded={index === 0 ? 'true' : 'false'}>
+            <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="step-title">{step.title}</span>
+            <span class="step-toggle" aria-hidden="true">{index === 0 ? '−' : '+'}</span>
+          </button>
+          <div class="step-description" hidden={index !== 0}>{step.description}</div>
+        </li>
+      ))}
+    </ol>
+
+    <aside class="dispatch-cta">
+      <p>{ctaText} <strong>Confirm your upfront dispatch fee in under a minute.</strong></p>
+      <a href={phoneHref}><span>Call now</span><strong>{phoneDisplay}</strong><b aria-hidden="true">↗</b></a>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const dispatchSection = document.querySelector<HTMLElement>('.emergency-dispatch');
+  if (dispatchSection) {
+    const steps = [...dispatchSection.querySelectorAll<HTMLElement>('[data-dispatch-step]')];
+
+    steps.forEach((step) => {
+      const button = step.querySelector<HTMLButtonElement>('button');
+      const description = step.querySelector<HTMLElement>('.step-description');
+      const toggle = step.querySelector<HTMLElement>('.step-toggle');
+
+      button?.addEventListener('click', () => {
+        const willOpen = !step.classList.contains('is-active');
+
+        steps.forEach((otherStep) => {
+          otherStep.classList.remove('is-active');
+          otherStep.querySelector('button')?.setAttribute('aria-expanded', 'false');
+          const otherDescription = otherStep.querySelector<HTMLElement>('.step-description');
+          if (otherDescription) otherDescription.hidden = true;
+          const otherToggle = otherStep.querySelector<HTMLElement>('.step-toggle');
+          if (otherToggle) otherToggle.textContent = '+';
+        });
+
+        if (willOpen) {
+          step.classList.add('is-active');
+          button.setAttribute('aria-expanded', 'true');
+          if (description) description.hidden = false;
+          if (toggle) toggle.textContent = '−';
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  .emergency-dispatch{background:#f7f8f5;color:#19343e;font-family:'Segoe UI',Arial,sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:88px 0 96px}
+  .intro{text-align:center;margin:0 auto 42px}
+  h2{max-width:none;margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,4vw,56px);font-weight:500;line-height:1.02;letter-spacing:-.055em;white-space:nowrap}
+
+  .dispatch-list{margin:0;padding:0;border-top:1px solid #cbd5d1;list-style:none}
+  .dispatch-step{border-bottom:1px solid #cbd5d1;transition:background-color .25s ease}
+  .dispatch-step button{width:100%;min-height:86px;display:grid;grid-template-columns:64px minmax(0,1fr) 38px;align-items:center;gap:18px;padding:10px 18px;border:0;background:transparent;color:#19343e;text-align:left;cursor:pointer}
+  .dispatch-step button:focus-visible{outline:3px solid #a36d43;outline-offset:-4px}
+  .step-number{color:#a36d43;font-family:Georgia,serif;font-size:22px;font-style:italic}
+  .step-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(20px,2vw,27px);font-weight:500;letter-spacing:-.025em}
+  .step-toggle{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ccd5d1;border-radius:50%;color:#a36d43;font-size:18px;line-height:1;transition:background-color .25s ease,color .25s ease,transform .25s ease}
+  .dispatch-step.is-active{background:#fff}
+  .dispatch-step.is-active .step-toggle{background:#19343e;border-color:#19343e;color:#fff;transform:rotate(180deg)}
+  .step-description{max-width:900px;margin:-6px 56px 0 100px;padding:0 0 28px;color:#53666a;font-size:14px;line-height:1.72;animation:description-in .28s ease-out both}
+
+  .dispatch-cta{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;padding:26px 28px;background:#19343e;color:#fff;border-left:4px solid #e4b278}
+  .dispatch-cta p{max-width:760px;margin:0;color:#d1dedf;font-size:14px;line-height:1.65}.dispatch-cta p strong{display:block;color:#fff;font-weight:650;margin-top:4px}
+  .dispatch-cta>a{min-width:260px;display:grid;grid-template-columns:1fr auto;gap:3px 18px;align-items:center;padding:15px 17px;background:#e4b278;color:#19343e;text-decoration:none}.dispatch-cta>a span{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.dispatch-cta>a strong{grid-row:2;font-size:17px}.dispatch-cta>a b{grid-column:2;grid-row:1/span 2;font-size:16px;transition:transform .25s ease}.dispatch-cta>a:hover b{transform:translate(3px,-3px)}.dispatch-cta>a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+  @keyframes description-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+
+  @media(max-width:1000px){.inner{padding:76px 0 82px}h2{white-space:normal}.dispatch-cta>a{min-width:230px}}
+  @media(max-width:700px){.inner{width:calc(100% - 40px);padding:58px 0 64px}.intro{margin-bottom:28px}h2{font-size:clamp(34px,9vw,43px)}.dispatch-step button{min-height:76px;grid-template-columns:44px minmax(0,1fr) 34px;gap:10px;padding:8px 4px}.step-number{font-size:19px}.step-title{font-size:20px}.step-description{margin:-2px 44px 0 54px;padding-bottom:22px;font-size:13px}.dispatch-cta{display:block;padding:24px 22px}.dispatch-cta>a{width:100%;min-width:0;margin-top:18px}}
+  @media(prefers-reduced-motion:reduce){.dispatch-step,.step-toggle,.dispatch-cta>a b,.step-description{transition:none;animation:none}}
+</style>

@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const designs = [
+  { name: 'Website Design 1', href: '/designs/website-1' },
+  { name: 'Website Design 2', href: '/designs/website-2' },
+  { name: 'Website Design 3', href: '/designs/website-3' },
+];
+---
+<SiteLayout title="Emergency Plumbing — Choose a Design" description="Choose an emergency plumbing website design to preview.">
+  <main class="chooser">
+    <header><a href="/" aria-label="Design selection">EP<span> / DESIGN SELECT</span></a><small>3 DESIGNS</small></header>
+    <nav aria-label="Website designs">
+      {designs.map((design) => <a href={design.href}>{design.name}<b>↗</b></a>)}
+    </nav>
+  </main>
+</SiteLayout>
+<style>
+  .chooser{min-height:100svh;background:#f5f6f2;color:#25352c;padding:0 clamp(22px,8vw,120px);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+  header{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfe4dc;font-size:12px;font-weight:900;letter-spacing:.1em}
+  header a{text-decoration:none}header a span{font-size:9px;font-weight:700;color:#858d83;margin-left:8px}header small{font-size:9px;color:#858d83;letter-spacing:.12em}
+  nav{max-width:700px;margin:clamp(90px,24vh,220px) auto 0;border-top:1px solid #d7ddd4}
+  nav a{min-height:82px;display:flex;align-items:center;gap:22px;border-bottom:1px solid #d7ddd4;text-decoration:none;color:#26372c;font:clamp(23px,4vw,34px) Georgia,serif;transition:padding .18s,color .18s}
+  nav a:hover{padding-left:9px;color:#718f35}
+  nav a span{font:800 9px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#899286}
+  nav a b{margin-left:auto;font:17px Inter,sans-serif;color:#8a9587}
+  @media(max-width:560px){header{height:60px}nav{margin-top:25vh}nav a{min-height:72px;gap:16px}}
+</style>

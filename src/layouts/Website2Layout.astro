@@ -1,0 +1,21 @@
+---
+const { title = 'Josh Emergency Plumbers | Atlanta, GA', description = '24/7 emergency plumbing in Metro Atlanta with upfront dispatch fees and written flat-rate quotes.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3f4ed" />
+    <title>{title}</title>
+  </head>
+  <body><slot /></body>
+</html>
+<style is:global>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0}
+  img{max-width:100%}
+  ::selection{background:#f25232;color:#fff}
+</style>

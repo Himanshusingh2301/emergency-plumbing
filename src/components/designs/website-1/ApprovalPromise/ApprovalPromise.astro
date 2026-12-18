@@ -1,0 +1,67 @@
+---
+import photo from './approval-plumber.png';
+
+const steps = [
+  {
+    title: 'Upfront Dispatch Fee on the Phone',
+    description: 'Before anyone heads to your home, you hear the exact standard or after-hours dispatch fee—and whether that fee credits toward your repair.',
+  },
+  {
+    title: 'Written Flat-Rate Quote Before Work Starts',
+    description: 'Your Georgia-licensed specialist inspects the problem and hands you a written, itemized quote. No repair, extra diagnostics, or specialty add-on begins without your signature.',
+  },
+  {
+    title: 'Tested Fix + Paperwork That Protects You',
+    description: 'Every repair is pressure-tested or flow-tested before the plumber leaves, and you receive a clear written receipt ready for Georgia homeowners insurance or City of Atlanta DWM leak-adjustment credits.',
+  },
+];
+---
+
+<section class="promise" id="approval-promise" aria-labelledby="promise-heading">
+  <div class="inner">
+    <div class="intro">
+      <h2 id="promise-heading">Our 3-Step No-Surprise Approval Promise</h2>
+      <p>Most homeowners hate calling an emergency plumber because they fear a blank check at 2 AM. <strong>Josh Emergency Plumbers</strong> removes that guesswork with three clear checkpoints before you pay for a repair:</p>
+    </div>
+
+    <div class="body">
+      <figure class="photo">
+        <img src={photo.src} width={photo.width} height={photo.height} alt="Plumber inspecting a copper water line and shutoff valve beneath a kitchen sink" loading="lazy" decoding="async" />
+      </figure>
+
+      <ol class="steps">
+        {steps.map((step, index) => (
+          <li class="step">
+            <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div class="step-copy">
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .promise{background:#f8f8f5;color:#19323c;font-family:'Segoe UI',Arial,sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:88px 0 100px}
+  .intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8%;align-items:end;margin-bottom:47px}
+  h2{max-width:510px;margin:0;font-size:clamp(34px,3.5vw,49px);font-weight:650;line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+  .intro p{max-width:615px;margin:0 0 3px;color:#52666a;font-size:15px;line-height:1.72}
+  .intro strong{color:#19323c;font-weight:700}
+  .body{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(42px,6vw,86px);align-items:stretch}
+  .photo{margin:0;overflow:hidden;background:#d5d7d1;min-height:570px}
+  .photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:58% center}
+  .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-rows:repeat(3,1fr)}
+  .step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;align-content:center;border-top:1px solid #cfd8d7;padding:26px 7px 27px 0;transition:background-color .25s ease,padding-left .25s ease}
+  .step:last-child{border-bottom:1px solid #cfd8d7}
+  .step:hover{background:#edf2f0;padding-left:12px}
+  .number{color:#a36c3d;font:600 18px Georgia,serif;line-height:1.35}
+  h3{margin:0 0 11px;font-size:clamp(18px,1.6vw,22px);font-weight:650;line-height:1.25;letter-spacing:-.025em}
+  .step p{max-width:570px;margin:0;color:#52666a;font-size:14px;line-height:1.68}
+  @media(max-width:900px){.inner{padding:70px 0 80px}.intro{gap:35px}.body{gap:35px}.photo{min-height:0}.photo img{object-position:56% center}.step{grid-template-columns:35px 1fr;gap:12px;padding:18px 0}.step p{font-size:13px}}
+  @media(max-width:700px){.inner{width:calc(100% - 40px);padding:57px 0 66px}.intro,.body{grid-template-columns:1fr}.intro{gap:17px;margin-bottom:30px}h2{font-size:clamp(32px,8vw,42px)}.intro p{font-size:14px}.body{gap:28px}.photo{height:340px}.photo img{object-position:50% 55%}.steps{display:block}.step{grid-template-columns:38px 1fr;gap:13px;padding:21px 0}.step:hover{padding-left:8px}h3{font-size:19px;margin-bottom:8px}.step p{font-size:13px}}
+  @media(prefers-reduced-motion:reduce){.step{transition:none}}
+</style>

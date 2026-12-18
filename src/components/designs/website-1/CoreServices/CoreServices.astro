@@ -1,0 +1,66 @@
+---
+import ServiceSection from '../ServiceSection/ServiceSection.astro';
+import pipeRepair from './pipe-repair.webp';
+import sewerClearing from './sewer-clearing.webp';
+import waterHeater from './water-heater.webp';
+import waterLine from './water-line.webp';
+import slabLeak from './slab-leak.webp';
+import sumpPump from './sump-pump.webp';
+
+const services = [
+  {
+    id: 'burst-frozen-pipe-repair-atlanta',
+    title: 'Burst & Frozen Pipe Repair',
+    image: pipeRepair,
+    imageAlt: 'Copper supply pipe being repaired in a residential crawlspace',
+    description: 'Rapid isolation and a lasting repair for spraying, frozen, or leaking copper, PEX, and polybutylene supply lines.',
+    action: 'Pipe repair solutions',
+  },
+  {
+    id: 'emergency-sewer-backup-drain-clearing-atlanta',
+    title: 'Sewer Backup & Drain Clearing',
+    image: sewerClearing,
+    imageAlt: 'Sectional sewer auger at an outdoor cleanout beside a brick house',
+    description: 'Professional clearing for raw sewage backups, gurgling toilets, and multiple drains stopped at the same time.',
+    action: 'Drain & sewer solutions',
+  },
+  {
+    id: 'emergency-water-heater-repair-atlanta',
+    title: 'Water Heater Repair & Replacement',
+    image: waterHeater,
+    imageAlt: 'Plumber inspecting a residential water heater and pressure gauge',
+    description: 'Safe diagnosis and code-compliant repair or replacement for leaking tanks, failed valves, and lost hot water.',
+    action: 'Water heater solutions',
+  },
+  {
+    id: 'underground-main-water-line-repair-atlanta',
+    title: 'Main Water Line Repair',
+    image: waterLine,
+    imageAlt: 'Water service line exposed in red clay near a residential meter box',
+    description: 'Precise detection and repair for soggy yards, low pressure, meter leaks, and underground Georgia clay line breaks.',
+    action: 'Water line solutions',
+  },
+  {
+    id: 'slab-crawlspace-leak-repair-atlanta',
+    title: 'Slab & Crawlspace Leak Repair',
+    image: slabLeak,
+    imageAlt: 'Acoustic leak detector being used on a concrete floor',
+    description: 'Targeted leak detection that helps avoid unnecessary digging, cutting, or disruptive trial-and-error repairs.',
+    action: 'Leak detection solutions',
+  },
+  {
+    id: 'emergency-sump-pump-repair-atlanta',
+    title: 'Sump Pump & Storm Relief',
+    image: sumpPump,
+    imageAlt: 'Sump pump float switch being checked in a basement pit',
+    description: 'Fast pump, float, check-valve, and backup repairs to protect basements and crawlspaces during heavy rain.',
+    action: 'Storm backup solutions',
+  },
+];
+---
+
+<ServiceSection
+  heading="Core emergency plumbing services across Metro Atlanta"
+  intro="Every call is matched to the right Georgia-licensed specialist, with a clear dispatch fee and written approval before repairs begin."
+  services={services}
+/>

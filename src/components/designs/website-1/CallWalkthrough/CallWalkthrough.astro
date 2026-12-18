@@ -1,0 +1,141 @@
+---
+interface WalkthroughStep {
+  time: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  heading?: string;
+  phoneDisplay?: string;
+  phoneHref?: string;
+  steps?: WalkthroughStep[];
+}
+
+const {
+  heading = 'What Happens the Second You Call',
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+14040000000',
+  steps = [
+    {
+      time: '0–15 sec',
+      title: 'Immediate triage',
+      description: 'A live dispatcher answers and asks whether water or sewage is actively spreading. If you need help finding your main shutoff valve, we walk you through it immediately.',
+    },
+    {
+      time: '15–40 sec',
+      title: 'ZIP and specialist match',
+      description: 'You share your Atlanta ZIP code and what you see—burst pipe, sewer backup, leaking water heater, or soggy yard. We match you with the closest available licensed local plumber.',
+    },
+    {
+      time: '40–60 sec',
+      title: 'Fee and realistic ETA',
+      description: 'You hear the exact dispatch fee and realistic arrival window before anyone heads out. If the fee works for you, we dispatch immediately. Repair work starts only after written flat-rate approval on site.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="call-walkthrough" aria-labelledby="call-walkthrough-heading">
+  <div class="inner">
+    <header class="intro">
+      <p class="kicker">60-second walkthrough</p>
+      <h2 id="call-walkthrough-heading">{heading}</h2>
+      <p class="intro-copy">No automated phone trees. When you call <strong>{phoneDisplay}</strong>, here is exactly what happens in the first minute.</p>
+    </header>
+
+    <div class="walkthrough-layout">
+      <aside class="live-call" aria-label="Live call status">
+        <div class="call-top"><span class="live-dot"></span><span>Live dispatch</span></div>
+        <div class="call-timer" aria-label="First sixty seconds">
+          <span>00:</span><strong data-call-timer>60</strong>
+        </div>
+        <p>Human answer.<br />Clear next step.<br />No guesswork.</p>
+        <a href={phoneHref}><span>Call now</span><strong>{phoneDisplay}</strong></a>
+      </aside>
+
+      <ol class="walkthrough-list">
+        {steps.map((step, index) => (
+          <li class:list={['walkthrough-step', { 'is-active': index === 0 }]} data-walkthrough-step={index}>
+            <button type="button" aria-expanded={index === 0 ? 'true' : 'false'}>
+              <span class="step-time">{step.time}</span>
+              <span class="step-title">{step.title}</span>
+              <span class="step-marker" aria-hidden="true"><span></span></span>
+            </button>
+            <div class="step-copy" hidden={index !== 0}>{step.description}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const walkthrough = document.querySelector<HTMLElement>('.call-walkthrough');
+  if (walkthrough) {
+    const steps = [...walkthrough.querySelectorAll<HTMLElement>('[data-walkthrough-step]')];
+    const timer = walkthrough.querySelector<HTMLElement>('[data-call-timer]');
+
+    steps.forEach((step, index) => {
+      step.querySelector('button')?.addEventListener('click', () => {
+        const isOpening = !step.classList.contains('is-active');
+        steps.forEach((other) => {
+          other.classList.remove('is-active');
+          other.querySelector('button')?.setAttribute('aria-expanded', 'false');
+          const copy = other.querySelector<HTMLElement>('.step-copy');
+          if (copy) copy.hidden = true;
+        });
+        if (isOpening) {
+          step.classList.add('is-active');
+          step.querySelector('button')?.setAttribute('aria-expanded', 'true');
+          const copy = step.querySelector<HTMLElement>('.step-copy');
+          if (copy) copy.hidden = false;
+          if (timer) timer.textContent = String(index === 0 ? 60 : index === 1 ? 40 : 20).padStart(2, '0');
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      walkthrough.classList.add('will-animate');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          walkthrough.classList.add('is-visible');
+          observer.disconnect();
+        }
+      }, { threshold: 0.12 });
+      observer.observe(walkthrough);
+    }
+  }
+</script>
+
+<style>
+  .call-walkthrough{background:#18323a;color:#fff;font-family:Arial,"Helvetica Neue",sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:88px 0 96px}
+  .intro{text-align:center;margin:0 auto 42px}
+  .kicker{display:none}
+  h2{max-width:900px;margin:0 auto;font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,4.2vw,58px);font-weight:500;line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+  .intro-copy{max-width:680px;margin:18px auto 0;color:#cad7d4;font-size:15px;line-height:1.72}.intro-copy strong{color:#fff}
+
+  .walkthrough-layout{display:grid;grid-template-columns:270px minmax(0,1fr);border:1px solid #4f676b;background:#203f49}
+  .live-call{min-height:410px;position:relative;padding:24px 26px;border-right:1px solid #4f676b;background:#1b363f}
+  .call-top{display:flex;align-items:center;gap:9px;color:#bac9c6;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.live-dot{width:8px;height:8px;border-radius:50%;background:#dcb17b;box-shadow:0 0 0 6px #dcb17b18;animation:live-pulse 1.8s ease-out infinite}
+  .call-timer{margin:44px 0 30px;display:flex;align-items:flex-end;color:#fff}.call-timer span{font-family:Georgia,serif;font-size:28px;color:#91a7a4}.call-timer strong{font-family:Georgia,serif;font-size:82px;font-weight:500;line-height:.8;letter-spacing:-.06em}
+  .live-call>p{margin:0;color:#d4dfdc;font-family:Georgia,serif;font-size:20px;line-height:1.45}
+  .live-call>a{position:absolute;left:26px;right:26px;bottom:24px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;padding:13px 14px;background:#dcb17b;color:#18323a;text-decoration:none}.live-call>a span{font-size:8px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.live-call>a strong{grid-row:2;font-size:15px}
+
+  .walkthrough-list{margin:0;padding:0;list-style:none;background:#f7f8f5;color:#18323a}
+  .walkthrough-step{border-bottom:1px solid #d2dad6}.walkthrough-step:last-child{border-bottom:0}
+  .walkthrough-step button{width:100%;min-height:122px;display:grid;grid-template-columns:105px minmax(0,1fr) 38px;align-items:center;gap:14px;padding:18px 22px;border:0;background:transparent;color:#18323a;text-align:left;cursor:pointer;transition:background-color .25s ease}
+  .walkthrough-step button:hover{background:#edf2ed}.walkthrough-step button:focus-visible{outline:3px solid #a66e42;outline-offset:-4px}
+  .step-time{color:#a66e42;font-family:Georgia,serif;font-size:16px;font-style:italic}.step-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(20px,1.9vw,27px);font-weight:500;letter-spacing:-.025em}
+  .step-marker{width:34px;height:34px;display:grid;place-items:center;border:1px solid #bdc8c3;border-radius:50%}.step-marker span{width:6px;height:6px;border-radius:50%;background:#a66e42;transition:transform .25s ease}
+  .walkthrough-step.is-active{background:#edf2ed}.walkthrough-step.is-active .step-marker{background:#18323a;border-color:#18323a}.walkthrough-step.is-active .step-marker span{background:#dcb17b;transform:scale(1.35)}
+  .step-copy{margin:-18px 64px 0 141px;padding:0 0 24px;color:#566a6b;font-size:14px;line-height:1.68;animation:walk-copy-in .28s ease-out both}
+
+  .will-animate .walkthrough-layout{opacity:0;transform:translateY(12px)}.will-animate.is-visible .walkthrough-layout{animation:walk-in .65s ease-out forwards}
+  @keyframes walk-in{to{opacity:1;transform:translateY(0)}}@keyframes walk-copy-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}@keyframes live-pulse{50%{box-shadow:0 0 0 10px #dcb17b08}}
+
+  @media(max-width:1000px){.inner{padding:76px 0 82px}.walkthrough-layout{grid-template-columns:230px minmax(0,1fr)}.walkthrough-step button{grid-template-columns:92px minmax(0,1fr) 34px}.step-copy{margin-left:128px;margin-right:52px}}
+  @media(max-width:700px){.inner{width:calc(100% - 40px);padding:58px 0 64px}.intro{margin-bottom:28px}h2{font-size:clamp(34px,9vw,43px)}.intro-copy{font-size:14px}.walkthrough-layout{display:block}.live-call{min-height:210px;border-right:0;border-bottom:1px solid #4f676b}.call-timer{margin:26px 0 18px}.call-timer strong{font-size:62px}.live-call>p{font-size:17px}.live-call>a{left:auto;width:160px}.walkthrough-step button{min-height:96px;grid-template-columns:82px minmax(0,1fr) 32px;padding:14px 12px}.step-time{font-size:14px}.step-title{font-size:19px}.step-copy{margin:-12px 44px 0 106px;padding-bottom:20px;font-size:13.5px}}
+  @media(prefers-reduced-motion:reduce){.live-dot,.walkthrough-layout,.step-copy{animation:none}.walkthrough-step button,.step-marker span{transition:none}}
+</style>

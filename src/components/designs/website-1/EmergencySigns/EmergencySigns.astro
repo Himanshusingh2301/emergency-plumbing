@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import shutoffPhoto from './main-shutoff.png';
+
+const signs = [
+  {
+    title: 'Active Burst or Split Pipe',
+    description: 'Water is spraying, pouring through a ceiling, or pooling fast under a sink, crawlspace, or basement.',
+  },
+  {
+    title: 'Main Sewer Backup',
+    description: 'Sewage or foul-smelling water is rising in a basement floor drain, shower, or tub—especially when you flush a toilet or run the washer.',
+  },
+  {
+    title: 'Leaking or Flooding Water Heater',
+    description: 'Rust-colored water is pooling around the tank base, or the temperature-pressure (T&P) relief valve is discharging continuously.',
+  },
+  {
+    title: 'No Water Throughout the House',
+    description: 'Every faucet runs dry while your neighbors still have water—often a sign of a broken underground main line or frozen supply pipe.',
+  },
+  {
+    title: 'Sudden, Unexplained Water Pressure Drop',
+    description: 'Pressure plunges across the whole house with no City of Atlanta or county outage reported.',
+  },
+  {
+    title: 'Soggy Yard or Bubbling Water Near the Meter',
+    description: 'Standing water or a sinkhole appears in your front yard over the main water line during dry weather.',
+  },
+  {
+    title: 'Warm Spots on a Concrete Slab Floor',
+    description: 'A hot-water line under your slab has ruptured, quietly eroding the soil beneath your foundation.',
+  },
+  {
+    title: 'Sump Pump Failure During Heavy Rain',
+    description: 'Storm runoff is rising in your basement or crawlspace pit while the pump hums, clicks, or will not turn on.',
+  },
+];
+---
+
+<section class="emergency-signs" id="emergency-signs" aria-labelledby="signs-heading">
+  <div class="inner">
+    <header class="intro">
+      <h2 id="signs-heading">8 Signs You Need an Emergency Plumber Right Now</h2>
+      <p>Not every drip needs a 2 AM visit. If you see any of the eight signs below, water or sewage is actively damaging your home—call <a href="tel:+14040000000">(404) XXX-XXXX</a> immediately:</p>
+    </header>
+
+    <div class="content">
+      <aside class="guidance" aria-labelledby="shutoff-heading">
+        <figure class="guidance-photo"><Image src={shutoffPhoto} width={700} format="webp" quality={82} alt="Hand turning a main water shutoff valve on a copper pipe" loading="lazy" /></figure>
+        <div class="guidance-copy">
+          <h3 id="shutoff-heading">Don’t Know Where Your Main Shutoff Valve Is?</h3>
+          <p>Stay on the line. Our live dispatcher will walk you step-by-step to your crawlspace, basement, or street-side shutoff valve for free while we match your licensed local plumber.</p>
+          <a href="tel:+14040000000">Call (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
+          <em>Stop the water first.</em>
+        </div>
+      </aside>
+
+      <ol class="signs">
+        {signs.map((sign, index) => <li class="sign">
+          <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div class="sign-copy"><h3>{sign.title}</h3><p>{sign.description}</p></div>
+        </li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('.emergency-signs');
+  if (section && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    section.classList.add('will-animate');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.15 });
+    section.querySelectorAll('.sign').forEach((sign) => observer.observe(sign));
+  }
+</script>
+
+<style>
+  .emergency-signs{background:#f9faf8;color:#19343e;font-family:'Segoe UI',Arial,sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:86px 0 100px}
+  .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:8%;align-items:end;padding-bottom:39px;margin-bottom:47px;border-bottom:1px solid #d8e1dc}
+  h2{max-width:650px;margin:0;font-size:clamp(35px,3.7vw,52px);font-weight:650;line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+  .intro p{max-width:520px;margin:0 0 4px;color:#52666a;font-size:15px;line-height:1.72}
+  .intro a{color:#975b35;font-weight:750;text-decoration-color:#c0916d;text-underline-offset:3px}
+  .content{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr);gap:clamp(48px,6vw,92px);align-items:start}
+  .guidance{position:sticky;top:24px;background:#edf2ee;border:1px solid #d8e2da}
+  .guidance-photo{height:276px;margin:0;overflow:hidden;background:#d7ddd5}
+  .guidance-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:43% center;transition:transform .6s ease}
+  .guidance:hover .guidance-photo img{transform:scale(1.035)}
+  .guidance-copy{padding:27px 30px 30px}
+  .guidance h3{margin:0 0 12px;font-size:clamp(24px,2.2vw,29px);font-weight:650;line-height:1.2;letter-spacing:-.03em}
+  .guidance p{margin:0;color:#4b6265;font-size:14px;line-height:1.7}
+  .guidance a{width:max-content;max-width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:23px;padding:15px 18px;background:#19343e;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;transition:background-color .25s ease,transform .25s ease}
+  .guidance a:hover{background:#2b505a;transform:translateY(-2px)}
+  .guidance a:focus-visible{outline:2px solid #ad7140;outline-offset:4px}
+  .guidance em{display:block;margin-top:12px;color:#795f4f;font:italic 16px Georgia,serif}
+  .signs{list-style:none;margin:0;padding:0;border-top:1px solid #cbd8d1}
+  .sign{display:grid;grid-template-columns:53px minmax(0,1fr);gap:20px;padding:24px 10px 25px 0;border-bottom:1px solid #cbd8d1;transition:background-color .3s ease,transform .3s ease}
+  .sign:hover{background:#eef3ef}
+  .number{color:#aa754a;font:600 28px/1 Georgia,serif;transition:color .3s ease,transform .3s ease}
+  .sign:hover .number{color:#7f4e2e;transform:translateX(4px)}
+  .sign h3{margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.28;letter-spacing:-.025em}
+  .sign p{max-width:590px;margin:0;color:#53666b;font-size:14px;line-height:1.65}
+  .will-animate .sign{opacity:0;transform:translateY(14px)}
+  .will-animate .sign.is-visible{opacity:1;transform:translateY(0)}
+  @media(max-width:950px){.content{gap:35px;grid-template-columns:minmax(285px,.86fr) minmax(0,1.14fr)}.guidance-photo{height:235px}.guidance-copy{padding:24px}.guidance h3{font-size:24px}.sign{grid-template-columns:42px 1fr;gap:13px;padding:21px 0}.number{font-size:25px}.sign h3{font-size:18px}.sign p{font-size:13px}}
+  @media(max-width:760px){.inner{width:calc(100% - 40px);padding:59px 0 69px}.intro{grid-template-columns:1fr;gap:19px;padding-bottom:28px;margin-bottom:27px}h2{font-size:clamp(33px,8vw,42px)}.intro p{font-size:14px}.content{display:flex;flex-direction:column;gap:28px}.signs{order:1;width:100%}.sign{padding:21px 0}.guidance{order:2;position:static;width:100%}.guidance-photo{height:220px}.guidance-copy{padding:24px}.guidance h3{font-size:24px}.guidance p{font-size:13px}}
+  @media(prefers-reduced-motion:reduce){.sign,.number,.guidance-photo img,.guidance a{transition:none}.will-animate .sign{opacity:1;transform:none}}
+</style>

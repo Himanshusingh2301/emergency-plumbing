@@ -1,0 +1,76 @@
+<section class="features" id="service-area" aria-label="Emergency plumbing service features">
+  <div class="feature-band">
+    <div class="grid">
+      <article class="item">
+        <span class="icon-wrap"><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 4.8 12 4l3.1 6.1-2.7 2.4a22 22 0 0 0 7.1 7.1l2.4-2.7L28 20l-.8 3.8a4 4 0 0 1-4.4 3.1C13.1 25.6 6.4 18.9 5.1 9.2a4 4 0 0 1 3.1-4.4Z" /></svg></span>
+        <div class="copy"><h3>24/7 Live Dispatch</h3><p>Real people answer day, night, weekends, and holidays across Metro Atlanta.</p></div>
+      </article>
+      <article class="item">
+        <span class="icon-wrap"><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3.5 26 7v8.4c0 6.1-3.7 10.3-10 13.1C9.7 25.7 6 21.5 6 15.4V7l10-3.5Z" /><path d="m11.6 16.1 3 3 5.9-6.4" /></svg></span>
+        <div class="copy"><h3>Georgia-Licensed Plumbers</h3><p>Vetted independent Master and Journeyman plumbers licensed by the State of Georgia.</p></div>
+      </article>
+      <article class="item">
+        <span class="icon-wrap"><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h11l5 5V28H8V3.5Z" /><path d="M19 3.5V9h5M12 14h8M12 18h8M12 22h5" /></svg></span>
+        <div class="copy"><h3>Upfront Fee &amp; Quote Gate</h3><p>Dispatch fee stated on the phone; written repair quote approved before work starts.</p></div>
+      </article>
+      <article class="item">
+        <span class="icon-wrap"><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h18v24l-3-2-3 2-3-2-3 2-3-2-3 2V4Z" /><path d="M11 10h10M11 15h10M11 20h6" /></svg></span>
+        <div class="copy"><h3>Insurance &amp; DWM-Ready</h3><p>Itemized paid invoices built for Georgia homeowners insurance and City of Atlanta DWM leak credits.</p></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="answer"><div class="answer-inner"><p class="label">QUICK ANSWER</p><div class="answer-copy"><h2>Need an emergency plumber in Atlanta right now?</h2><p>Call <strong>Josh Emergency Plumbers</strong> at <strong>(404) XXX-XXXX</strong> 24/7 for burst pipes, main sewer backups, leaking water heaters, and underground water line breaks. We match you with a vetted, licensed local plumber with upfront dispatch fees and written flat-rate quotes before work begins.</p></div></div></div>
+</section>
+
+<script>
+  const features = document.querySelector('.features');
+  if (features && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    features.classList.add('will-animate');
+    const lastItem = features.querySelector('.item:last-child');
+    features.addEventListener('animationend', (event) => {
+      if (event.target === lastItem) features.classList.remove('will-animate', 'is-visible');
+    });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        features.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observer.observe(features);
+  }
+</script>
+
+<style>
+  .features{font-family:'Segoe UI',Arial,sans-serif;scroll-margin-top:20px}
+  .feature-band{background:#fff;color:#19323c}
+  .grid{width:min(1240px,calc(100% - 80px));margin:auto;padding:43px 0 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .item{min-width:0;position:relative;padding:10px 26px 16px;border-right:1px solid #dce3e1;transition:background-color .3s ease,transform .3s ease}
+  .item:first-child{padding-left:0}
+  .item:last-child{padding-right:0;border-right:0}
+  .item::after{content:'';position:absolute;left:26px;right:26px;bottom:0;height:2px;background:#ad7140;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  .item:first-child::after{left:0}.item:last-child::after{right:0}
+  .item:hover{background-color:#f7f9f8;transform:translateY(-3px)}
+  .item:hover::after{transform:scaleX(1)}
+  .icon-wrap{width:56px;height:56px;display:grid;place-items:center;margin-bottom:22px;background:#19343e;transition:background-color .3s ease,transform .3s ease}
+  .item:hover .icon-wrap{background:#28505b;transform:translateY(-3px)}
+  .icon{width:29px;height:29px;display:block;color:#e9b675}
+  .item h3{margin:0 0 10px;font-size:19px;font-weight:650;line-height:1.28;letter-spacing:-.025em}
+  .item p{max-width:260px;margin:0;color:#526368;font-size:13.5px;line-height:1.68}
+  .will-animate .item{opacity:0;transform:translateY(18px)}
+  .will-animate.is-visible .item{animation:feature-in .65s cubic-bezier(.2,.7,.2,1) both}
+  .will-animate.is-visible .item:nth-child(2){animation-delay:.09s}
+  .will-animate.is-visible .item:nth-child(3){animation-delay:.18s}
+  .will-animate.is-visible .item:nth-child(4){animation-delay:.27s}
+  @keyframes feature-in{to{opacity:1;transform:translateY(0)}}
+  .answer{background:#e8eeed;border-bottom:1px solid #d6e0dd;color:#19323c}
+  .answer-inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:42px 0 48px;display:grid;grid-template-columns:215px 1fr;gap:35px}
+  .label{font-size:10px;font-weight:800;letter-spacing:.15em;color:#906439;margin:7px 0 0}
+  .answer-copy{border-left:2px solid #b87942;padding-left:30px;max-width:870px}
+  .answer h2{font-size:clamp(23px,2.2vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:650;margin:0 0 12px}
+  .answer-copy p{font-size:14px;line-height:1.7;color:#465e63;margin:0}
+  .answer-copy strong{color:#19323c;font-weight:700}
+  @media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0}.item{padding:27px!important}.item:nth-child(odd){padding-left:0!important}.item:nth-child(even){border-right:0;padding-right:0!important}.item:nth-child(n+3){border-top:1px solid #dce3e1}.item::after{left:27px;right:27px}.item:nth-child(odd)::after{left:0}.item:nth-child(even)::after{right:0}.answer-inner{grid-template-columns:150px 1fr;gap:20px}}
+  @media(max-width:620px){.grid,.answer-inner{width:calc(100% - 40px)}.grid{grid-template-columns:1fr;padding:14px 0}.item,.item:nth-child(odd),.item:nth-child(even){border-right:0;padding:25px 0!important}.item:nth-child(n+3){border-top:0}.item+.item{border-top:1px solid #dce3e1}.item::after,.item:nth-child(odd)::after,.item:nth-child(even)::after{left:0;right:0}.icon-wrap{width:50px;height:50px;margin-bottom:15px}.icon{width:27px;height:27px}.item h3{font-size:18px;margin-bottom:7px}.item p{max-width:none}.answer-inner{display:block;padding:34px 0 40px}.label{margin:0 0 14px}.answer-copy{padding-left:18px}.answer h2{font-size:23px}.answer-copy p{font-size:13px}}
+  @media(prefers-reduced-motion:reduce){.item,.icon-wrap,.item::after{transition:none}.will-animate .item{opacity:1;transform:none;animation:none}}
+</style>

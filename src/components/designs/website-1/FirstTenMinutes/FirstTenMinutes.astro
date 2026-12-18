@@ -1,0 +1,163 @@
+---
+interface EmergencyStep {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  steps?: EmergencyStep[];
+  phoneDisplay?: string;
+  phoneHref?: string;
+}
+
+const {
+  heading = 'What to Do in the First 10 Minutes While Help Is on the Way',
+  intro = 'While your plumber is on the way, the next 10 minutes decide whether you face a simple pipe repair or a full floor replacement. Follow these steps in order—only if it is safe to do so:',
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+14040000000',
+  steps = [
+    {
+      title: 'Shut Off the Main Water Valve',
+      description: 'Check your basement, crawlspace, garage wall, or utility closet for a wheel valve or lever handle. If you cannot find it inside, use a meter key or pliers at the street-side meter box only if accessible without forcing it. Call us and our dispatcher will walk you to it.',
+    },
+    {
+      title: 'Stay Out of Standing Water Near Power',
+      description: 'Never step into a flooded basement or crawlspace if water is touching outlets, appliances, or your electrical panel. If the panel is dry and safe to reach, flip the breaker for the flooded area; if not, stay clear and wait for a professional.',
+    },
+    {
+      title: 'Shut Down a Leaking Water Heater',
+      description: 'Turn off the water heater’s dedicated circuit breaker for electric units or switch its control dial to “Off,” then close the cold-water shutoff valve on the pipe entering the top of the tank.',
+    },
+    {
+      title: 'Open a Low Faucet to Relieve Pressure',
+      description: 'Once the main water is off, open the lowest cold-water faucet in your home, such as a basement tub or outdoor spigot, to drain trapped pressure out of the pipes.',
+    },
+    {
+      title: 'Stop Running Drains During a Sewer Backup',
+      description: 'Do not flush toilets, run washing machines, or pour chemical drain cleaners down the pipe. Chemicals can trap caustic fumes and make clearing the line harder.',
+    },
+    {
+      title: 'Take Timestamped Photos & Video',
+      description: 'Before mopping up or moving soaked rugs, photograph and record the active leak, water line on baseboards, and damaged flooring. Georgia homeowners insurance adjusters rely on this proof alongside the plumber’s paid invoice.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="first-ten" aria-labelledby="first-ten-heading">
+  <div class="inner">
+    <header class="intro">
+      <p class="kicker">Emergency action plan</p>
+      <h2 id="first-ten-heading">{heading}</h2>
+      <p class="intro-copy">{intro}</p>
+    </header>
+
+    <div class="ten-layout">
+      <aside class="time-rail" aria-hidden="true">
+        <span class="time-label">First 10 minutes</span>
+        <div class="clock"><strong>10</strong><span>MIN</span></div>
+        <p>Protect the home first.<br />Repair work comes second.</p>
+      </aside>
+
+      <ol class="step-list">
+        {steps.map((step, index) => (
+          <li class:list={['first-step', { 'is-active': index === 0 }]} data-first-step={index}>
+            <button type="button" aria-expanded={index === 0 ? 'true' : 'false'}>
+              <span class="step-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="step-title">{step.title}</span>
+              <span class="step-toggle" aria-hidden="true">−</span>
+            </button>
+            <div class="step-copy" hidden={index !== 0}>{step.description}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <aside class="first-ten-cta">
+      <p><strong>Stuck on step one?</strong> Do not waste minutes guessing. Call right now—we will guide you to your shutoff valve on the phone while we match your plumber.</p>
+      <a href={phoneHref}><span>Live dispatch guidance</span><strong>{phoneDisplay}</strong><b aria-hidden="true">↗</b></a>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const tenSection = document.querySelector<HTMLElement>('.first-ten');
+  if (tenSection) {
+    const items = [...tenSection.querySelectorAll<HTMLElement>('[data-first-step]')];
+
+    items.forEach((item) => {
+      item.querySelector('button')?.addEventListener('click', () => {
+        const opening = !item.classList.contains('is-active');
+
+        items.forEach((other) => {
+          other.classList.remove('is-active');
+          other.querySelector('button')?.setAttribute('aria-expanded', 'false');
+          const copy = other.querySelector<HTMLElement>('.step-copy');
+          if (copy) copy.hidden = true;
+          const toggle = other.querySelector<HTMLElement>('.step-toggle');
+          if (toggle) toggle.textContent = '+';
+        });
+
+        if (opening) {
+          item.classList.add('is-active');
+          item.querySelector('button')?.setAttribute('aria-expanded', 'true');
+          const copy = item.querySelector<HTMLElement>('.step-copy');
+          if (copy) copy.hidden = false;
+          const toggle = item.querySelector<HTMLElement>('.step-toggle');
+          if (toggle) toggle.textContent = '−';
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tenSection.classList.add('will-animate');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          tenSection.classList.add('is-visible');
+          observer.disconnect();
+        }
+      }, { threshold: 0.12 });
+      observer.observe(tenSection);
+    }
+  }
+</script>
+
+<style>
+  .first-ten{background:#f4f5ef;color:#18323a;font-family:Arial,"Helvetica Neue",sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:92px 0 100px}
+  .intro{max-width:980px;margin:0 auto 44px;text-align:center}
+  .kicker{display:none}
+  h2{max-width:900px;margin:0 auto;font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,4.2vw,58px);font-weight:500;line-height:1.02;letter-spacing:-.055em;text-wrap:balance;color:#18323a}
+  .intro-copy{max-width:760px;margin:20px auto 0;color:#586a6b;font-size:15.5px;line-height:1.72}
+
+  .ten-layout{display:grid;grid-template-columns:205px minmax(0,1fr);border:1px solid #ced8d3;background:#fff}
+  .time-rail{min-height:520px;padding:30px 22px;border-right:1px solid #ced8d3;background:#18323a;color:#fff}
+  .time-label{display:block;color:#dcb17b;font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+  .clock{width:118px;height:118px;margin:64px auto 42px;display:grid;place-content:center;text-align:center;border:1px solid #9cb0af;border-radius:50%;color:#fff;position:relative}
+  .clock:before{content:'';position:absolute;inset:7px;border:1px dashed #7f9694;border-radius:50%}.clock:after{content:'';position:absolute;width:8px;height:8px;left:55px;top:-4px;border-radius:50%;background:#dfb77d}
+  .clock strong{font-family:Georgia,serif;font-size:44px;font-weight:500;line-height:.88}.clock span{margin-top:8px;font-size:8px;font-weight:800;letter-spacing:.16em;color:#d4dedb}
+  .time-rail p{margin:0;text-align:center;color:#c3d0cd;font-family:Georgia,serif;font-size:14px;font-style:italic;line-height:1.55}
+
+  .step-list{margin:0;padding:0;list-style:none}
+  .first-step{border-bottom:1px solid #dce3df}.first-step:last-child{border-bottom:0}
+  .first-step button{width:100%;min-height:86px;display:grid;grid-template-columns:58px minmax(0,1fr) 38px;align-items:center;gap:12px;padding:10px 20px;border:0;background:#fff;color:#18323a;text-align:left;cursor:pointer;transition:background-color .25s ease,color .25s ease}
+  .first-step button:hover{background:#edf2ed}.first-step button:focus-visible{outline:3px solid #a66e42;outline-offset:-4px}
+  .step-index{color:#a66e42;font-family:Georgia,serif;font-size:19px;font-style:italic}
+  .step-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,1.7vw,24px);font-weight:500;letter-spacing:-.025em}
+  .step-toggle{width:34px;height:34px;display:grid;place-items:center;border:1px solid #bdc9c4;border-radius:50%;color:#a66e42;font-size:17px;line-height:1;transition:background-color .25s ease,color .25s ease,transform .25s ease}
+  .first-step.is-active{background:#edf2ed}.first-step.is-active button{background:#edf2ed}.first-step.is-active .step-toggle{background:#183a23;border-color:#183a23;color:#fff;transform:rotate(180deg)}
+  .step-copy{margin:-3px 64px 0 90px;padding:0 0 25px;color:#566a6b;font-size:14.5px;line-height:1.72;animation:step-copy-in .28s ease-out both}
+
+  .first-ten-cta{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;padding:24px 26px;border-left:4px solid #deb67e;background:#18323a;color:#fff}
+  .first-ten-cta p{max-width:760px;margin:0;color:#d1ddda;font-size:14px;line-height:1.65}.first-ten-cta p strong{color:#fff}
+  .first-ten-cta>a{min-width:260px;display:grid;grid-template-columns:1fr auto;gap:3px 16px;align-items:center;padding:14px 16px;background:#deb67e;color:#18323a;text-decoration:none}.first-ten-cta>a span{font-size:8.5px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.first-ten-cta>a strong{grid-row:2;font-size:16px}.first-ten-cta>a b{grid-column:2;grid-row:1/span 2;font-size:16px;transition:transform .22s ease}.first-ten-cta>a:hover b{transform:translate(3px,-3px)}.first-ten-cta>a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+  .will-animate .ten-layout,.will-animate .first-ten-cta{opacity:0;transform:translateY(12px)}.will-animate.is-visible .ten-layout{animation:ten-in .6s ease-out forwards}.will-animate.is-visible .first-ten-cta{animation:ten-in .6s ease-out .12s forwards}
+  @keyframes ten-in{to{opacity:1;transform:translateY(0)}}@keyframes step-copy-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}
+
+  @media(max-width:1000px){.inner{padding:76px 0 82px}.ten-layout{grid-template-columns:160px minmax(0,1fr)}.time-rail{padding:24px 14px}.clock{width:104px;height:104px}.clock:after{left:48px}.first-ten-cta>a{min-width:220px}}
+  @media(max-width:700px){.inner{width:calc(100% - 40px);padding:58px 0 64px}.intro{margin-bottom:30px}h2{font-size:clamp(34px,9vw,43px)}.intro-copy{font-size:14px}.ten-layout{display:block}.time-rail{min-height:0;height:88px;display:grid;grid-template-columns:1fr 70px;align-items:center;padding:10px 14px;border-right:0;border-bottom:1px solid #355159}.time-label{grid-column:1}.clock{grid-column:2;grid-row:1;width:66px;height:66px;margin:0}.clock:before{inset:5px}.clock:after{display:none}.clock strong{font-size:29px}.clock span{margin-top:4px}.time-rail p{display:none}.first-step button{min-height:74px;grid-template-columns:42px minmax(0,1fr) 34px;gap:8px;padding:8px 10px}.step-index{font-size:17px}.step-title{font-size:19px}.step-copy{margin:-3px 52px 0 62px;padding-bottom:20px;font-size:13.5px}.first-ten-cta{display:block;padding:22px}.first-ten-cta>a{width:100%;min-width:0;margin-top:16px}}
+  @media(prefers-reduced-motion:reduce){.first-step button,.step-toggle,.first-ten-cta>a b{transition:none}.will-animate .ten-layout,.will-animate .first-ten-cta{opacity:1;transform:none;animation:none}.step-copy{animation:none}}
+</style>

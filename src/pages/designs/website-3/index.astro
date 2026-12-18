@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import GalleryBack from '../../../components/gallery/GalleryBack.astro';
+import Hero from '../../../components/designs/website-3/Hero.astro';
+import Proof from '../../../components/designs/website-3/Proof.astro';
+import Services from '../../../components/designs/website-3/Services.astro';
+import FAQ from '../../../components/designs/website-3/FAQ.astro';
+import Close from '../../../components/designs/website-3/Close.astro';
+---
+<SiteLayout title="Emergency Plumbing Austin TX | Pipeworks Pro" description="24/7 emergency plumbing in Austin, Texas. Request a licensed technician for leak detection, drain and sewer repair, water heaters, and flooding.">
+  <main id="top"><GalleryBack /><Hero /><Proof /><Services /><section class="area"><span>SERVICE AREA / GREATER AUSTIN, TEXAS</span><b>Austin · Round Rock · Cedar Park · Pflugerville</b><a href="tel:+18005550147">CONFIRM YOUR LOCATION ↗</a></section><FAQ /><Close /></main>
+</SiteLayout>
+<style>.area{padding:17px max(calc((100% - 1120px)/2),6vw);background:#273d49;color:#e6ece5;display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 8px Inter,sans-serif;letter-spacing:.07em}.area span{color:#abbab6}.area a{color:#f38a66;text-decoration:none}@media(max-width:650px){.area{padding:15px 18px;align-items:flex-start;flex-direction:column;font-size:7px;gap:8px}}</style>

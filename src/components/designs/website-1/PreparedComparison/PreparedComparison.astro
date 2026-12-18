@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import inspectionPhoto from './water-meter-inspection.png';
+
+const comparisons = [
+  {
+    matter: 'After-Hours & Dispatch Fees',
+    prepared: 'Stated clearly on the phone before dispatch',
+    guesswork: 'Hidden until the truck is in your driveway',
+  },
+  {
+    matter: 'Extra Tools & Add-Ons',
+    prepared: 'Written approval required before any specialty add-on starts',
+    guesswork: 'Surprise charges tacked onto the final bill',
+  },
+  {
+    matter: 'Truck Readiness',
+    prepared: 'Stocked for Atlanta’s copper, PEX, cast-iron, and polybutylene repairs',
+    guesswork: 'Multiple supply-house runs while your water stays off',
+  },
+  {
+    matter: 'Root-Cause Verification',
+    prepared: 'Pinpoints the exact leak or blockage before cutting drywall or digging clay',
+    guesswork: 'Tears open walls or yards by trial and error',
+  },
+  {
+    matter: 'Billing & Utility Proof',
+    prepared: 'Itemized paid invoice formatted for insurance claims and county water credits',
+    guesswork: 'Vague handwritten receipt that utilities reject',
+  },
+];
+---
+
+<section class="comparison" id="prepared-specialist" aria-labelledby="comparison-heading">
+  <div class="inner">
+    <h2 id="comparison-heading">Prepared Local Specialist <span>vs.</span> Blind Guesswork</h2>
+
+    <div class="table-shell">
+      <table>
+        <colgroup><col class="matter-col" /><col class="prepared-col" /><col class="guesswork-col" /></colgroup>
+        <thead><tr>
+          <th scope="col">What Matters Most</th>
+          <th scope="col" class="prepared-head">Prepared Specialist <span>(via Josh Emergency Plumbers)</span></th>
+          <th scope="col">Typical Blind-Guesswork Dispatcher</th>
+        </tr></thead>
+        <tbody>
+          {comparisons.map((row) => <tr>
+            <th scope="row">{row.matter}</th>
+            <td class="prepared" data-label="Prepared Specialist">{row.prepared}</td>
+            <td class="guesswork" data-label="Typical Blind-Guesswork Dispatcher">{row.guesswork}</td>
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="second-opinion" aria-labelledby="second-opinion-heading">
+      <div class="opinion-copy">
+        <h3 id="second-opinion-heading">Already Quoted a Major Dig or Full Replacement? Get a Second Opinion.</h3>
+        <p>If another company told you to dig up your yard, jackhammer your slab, or replace your entire water heater on the spot, pause before you sign. Call <strong>(404) XXX-XXXX</strong> to have a vetted, licensed local specialist verify the diagnosis first.</p>
+        <a href="tel:+14040000000" aria-label="Call Josh Emergency Plumbers at (404) XXX-XXXX">Call (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="opinion-photo"><Image src={inspectionPhoto} width={800} format="webp" quality={82} alt="Plumber checking a residential water meter before excavation" loading="lazy" /></figure>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('.comparison');
+  if (section && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    section.classList.add('will-animate');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        section.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.1 });
+    observer.observe(section);
+  }
+</script>
+
+<style>
+  .comparison{background:#f7f8f5;color:#19343e;font-family:'Segoe UI',Arial,sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:88px 0 100px}
+  h2{margin:0 0 34px;text-align:center;font-size:clamp(30px,2.9vw,40px);font-weight:650;line-height:1.12;letter-spacing:-.04em;white-space:nowrap}
+  h2 span{color:#a36d3d;font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.06em}
+  .table-shell{border:1px solid #d8e1dc;background:#fff}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+  .matter-col{width:25%}.prepared-col{width:40%}.guesswork-col{width:35%}
+  thead th{padding:22px 25px;background:#edf1ee;color:#243a40;font-size:14px;font-weight:700;line-height:1.35;vertical-align:middle}
+  thead th+th{border-left:1px solid #d8e1dc}
+  thead .prepared-head{background:#19343e;color:#fff;border-left-color:#19343e}
+  .prepared-head span{display:block;margin-top:3px;color:#cbd9d7;font-size:12px;font-weight:400}
+  tbody th,tbody td{padding:21px 25px;border-top:1px solid #d8e1dc;font-size:14px;line-height:1.55;vertical-align:middle}
+  tbody th{font-weight:700;color:#203941}
+  tbody td{border-left:1px solid #d8e1dc}
+  tbody .prepared{background:#eff5f1;color:#24443e;font-weight:550}
+  tbody .guesswork{color:#596a6d}
+  tbody tr:hover th,tbody tr:hover .guesswork{background:#f8faf9}
+  tbody tr:hover .prepared{background:#e4f0e9}
+  .second-opinion{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);background:#19343e;color:#fff;border-left:4px solid #e9b675;overflow:hidden}
+  .opinion-copy{padding:34px 38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+  h3{margin:0 0 11px;font-size:clamp(22px,2.2vw,29px);line-height:1.2;font-weight:650;letter-spacing:-.03em}
+  .second-opinion p{margin:0;color:#d1dddc;font-size:14px;line-height:1.7}
+  .second-opinion strong{color:#fff;font-weight:700}
+  .second-opinion a{min-width:214px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;padding:16px 18px;background:#e9b675;color:#19343e;text-decoration:none;font-size:14px;font-weight:750;white-space:nowrap;transition:background-color .25s ease,transform .25s ease}
+  .second-opinion a:hover{background:#f3cc98;transform:translateY(-2px)}
+  .second-opinion a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .opinion-photo{margin:0;min-height:310px;overflow:hidden;background:#49615b}
+  .opinion-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:63% center;transition:transform .6s ease}
+  .second-opinion:hover .opinion-photo img{transform:scale(1.035)}
+  .will-animate .table-shell,.will-animate .second-opinion{opacity:0;transform:translateY(18px)}
+  .will-animate.is-visible .table-shell{animation:rise-in .65s ease-out forwards}
+  .will-animate.is-visible .second-opinion{animation:rise-in .65s ease-out .16s forwards}
+  @keyframes rise-in{to{opacity:1;transform:translateY(0)}}
+  @media(max-width:900px){.inner{padding:70px 0 80px}thead th,tbody th,tbody td{padding:17px;font-size:13px}.second-opinion{grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr)}.opinion-copy{padding:28px}.second-opinion a{min-width:0}}
+  @media(max-width:900px){h2{white-space:normal;text-wrap:balance}}
+  @media(max-width:700px){.inner{width:calc(100% - 40px);padding:58px 0 68px}h2{margin-bottom:26px;font-size:clamp(32px,8vw,42px)}.table-shell{border:0;background:transparent}table,tbody,tr,tbody th,tbody td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}tbody tr{margin-bottom:14px;border:1px solid #d8e1dc;background:#fff}tbody th{padding:19px 20px;border-top:0;font-size:16px}tbody td{padding:17px 20px;border-left:0;border-top:1px solid #d8e1dc;font-size:13px}tbody td::before{content:attr(data-label);display:block;margin-bottom:7px;color:#6b7b7b;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.prepared::before{color:#42715d}.second-opinion{display:flex;flex-direction:column;margin-top:25px}.opinion-copy{padding:27px 24px}.second-opinion p{font-size:13px}.second-opinion a{width:max-content;max-width:100%;white-space:normal}.opinion-photo{height:220px;min-height:0}.opinion-photo img{object-position:58% 65%}h3{font-size:24px}}
+  @media(prefers-reduced-motion:reduce){.will-animate .table-shell,.will-animate .second-opinion{opacity:1;transform:none;animation:none}.second-opinion a,.opinion-photo img{transition:none}}
+</style>

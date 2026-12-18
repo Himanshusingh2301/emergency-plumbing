@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import waterLine from '../CoreServices/water-line.webp';
+import pipeRepair from '../CoreServices/pipe-repair.webp';
+import sewerClearing from '../CoreServices/sewer-clearing.webp';
+
+interface Trigger {
+  title: string;
+  description: string;
+  icon: 'soil' | 'pipes' | 'roots';
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  triggers?: Trigger[];
+}
+
+const {
+  heading = 'Why Plumbing Emergencies Happen Across Metro Atlanta',
+  intro = 'Atlanta’s soil, tree canopy, and mix of historic and boom-era homes put constant stress on residential plumbing. Knowing what fails in your part of the metro helps your plumber bring the right parts on the first trip.',
+  triggers = [
+    {
+      title: 'Georgia Red Clay Soil Shifting',
+      description: 'Heavy summer storms soak Atlanta’s dense red clay, and dry spells shrink it. That constant expansion and contraction bends underground main water lines and cracks rigid sewer laterals.',
+      icon: 'soil',
+      image: waterLine,
+      imageAlt: 'Water service line repair exposed in Georgia red clay',
+    },
+    {
+      title: 'Aging Intown Pipes & 1980s–90s Polybutylene (PB)',
+      description: 'Historic intown homes often still run on corroded galvanized supply lines and brittle cast-iron sewer stacks, while thousands of 1980s–1990s Metro Atlanta homes contain gray polybutylene (PB) pipes prone to sudden splits.',
+      icon: 'pipes',
+      image: pipeRepair,
+      imageAlt: 'Plumber repairing residential supply piping',
+    },
+    {
+      title: 'Mature Oak & Pine Roots + Sudden Cold Snaps',
+      description: 'Atlanta’s “City in a Forest” tree roots hunt for moisture inside tiny sewer joint cracks—and brief January freezes burst exposed crawlspace and exterior-wall pipes not built for northern winters.',
+      icon: 'roots',
+      image: sewerClearing,
+      imageAlt: 'Professional sewer clearing equipment at a residential cleanout',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="atlanta-triggers" aria-labelledby="atlanta-triggers-heading">
+  <div class="inner">
+    <header class="intro">
+      <div>
+        <h2 id="atlanta-triggers-heading">{heading}</h2>
+      </div>
+      <p class="intro-copy">{intro}</p>
+    </header>
+
+    <div class="trigger-grid">
+      {triggers.map((trigger, index) => (
+        <article class="trigger-card">
+          <figure class="trigger-photo">
+            <Image src={trigger.image} width={720} format="webp" quality={86} alt={trigger.imageAlt} loading="lazy" />
+            <span class="number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="icon" aria-hidden="true">
+              {trigger.icon === 'soil' && (
+                <svg viewBox="0 0 48 48"><path d="M8 15h32M8 31h32M12 15c0 5 5 5 5 10s-5 6-5 11M36 15c0 5-5 5-5 10s5 6 5 11"/><path d="M17 25c5-4 9 4 14 0"/></svg>
+              )}
+              {trigger.icon === 'pipes' && (
+                <svg viewBox="0 0 48 48"><path d="M7 15h13v18h21M20 15v7h21M7 15v-5M41 33v7M20 33v7"/><circle cx="20" cy="15" r="4"/></svg>
+              )}
+              {trigger.icon === 'roots' && (
+                <svg viewBox="0 0 48 48"><path d="M24 42V22M24 22c-5-6-11-7-16-7M24 22c5-6 11-7 16-7M24 28c-7-2-11-1-15 3M24 28c7-2 11-1 15 3M24 22c-2-7 0-12 4-16M24 22c-7-1-10-5-11-10"/><circle cx="24" cy="42" r="2"/></svg>
+              )}
+            </span>
+          </figure>
+          <div class="trigger-copy">
+            <h3>{trigger.title}</h3>
+            <p>{trigger.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const triggerSection = document.querySelector<HTMLElement>('.atlanta-triggers');
+  if (triggerSection && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    triggerSection.classList.add('will-animate');
+    const cards = [...triggerSection.querySelectorAll<HTMLElement>('.trigger-card')];
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        triggerSection.classList.add('is-visible');
+        cards.forEach((card, index) => card.style.setProperty('--card-delay', `${index * 110}ms`));
+        observer.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observer.observe(triggerSection);
+  }
+</script>
+
+<style>
+  .atlanta-triggers{background:#f7f8f5;color:#19343e;font-family:'Segoe UI',Arial,sans-serif;scroll-margin-top:20px}
+  .inner{width:min(1240px,calc(100% - 80px));margin:auto;padding:92px 0 100px}
+  .intro{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);gap:7%;align-items:end;margin-bottom:44px}
+  h2{max-width:760px;margin:0;color:#19343e;font-size:clamp(36px,3.8vw,54px);line-height:1.02;font-weight:650;letter-spacing:-.045em;text-wrap:balance}
+  .intro-copy{max-width:470px;margin:0 0 5px;color:#52666b;font-size:15px;line-height:1.75}
+
+  .trigger-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:18px}
+  .trigger-card{min-width:0;overflow:hidden;background:#fff;color:#19343e;border:1px solid #dbe3df;transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease}
+  .trigger-card:hover{transform:translateY(-4px);border-color:#b9c8c2;box-shadow:0 16px 36px #18343e12}
+  .trigger-card:first-child{grid-row:1/span 2;background:#19343e;color:#fff;border-color:#19343e}
+  .trigger-card:nth-child(n+2){display:grid;grid-template-columns:190px minmax(0,1fr);align-items:stretch}
+  .trigger-photo{height:220px;margin:0;position:relative;overflow:hidden;background:#d9dfdc}
+  .trigger-card:first-child .trigger-photo{height:330px}
+  .trigger-card:nth-child(n+2) .trigger-photo{height:100%;min-height:190px}
+  .trigger-photo :global(img){width:100%;height:100%;display:block;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s ease}
+  .trigger-card:hover .trigger-photo :global(img){transform:scale(1.055);filter:saturate(.88) contrast(1.04)}
+  .number{position:absolute;left:18px;top:18px;width:43px;height:43px;display:grid;place-items:center;background:#f7f8f5;color:#19343e;font:600 14px Georgia,serif;box-shadow:0 8px 20px #0e222a55}
+  .icon{position:absolute;right:18px;bottom:18px;width:58px;height:58px;display:grid;place-items:center;background:#e4b278;color:#19343e;box-shadow:0 8px 20px #0e222a55}
+  .icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .trigger-copy{min-height:260px;padding:27px 28px 32px}
+  .trigger-card:first-child .trigger-copy{min-height:220px;border-top:1px solid #49636a}
+  .trigger-card:first-child h3{max-width:620px;color:#fff;font-size:clamp(25px,2.4vw,34px)}
+  .trigger-card:first-child p{max-width:660px;color:#d1dedf;font-size:15px}
+  .trigger-card:nth-child(n+2) .trigger-copy{min-height:0;padding:24px 22px}
+  .trigger-card:nth-child(n+2) h3{font-size:20px}
+  .trigger-card:nth-child(n+2) p{font-size:13px;line-height:1.62}
+  h3{max-width:340px;margin:0 0 14px;font-size:clamp(21px,1.8vw,25px);line-height:1.16;font-weight:700;letter-spacing:-.028em}
+  .trigger-card p{max-width:340px;margin:0;color:#586b6e;font-size:14px;line-height:1.72}
+
+  .will-animate .trigger-card{opacity:0;transform:translateY(22px)}
+  .will-animate.is-visible .trigger-card{animation:trigger-in .7s cubic-bezier(.2,.7,.2,1) var(--card-delay,0ms) both}
+  @keyframes trigger-in{to{opacity:1;transform:translateY(0)}}
+
+  @media(max-width:1000px){.inner{padding:76px 0 82px}.intro{gap:40px}.trigger-grid{grid-template-columns:1fr;grid-template-rows:auto}.trigger-card:first-child{grid-row:auto}.trigger-card:nth-child(n+2){grid-template-columns:220px minmax(0,1fr)}.trigger-card:first-child .trigger-photo{height:300px}.trigger-card:nth-child(n+2) .trigger-photo{min-height:210px}.trigger-card:nth-child(n+2) p,h3{max-width:none}}
+  @media(max-width:700px){.inner{width:calc(100% - 40px);padding:58px 0 68px}.intro{display:block;margin-bottom:30px}h2{font-size:clamp(34px,9vw,43px)}.intro-copy{margin-top:18px;font-size:14px}.trigger-grid{display:block}.trigger-card{margin-top:14px}.trigger-card:first-child{margin-top:0}.trigger-card:nth-child(n+2){display:block}.trigger-card:first-child .trigger-photo,.trigger-card:nth-child(n+2) .trigger-photo{height:210px;min-height:0}.trigger-copy,.trigger-card:first-child .trigger-copy,.trigger-card:nth-child(n+2) .trigger-copy{min-height:0;padding:24px 22px 27px}.trigger-card:first-child h3{font-size:25px}.trigger-card:first-child p{font-size:13px}.trigger-card:nth-child(n+2) h3{font-size:21px}.icon{width:52px;height:52px}.icon svg{width:30px;height:30px}}
+  @media(prefers-reduced-motion:reduce){.trigger-card,.trigger-photo :global(img){transition:none}.trigger-card:hover{transform:none}.will-animate .trigger-card{opacity:1;transform:none;animation:none}}
+</style>
