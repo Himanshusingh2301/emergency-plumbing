@@ -1,0 +1,205 @@
+---
+interface EquipmentItem {
+  name: string;
+  shortName: string;
+  whatItDoes: string;
+  homeownerBenefit: string;
+}
+
+interface Props {
+  sectionId?: string;
+  heading?: string;
+  intro?: string;
+  equipment?: EquipmentItem[];
+}
+
+const {
+  sectionId = 'diagnostic-equipment',
+  heading = 'Professional Diagnostic & Repair Equipment',
+  intro = 'Guesswork tears up drywall and digs unnecessary trenches in Georgia red clay. The licensed local plumbers we dispatch carry specialized tools to pinpoint the exact failure before making a cut.',
+  equipment = [
+    {
+      name: 'HD Sewer Camera & Sonde Locator',
+      shortName: 'Sewer camera',
+      whatItDoes: 'Sends a waterproof fiber-optic camera down your main line and marks exact pipe depth above ground.',
+      homeownerBenefit: 'You see live proof of root intrusion or cracked cast-iron—no blind yard digging.',
+    },
+    {
+      name: 'High-Pressure Hydro-Jetter',
+      shortName: 'Hydro-jetter',
+      whatItDoes: 'Scours the full inside wall of sewer laterals with pressurized water to clear grease, scale, and oak/pine roots.',
+      homeownerBenefit: 'Restores full pipe flow instead of poking a small hole that backs up next week.',
+    },
+    {
+      name: 'Acoustic & Electronic Leak Locator',
+      shortName: 'Leak locator',
+      whatItDoes: 'Tracks the sound and path of pressurized water escaping under concrete slabs or underground main lines.',
+      homeownerBenefit: 'Pinpoints hidden leaks within inches before cutting a floor or opening your lawn.',
+    },
+    {
+      name: 'ProPress & PEX Expansion Tools',
+      shortName: 'Pipe tools',
+      whatItDoes: 'Seals copper and PEX pipe joints mechanically without open torches or solder wait times.',
+      homeownerBenefit: 'Restores water pressure fast—even on damp pipes in tight Atlanta crawlspaces.',
+    },
+    {
+      name: 'Digital Moisture Meter',
+      shortName: 'Moisture meter',
+      whatItDoes: 'Reads hidden water saturation inside drywall, baseboards, and subfloors without cutting holes.',
+      homeownerBenefit: 'Maps the true spread of water damage so your insurance documentation is airtight.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="diagnostic-equipment" id={sectionId} aria-labelledby={`${sectionId}-heading`}>
+  <div class="inner">
+    <header class="section-heading">
+      <h2 id={`${sectionId}-heading`}>{heading}</h2>
+      <p>{intro}</p>
+    </header>
+
+    <div class="equipment-browser">
+      <div class="equipment-tabs" role="tablist" aria-label="Diagnostic and repair equipment">
+        {equipment.map((item, index) => (
+          <button
+            type="button"
+            class:list={['equipment-tab', { 'is-active': index === 0 }]}
+            id={`${sectionId}-tab-${index}`}
+            aria-controls={`${sectionId}-panel-${index}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            data-equipment-index={index}
+            tabindex={index === 0 ? 0 : -1}
+          >
+            <span class="tab-number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="tab-name">{item.shortName}</span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="equipment-panels">
+        {equipment.map((item, index) => (
+          <article
+            class="equipment-panel"
+            id={`${sectionId}-panel-${index}`}
+            role="tabpanel"
+            aria-labelledby={`${sectionId}-tab-${index}`}
+            tabindex="0"
+            hidden={index !== 0}
+            data-equipment-panel={index}
+          >
+            <header class="panel-heading">
+              <span class="panel-index">TOOL {String(index + 1).padStart(2, '0')} / {String(equipment.length).padStart(2, '0')}</span>
+              <h3>{item.name}</h3>
+            </header>
+            <div class="equipment-facts">
+              <div class="fact">
+                <h4>What it does</h4>
+                <p>{item.whatItDoes}</p>
+              </div>
+              <div class="fact benefit">
+                <h4>Homeowner benefit</h4>
+                <p>{item.homeownerBenefit}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.diagnostic-equipment').forEach((section) => {
+    const tabs = [...section.querySelectorAll<HTMLButtonElement>('[data-equipment-index]')];
+    const panels = [...section.querySelectorAll<HTMLElement>('[data-equipment-panel]')];
+
+    const activate = (index: number, focus = false) => {
+      tabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focus) tab.focus();
+      });
+      panels.forEach((panel, panelIndex) => {
+        panel.hidden = panelIndex !== index;
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? tabs.length - 1
+            : (index + (event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        activate(next, true);
+      });
+    });
+  });
+</script>
+
+<style>
+  .diagnostic-equipment { background: #f3f4ed; color: #1d2529; font-family: var(--font-body); padding: 88px 36px 94px; }
+  .inner { width: min(1280px, 100%); margin: auto; }
+  .section-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: clamp(40px, 8vw, 100px); align-items: end; margin-bottom: 38px; }
+  .section-heading h2 { max-width: 760px; margin: 0; color: #102d4a; font-size: clamp(36px, 3.5vw, 51px); line-height: 1.1; letter-spacing: -.05em; }
+  .section-heading p { max-width: 500px; margin: 0 0 3px; color: #25343c; font-size: 16px; line-height: 1.75; }
+  .equipment-browser { display: grid; grid-template-columns: minmax(220px, .34fr) minmax(0, .66fr); min-height: 390px; background: #fff; border: 1px solid #dfe5e4; box-shadow: 0 12px 30px #173b5c12; }
+  .equipment-tabs { display: flex; flex-direction: column; border-right: 1px solid #dfe5e4; background: #f8f9f6; }
+  .equipment-tab { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) 18px; gap: 10px; align-items: center; flex: 1; min-height: 72px; padding: 14px 18px; border: 0; border-bottom: 1px solid #e3e8e5; background: transparent; color: #30424d; text-align: left; cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .equipment-tab:last-child { border-bottom: 0; }
+  .equipment-tab:hover { background: #edf2ff; }
+  .equipment-tab.is-active { background: #102d4a; color: #fff; box-shadow: inset 4px 0 #f25232; }
+  .equipment-tab:focus-visible { z-index: 1; outline: 3px solid #f25232; outline-offset: -4px; }
+  .tab-number { color: #2451b7; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+  .equipment-tab.is-active .tab-number, .equipment-tab.is-active .tab-arrow { color: #ff9a82; }
+  .tab-name { font-size: 15px; font-weight: 700; line-height: 1.35; }
+  .tab-arrow { color: #f25232; font-size: 17px; transition: transform .2s ease; }
+  .equipment-tab:hover .tab-arrow, .equipment-tab.is-active .tab-arrow { transform: translate(2px, -2px); }
+  .equipment-panels { min-width: 0; }
+  .equipment-panel { min-height: 390px; padding: clamp(30px, 5vw, 62px); }
+  .equipment-panel[hidden] { display: none; }
+  .panel-index { display: block; margin-bottom: 14px; color: #2451b7; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+  .panel-heading h3 { max-width: 690px; margin: 0 0 34px; color: #102d4a; font-size: clamp(28px, 3vw, 39px); line-height: 1.18; letter-spacing: -.045em; }
+  .equipment-facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #dfe5e4; }
+  .fact { padding: 22px 24px 0 0; }
+  .fact + .fact { padding-right: 0; padding-left: 24px; border-left: 1px solid #dfe5e4; }
+  .fact h4 { margin: 0 0 10px; color: #2451b7; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .fact p { margin: 0; color: #25343c; font-size: 16px; line-height: 1.7; }
+  .fact.benefit h4 { color: #c83e25; }
+  @media (max-width: 900px) {
+    .diagnostic-equipment { padding: 70px 25px 78px; }
+    .section-heading { gap: 32px; }
+    .equipment-browser { grid-template-columns: minmax(190px, .36fr) minmax(0, .64fr); }
+    .equipment-panel { padding: 32px; }
+    .equipment-facts { grid-template-columns: 1fr; }
+    .fact { padding: 19px 0; }
+    .fact + .fact { padding: 19px 0 0; border-top: 1px solid #dfe5e4; border-left: 0; }
+  }
+  @media (max-width: 700px) {
+    .diagnostic-equipment { padding: 58px 18px 66px; }
+    .section-heading { display: block; margin-bottom: 27px; }
+    .section-heading h2 { font-size: 36px; }
+    .section-heading p { margin-top: 15px; font-size: 16px; }
+    .equipment-browser { display: block; }
+    .equipment-tabs { display: flex; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid #dfe5e4; scroll-snap-type: x mandatory; }
+    .equipment-tab { flex: 0 0 154px; min-height: 72px; border-right: 1px solid #e3e8e5; border-bottom: 0; scroll-snap-align: start; }
+    .equipment-tab.is-active { box-shadow: inset 0 -4px #f25232; }
+    .equipment-panel { min-height: 0; padding: 27px 22px 30px; }
+    .panel-heading h3 { margin-bottom: 24px; font-size: 29px; }
+    .equipment-facts { grid-template-columns: 1fr; }
+    .fact { padding: 18px 0; }
+    .fact + .fact { padding: 18px 0 0; }
+    .fact p { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .equipment-tab, .tab-arrow { transition: none; }
+    .equipment-tab:hover .tab-arrow, .equipment-tab.is-active .tab-arrow { transform: none; }
+  }
+</style>

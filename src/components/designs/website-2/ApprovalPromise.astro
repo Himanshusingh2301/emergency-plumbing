@@ -1,0 +1,94 @@
+---
+import approvalPhoto from './images/approval-wide.png';
+---
+<section class="approval-promise" id="approval-promise" aria-labelledby="approval-title">
+  <div class="inner">
+    <div class="photo-stage">
+      <img src={approvalPhoto.src} width={approvalPhoto.width} height={approvalPhoto.height} alt="A plumber reviews a written estimate with a homeowner before work begins" loading="lazy" />
+      <div class="shade" aria-hidden="true"></div>
+      <div class="photo-copy">
+        <span class="accent-line" aria-hidden="true"></span>
+        <h2 id="approval-title">Our 3-Step<br /><em>No-Surprise</em><br />Approval Promise</h2>
+        <p>Most homeowners hate calling an emergency plumber because they fear a blank check at 2 AM. <strong>Josh Emergency Plumbers</strong> removes that guesswork with three clear checkpoints before you pay for a repair:</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="number" aria-hidden="true">01 / 03</span><h3>Upfront Dispatch Fee on the Phone</h3><p>Before anyone heads to your home, you hear the exact standard or after-hours dispatch fee—and whether that fee credits toward your repair.</p></li>
+      <li class="step"><span class="number" aria-hidden="true">02 / 03</span><h3>Written Flat-Rate Quote Before Work Starts</h3><p>Your Georgia-licensed specialist inspects the problem and hands you a written, itemized quote. No repair, extra diagnostics, or specialty add-on begins without your signature.</p></li>
+      <li class="step"><span class="number" aria-hidden="true">03 / 03</span><h3>Tested Fix + Paperwork That Protects You</h3><p>Every repair is pressure-tested or flow-tested before the plumber leaves, and you receive a clear written receipt ready for Georgia homeowners insurance or City of Atlanta DWM leak-adjustment credits.</p></li>
+    </ol>
+  </div>
+</section>
+<script>
+  const promise = document.querySelector('.approval-promise');
+  if (promise && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    promise.classList.add('is-enhanced');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        promise.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(promise);
+  }
+</script>
+<style>
+.approval-promise { background: #f3f4ed; padding: 70px 36px 82px; font-family: var(--font-body); color: #1d2529; }
+.inner { width: min(1280px, 100%); margin: auto; }
+.photo-stage { position: relative; isolation: isolate; min-height: 470px; overflow: hidden; background: #12243b; }
+.photo-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 50%; z-index: -2; }
+.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(9,26,48,.96) 0%, rgba(9,26,48,.85) 30%, rgba(9,26,48,.2) 66%, rgba(9,26,48,0) 100%); }
+.photo-copy { max-width: 600px; padding: 47px 55px 125px; color: #fff; }
+.accent-line { display: block; width: 76px; height: 3px; background: #ff8468; margin-bottom: 23px; transform-origin: left; }
+.photo-copy h2 { font-size: clamp(36px, 3.3vw, 49px); line-height: 1.09; letter-spacing: -.055em; margin: 0 0 19px; font-weight: 700; }
+.photo-copy h2 em { color: #ff8468; font-style: normal; }
+.photo-copy p { font-size: 17px; line-height: 1.75; color: #f3f5fa; margin: 0; }
+.photo-copy strong { color: #fff; font-weight: 700; }
+.steps { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; background: #fff; border-top: 4px solid #f25232; box-shadow: 0 16px 38px #1529431b; margin: -72px 34px 0; padding: 0; }
+.step { padding: 26px 27px 31px; min-height: 254px; }
+.step + .step { border-left: 1px solid #e3e7eb; }
+.number { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; color: #2451b7; margin-bottom: 21px; }
+.step h3 { font-size: 20px; line-height: 1.35; letter-spacing: -.035em; font-weight: 700; margin: 0 0 11px; }
+.step p { font-size: 16px; line-height: 1.7; color: #1d2529; margin: 0; }
+.approval-promise.is-enhanced .photo-stage > img { transform: scale(1.035); }
+.approval-promise.is-enhanced .accent-line { transform: scaleX(0); }
+.approval-promise.is-enhanced .photo-copy h2, .approval-promise.is-enhanced .photo-copy p { opacity: 0; transform: translateY(16px); }
+.approval-promise.is-enhanced .steps { opacity: 0; transform: translateY(26px); }
+.approval-promise.is-enhanced .step { opacity: 0; transform: translateY(12px); }
+.approval-promise.is-visible .photo-stage > img { transform: scale(1); transition: transform 1.2s ease; }
+.approval-promise.is-visible .accent-line { transform: scaleX(1); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.approval-promise.is-visible .photo-copy h2, .approval-promise.is-visible .photo-copy p { opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+.approval-promise.is-visible .photo-copy p { transition-delay: .15s; }
+.approval-promise.is-visible .steps { opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+.approval-promise.is-visible .step { opacity: 1; transform: translateY(0); transition: opacity .55s ease, transform .55s ease; }
+.approval-promise.is-visible .step:nth-child(2) { transition-delay: .13s; }
+.approval-promise.is-visible .step:nth-child(3) { transition-delay: .26s; }
+@media (max-width: 950px) {
+  .approval-promise { padding: 58px 25px 70px; }
+  .photo-stage { min-height: 465px; }
+  .photo-copy { max-width: 560px; padding: 47px 38px 115px; }
+  .steps { margin: -60px 22px 0; }
+  .step { padding: 22px 20px 26px; }
+  .step h3 { font-size: 19px; }
+  .step p { font-size: 15px; }
+}
+@media (max-width: 700px) {
+  .approval-promise { padding: 45px 20px 55px; }
+  .photo-stage { min-height: 0; }
+  .photo-stage > img { object-position: 62% center; }
+  .shade { background: linear-gradient(90deg, rgba(9,26,48,.96), rgba(9,26,48,.7) 72%, rgba(9,26,48,.4)); }
+  .photo-copy { padding: 42px 25px 95px; max-width: 100%; }
+  .photo-copy h2 { font-size: 38px; }
+  .photo-copy p { font-size: 16px; }
+  .steps { display: block; margin: -38px 15px 0; }
+  .step { min-height: 0; padding: 21px 23px 23px; }
+  .step + .step { border-left: 0; border-top: 1px solid #e3e7eb; }
+  .number { margin-bottom: 9px; }
+  .step h3 { font-size: 19px; }
+  .step p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approval-promise.is-enhanced .photo-stage > img, .approval-promise.is-enhanced .accent-line, .approval-promise.is-enhanced .photo-copy h2, .approval-promise.is-enhanced .photo-copy p, .approval-promise.is-enhanced .steps, .approval-promise.is-enhanced .step { opacity: 1; transform: none; }
+  .approval-promise.is-visible .photo-stage > img, .approval-promise.is-visible .accent-line, .approval-promise.is-visible .photo-copy h2, .approval-promise.is-visible .photo-copy p, .approval-promise.is-visible .steps, .approval-promise.is-visible .step { transition: none; }
+}
+</style>

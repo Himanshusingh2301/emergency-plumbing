@@ -1,0 +1,116 @@
+---
+---
+
+<section class="final-contact" id="contact" aria-labelledby="final-contact-title">
+  <div class="inner">
+    <div class="call-panel">
+      <div class="call-copy">
+        <h2 id="final-contact-title">Stop the Damage <em>Before It Spreads</em></h2>
+        <p>Every minute water sits in Georgia humidity raises the repair bill. Connect with a vetted, Georgia-licensed emergency plumber in Metro Atlanta right now.</p>
+        <a class="call-button" href="tel:+1404XXXXXXX">Call Now: (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
+        <p class="call-proof">24/7 Atlanta emergency line <span aria-hidden="true">•</span> Upfront dispatch fee before rollout <span aria-hidden="true">•</span> Written quote before any repair</p>
+      </div>
+    </div>
+
+    <div class="callback-panel" id="callback">
+      <div class="form-heading">
+        <h3>Can’t Talk Right Now? <em>Request a Fast Callback</em></h3>
+        <p>Use this 3-field form if you are at work, with sleeping kids, or dealing with a noisy basement—our dispatch team will call you back promptly to confirm your upfront fee and local availability.</p>
+      </div>
+      <form data-callback-form>
+        <div class="field">
+          <label for="callback-name">Your Name</label>
+          <input id="callback-name" name="name" type="text" autocomplete="name" placeholder="First & Last Name" required />
+        </div>
+        <div class="field">
+          <label for="callback-phone">Best Phone Number</label>
+          <input id="callback-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(404) ___ - ____" required />
+        </div>
+        <div class="field">
+          <label for="callback-emergency">Emergency & Atlanta ZIP</label>
+          <input id="callback-emergency" name="emergency" type="text" placeholder="e.g., Burst pipe in 30306" required />
+        </div>
+        <button type="submit">Request Emergency Callback <span aria-hidden="true">↗</span></button>
+        <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+        <p class="preview-note">Form preview only. Callback requests are not being sent yet; call for immediate help.</p>
+        <p class="form-consent">By submitting, you request a callback regarding your plumbing emergency. Standard or after-hours dispatch fees are always confirmed on the phone before anyone is dispatched.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-callback-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!status) return;
+      status.textContent = 'This preview has not sent your request. Please call (404) XXX-XXXX for immediate help.';
+      status.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .final-contact { background: #f3f4ed; color: #1d2529; font-family: var(--font-body); padding: 88px 36px 105px; }
+  .inner { width: min(1280px,100%); margin: auto; display: grid; grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); box-shadow: 0 20px 55px #102d4a18; }
+  .call-panel { position: relative; display: flex; align-items: center; overflow: hidden; min-height: 675px; background: #2451b7; color: #fff; }
+  .call-panel::before, .call-panel::after { content: ''; position: absolute; border: 1px solid #ffffff28; border-radius: 50%; pointer-events: none; }
+  .call-panel::before { width: 520px; height: 520px; right: -250px; top: -230px; box-shadow: 0 0 0 55px #ffffff09, 0 0 0 110px #ffffff06; }
+  .call-panel::after { width: 330px; height: 330px; left: -175px; bottom: -185px; box-shadow: 0 0 0 45px #ffffff08; }
+  .call-copy { position: relative; z-index: 1; padding: 55px clamp(33px,4vw,62px); }
+  .call-copy h2 { max-width: 620px; margin: 0 0 23px; font-size: clamp(42px,4.2vw,61px); line-height: 1.07; letter-spacing: -.06em; }
+  .call-copy h2 em { display: block; color: #ffb099; font-style: normal; }
+  .call-copy > p:not(.call-proof) { max-width: 530px; margin: 0 0 34px; color: #eef3ff; font-size: 17px; line-height: 1.72; }
+  .call-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 30px; min-width: 285px; padding: 19px 23px; background: #fff; color: #2048a3; text-decoration: none; font-size: 16px; font-weight: 800; transition: background .25s ease, transform .25s ease, box-shadow .25s ease; }
+  .call-button:hover { background: #fff1ed; transform: translateY(-4px); box-shadow: 0 15px 25px #102d4a2d; }
+  .call-button span { font-size: 21px; line-height: 1; }
+  .call-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .call-proof { max-width: 510px; margin: 28px 0 0; color: #e9f0ff; font-size: 12px; line-height: 1.8; font-weight: 700; }
+  .call-proof span { padding: 0 5px; color: #ffb099; }
+  .callback-panel { background: #fff; padding: 48px clamp(35px,4vw,60px) 47px; scroll-margin-top: 20px; }
+  .form-heading h3 { max-width: 580px; margin: 0 0 14px; font-size: clamp(30px,2.7vw,39px); line-height: 1.17; letter-spacing: -.045em; }
+  .form-heading h3 em { color: #f25232; font-style: normal; }
+  .form-heading p { margin: 0 0 27px; color: #39494f; font-size: 14px; line-height: 1.7; }
+  form { display: grid; gap: 15px; }
+  .field { display: grid; gap: 7px; }
+  label { color: #102d4a; font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+  input { width: 100%; min-height: 48px; padding: 12px 15px; border: 1px solid #cbd6dc; border-radius: 0; background: #fafbf9; color: #1d2529; font: inherit; font-size: 14px; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+  input::placeholder { color: #7b898f; opacity: 1; }
+  input:hover { border-color: #93abc1; }
+  input:focus { outline: 0; border-color: #2451b7; background: #fff; box-shadow: 0 0 0 3px #2451b726; }
+  form button { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; min-height: 51px; margin-top: 3px; padding: 13px 17px; border: 0; background: #f25232; color: #fff; font: inherit; font-size: 14px; font-weight: 800; text-align: left; cursor: pointer; transition: background .25s ease, transform .25s ease; }
+  form button:hover { background: #d94327; transform: translateY(-2px); }
+  form button span { font-size: 19px; line-height: 1; }
+  form button:focus-visible { outline: 2px solid #2451b7; outline-offset: 3px; }
+  .form-status { margin: 0; padding: 12px 14px; background: #fff3ef; border-left: 3px solid #f25232; color: #933019; font-size: 13px; line-height: 1.55; }
+  .form-status[hidden] { display: none; }
+  .preview-note { margin: -4px 0 0; color: #8a3a29; font-size: 11px; line-height: 1.45; font-weight: 700; }
+  .form-consent { margin: 1px 0 0; color: #59676d; font-size: 11px; line-height: 1.6; }
+  @media (max-width: 1000px) {
+    .final-contact { padding: 70px 25px 78px; }
+    .call-panel { min-height: 0; }
+    .call-copy { padding: 42px 35px; }
+    .call-copy h2 { font-size: 44px; }
+    .call-copy > p:not(.call-proof) { font-size: 15px; }
+    .callback-panel { padding: 38px 32px; }
+  }
+  @media (max-width: 760px) {
+    .final-contact { padding: 57px 18px 65px; }
+    .inner { display: block; }
+    .call-copy { padding: 43px 30px 42px; }
+    .call-copy h2 { font-size: 43px; }
+    .call-copy > p:not(.call-proof) { font-size: 15px; }
+    .callback-panel { padding: 35px 30px 39px; }
+  }
+  @media (max-width: 430px) {
+    .call-copy h2 { font-size: 39px; }
+    .call-button { width: 100%; min-width: 0; font-size: 14px; }
+    .callback-panel { padding: 32px 23px 35px; }
+    .form-heading h3 { font-size: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .call-button, input, form button { transition: none; }
+    .call-button:hover, form button:hover { transform: none; }
+  }
+</style>

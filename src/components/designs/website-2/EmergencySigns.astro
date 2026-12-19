@@ -1,0 +1,201 @@
+---
+import shutoffPhoto from './images/main-shutoff-guidance.png';
+
+const signs = [
+  { title: 'Active Burst or Split Pipe', description: 'Water is spraying, pouring through a ceiling, or pooling fast under a sink, crawlspace, or basement.' },
+  { title: 'Main Sewer Backup', description: 'Sewage or foul-smelling water is rising in a basement floor drain, shower, or tub—especially when you flush a toilet or run the washer.' },
+  { title: 'Leaking or Flooding Water Heater', description: 'Rust-colored water is pooling around the tank base, or the temperature-pressure (T&P) relief valve is discharging continuously.' },
+  { title: 'No Water Throughout the House', description: 'Every faucet runs dry while your neighbors still have water—often a sign of a broken underground main line or frozen supply pipe.' },
+  { title: 'Sudden, Unexplained Water Pressure Drop', description: 'Pressure plunges across the whole house with no City of Atlanta or county outage reported.' },
+  { title: 'Soggy Yard or Bubbling Water Near the Meter', description: 'Standing water or a sinkhole appears in your front yard over the main water line during dry weather.' },
+  { title: 'Warm Spots on a Concrete Slab Floor', description: 'A hot-water line under your slab has ruptured, quietly eroding the soil beneath your foundation.' },
+  { title: 'Sump Pump Failure During Heavy Rain', description: 'Storm runoff is rising in your basement or crawlspace pit while the pump hums, clicks, or will not turn on.' },
+];
+---
+
+<section class="emergency-signs" id="emergency-signs" aria-labelledby="signs-title">
+  <div class="inner">
+    <div class="overview">
+      <div class="heading">
+        <h2 id="signs-title">8 Signs You Need an <em>Emergency Plumber</em> Right Now</h2>
+        <p>Not every drip needs a 2 AM visit. If you see any of the eight signs below, water or sewage is actively damaging your home—call <a href="tel:+1404XXXXXXX"><strong>(404) XXX-XXXX</strong></a> immediately:</p>
+      </div>
+
+      <aside class="shutoff" aria-labelledby="shutoff-title">
+        <div class="shutoff-image">
+          <img src={shutoffPhoto.src} width={shutoffPhoto.width} height={shutoffPhoto.height} alt="A plumber turns a home's main water shutoff valve" loading="lazy" />
+        </div>
+        <div class="shutoff-copy">
+          <h3 id="shutoff-title">Don’t Know Where Your Main Shutoff Valve Is?</h3>
+          <p>Stay on the line. Our live dispatcher will walk you step-by-step to your crawlspace, basement, or street-side shutoff valve for free while we match your licensed local plumber.</p>
+          <a class="shutoff-link" href="tel:+1404XXXXXXX">Call (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
+          <em>Stop the water first.</em>
+        </div>
+      </aside>
+    </div>
+
+    <ol class="sign-grid">
+      {signs.map((sign, index) => (
+        <li class="sign">
+          <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div class="sign-copy">
+            <h3>{sign.title}</h3>
+            <p>{sign.description}</p>
+          </div>
+          <span class="card-corner" aria-hidden="true">↗</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .emergency-signs {
+    background: #f3f4ed;
+    color: #1d2529;
+    font-family: var(--font-body);
+    padding: 88px 36px 100px;
+  }
+  .inner {
+    width: min(1360px, 100%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(330px, .83fr) minmax(0, 1.17fr);
+    gap: 34px;
+    align-items: start;
+  }
+  .overview { position: sticky; top: 26px; }
+  .heading { padding: 0 20px 28px 0; }
+  .heading h2 {
+    font-size: clamp(37px, 3.25vw, 50px);
+    line-height: 1.09;
+    letter-spacing: -.055em;
+    font-weight: 700;
+    margin: 0 0 22px;
+    max-width: 520px;
+  }
+  .heading h2 em { color: #f25232; font-style: normal; }
+  .heading p { font-size: 16px; line-height: 1.75; margin: 0; max-width: 500px; }
+  .heading a { color: #2451b7; text-decoration-color: #f25232; text-underline-offset: 4px; }
+  .heading a:hover { color: #f25232; }
+
+  .shutoff { background: #2451b7; color: #fff; overflow: hidden; }
+  .shutoff-image { height: 235px; overflow: hidden; }
+  .shutoff-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 51%; transition: transform .65s ease; }
+  .shutoff:hover .shutoff-image img { transform: scale(1.045); }
+  .shutoff-copy { padding: 31px 34px 33px; }
+  .shutoff h3 { font-size: clamp(25px, 2.15vw, 33px); line-height: 1.16; letter-spacing: -.045em; margin: 0 0 14px; }
+  .shutoff p { font-size: 16px; line-height: 1.7; color: #f0f4ff; margin: 0 0 23px; }
+  .shutoff-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: fit-content;
+    min-width: 220px;
+    padding: 13px 17px;
+    background: #fff;
+    color: #2048a3;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .25s ease, transform .25s ease;
+  }
+  .shutoff-link:hover { background: #e8efff; transform: translateY(-3px); }
+  .shutoff-link span { font-size: 18px; line-height: 1; }
+  .shutoff-copy em { display: block; margin-top: 13px; font-size: 14px; font-weight: 700; }
+
+  .sign-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sign {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 223px;
+    padding: 25px 25px 29px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #dfe5e4;
+    box-shadow: 0 1px 0 #d4ddda;
+    transition: transform .28s cubic-bezier(.2,.75,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease;
+  }
+  .sign::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: #f25232;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform .3s cubic-bezier(.2,.75,.2,1);
+  }
+  .sign:hover {
+    transform: translateY(-7px);
+    background: #f8faff;
+    border-color: #c3d1eb;
+    box-shadow: 0 20px 35px #203a6124;
+  }
+  .sign:hover::before { transform: scaleY(1); }
+  .number {
+    display: block;
+    color: #2451b7;
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.06em;
+    margin-bottom: auto;
+    transition: color .25s ease, transform .25s ease;
+  }
+  .sign:hover .number { color: #f25232; transform: translateX(3px); }
+  .sign-copy { padding-top: 29px; transition: transform .28s ease; }
+  .sign:hover .sign-copy { transform: translateX(3px); }
+  .sign h3 { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.25; letter-spacing: -.035em; margin: 0 0 9px; }
+  .sign p { color: #3e4b50; font-size: 15px; line-height: 1.65; margin: 0; }
+  .card-corner { position: absolute; right: 25px; top: 22px; color: #c8d2d6; font-size: 20px; line-height: 1; transition: color .25s ease, transform .25s ease; }
+  .sign:hover .card-corner { color: #f25232; transform: translate(3px,-3px); }
+  .emergency-signs a:focus-visible { outline: 2px solid #f25232; outline-offset: 4px; }
+
+  @media (max-width: 1050px) {
+    .emergency-signs { padding: 70px 25px 80px; }
+    .inner { grid-template-columns: minmax(280px, .85fr) minmax(0, 1.15fr); gap: 20px; }
+    .sign-grid { gap: 10px; }
+    .sign { min-height: 235px; padding: 20px; }
+    .sign h3 { font-size: 17px; }
+    .sign p { font-size: 15px; }
+    .card-corner { top: 17px; right: 19px; }
+    .shutoff-copy { padding: 26px; }
+  }
+  @media (max-width: 760px) {
+    .inner { display: block; }
+    .overview { position: static; }
+    .heading { padding: 0 0 26px; }
+    .heading h2 { max-width: 650px; }
+    .shutoff { display: grid; grid-template-columns: 40% 60%; margin-bottom: 20px; }
+    .shutoff-image { height: 100%; min-height: 290px; }
+    .sign { min-height: 205px; }
+  }
+  @media (max-width: 550px) {
+    .emergency-signs { padding: 56px 18px 65px; }
+    .heading h2 { font-size: 37px; }
+    .heading p { font-size: 16px; }
+    .shutoff { display: block; }
+    .shutoff-image { height: 220px; min-height: 0; }
+    .shutoff-copy { padding: 26px; }
+    .shutoff h3 { font-size: 27px; }
+    .sign-grid { grid-template-columns: 1fr; }
+    .sign { min-height: 0; padding: 21px 23px 24px; }
+    .sign-copy { padding-top: 24px; }
+    .sign h3 { font-size: 18px; }
+    .sign p { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sign, .sign::before, .sign .number, .sign-copy, .card-corner, .shutoff-image img, .shutoff-link { transition: none; }
+    .sign:hover, .sign:hover .number, .sign:hover .sign-copy, .sign:hover .card-corner, .shutoff:hover img, .shutoff-link:hover { transform: none; }
+  }
+</style>

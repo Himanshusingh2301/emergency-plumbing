@@ -1,0 +1,265 @@
+---
+interface EmergencyStep {
+  title: string;
+  description: string;
+  includePhone?: boolean;
+  descriptionSuffix?: string;
+}
+
+interface Props {
+  sectionId?: string;
+  heading?: string;
+  intro?: string;
+  phoneDisplay?: string;
+  phoneHref?: string;
+  ctaText?: string;
+  steps?: EmergencyStep[];
+}
+
+const {
+  sectionId = 'first-ten-minutes',
+  heading = 'What to Do in the First 10 Minutes While Help Is on the Way',
+  intro = 'While your plumber is on the way, the next 10 minutes decide whether you face a simple pipe repair or a full floor replacement. Follow these steps in order—only if it is safe to do so:',
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+1404XXXXXXX',
+  ctaText = 'Do not waste minutes guessing. Our dispatcher will guide you to your shutoff valve on the phone while we match your plumber.',
+  steps = [
+    {
+      title: 'Shut Off the Main Water Valve',
+      description: 'Check your basement, crawlspace, garage wall, or utility closet for a wheel valve (turn clockwise) or lever handle (turn a quarter-turn so it sits perpendicular to the pipe). If you cannot find it inside, use a meter key or pliers at the street-side meter box (only if accessible without forcing it)—or call',
+      includePhone: true,
+      descriptionSuffix: 'and our dispatcher will walk you to it.',
+    },
+    {
+      title: 'Stay Out of Standing Water Near Power',
+      description: 'Never step into a flooded basement or crawlspace if water is touching outlets, appliances, or your electrical panel. If the panel is dry and safe to reach, flip the breaker for the flooded area; if not, stay clear and wait for a professional.',
+    },
+    {
+      title: 'Shut Down a Leaking Water Heater',
+      description: 'Turn off the water heater’s dedicated circuit breaker (for electric units) or switch its control dial to “Off,” then close the cold-water shutoff valve on the pipe entering the top of the tank.',
+    },
+    {
+      title: 'Open a Low Faucet to Relieve Pressure',
+      description: 'Once the main water is off, open the lowest cold-water faucet in your home (like a basement tub or outdoor spigot) to drain trapped pressure out of the pipes.',
+    },
+    {
+      title: 'Stop Running Drains During a Sewer Backup',
+      description: 'If sewage is backing up in a tub or floor drain, do not flush toilets, run washing machines, or pour chemical drain cleaners down the pipe—chemicals trap caustic fumes and make clearing the line harder.',
+    },
+    {
+      title: 'Take Timestamped Photos & Video for Insurance',
+      description: 'Before you mop up or move soaked rugs, snap clear photos and a 15-second video of the active leak, water line on baseboards, and damaged flooring. Georgia homeowners insurance adjusters rely on this proof alongside your plumber’s paid invoice.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="first-ten" id={sectionId} aria-labelledby={sectionId + '-heading'}>
+  <div class="inner">
+    <header class="section-heading">
+      <h2 id={sectionId + '-heading'}>{heading}</h2>
+      <p>{intro}</p>
+    </header>
+
+    <div class="action-shell">
+      <div class="action-header">
+        <div class="clock-mark" aria-hidden="true"><strong>10</strong><span>MIN</span></div>
+        <div class="safety-copy"><strong>FIRST TEN MINUTES</strong><p>Protect yourself and your home first. Follow the steps in order, and only act when it is safe.</p></div>
+        <span class="safety-note">SAFETY FIRST</span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><span data-progress></span></div>
+
+      <div class="action-body">
+        <div class="step-nav" role="tablist" aria-label="First ten minutes emergency steps">
+          {steps.map((step, index) => (
+            <button
+              class:list={['step-tab', { active: index === 0 }]}
+              id={sectionId + '-tab-' + index}
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={sectionId + '-panel-' + index}
+              tabindex={index === 0 ? 0 : -1}
+              data-step-tab
+            >
+              <span class="tab-number">{String(index + 1).padStart(2, '0')}</span>
+              <span class="tab-title">{step.title}</span>
+              <span class="tab-arrow" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="step-panels">
+          {steps.map((step, index) => (
+            <article
+              class="step-panel"
+              id={sectionId + '-panel-' + index}
+              role="tabpanel"
+              aria-labelledby={sectionId + '-tab-' + index}
+              tabindex="0"
+              data-step-panel
+              hidden={index !== 0}
+            >
+              <div class="panel-top">
+                <span class="panel-kicker">ACTION {String(index + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}</span>
+                <span class="panel-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <div class="panel-main">
+                <h3>{step.title}</h3>
+                <p>
+                  {step.description}
+                  {step.includePhone && <> <a href={phoneHref}>{phoneDisplay}</a> {step.descriptionSuffix}</>}
+                </p>
+              </div>
+              <div class="panel-controls">
+                <button type="button" data-prev disabled={index === 0}><span aria-hidden="true">←</span> Previous</button>
+                <button type="button" data-next>{index === steps.length - 1 ? 'Back to step 1' : 'Next step'} <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <aside class="first-ten-cta">
+      <p><strong>Stuck on Step 1?</strong> {ctaText}</p>
+      <a href={phoneHref}>Call {phoneDisplay}<span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.first-ten').forEach((section) => {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-step-tab]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-step-panel]'));
+    const progress = section.querySelector<HTMLElement>('[data-progress]');
+    if (!tabs.length || !progress) return;
+
+    const activate = (index: number, focusTab = false) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].hidden = !active;
+      });
+      progress.style.width = ((index + 1) / tabs.length * 100) + '%';
+      if (focusTab) {
+        tabs[index].focus();
+        tabs[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activate(next, true);
+      });
+    });
+
+    panels.forEach((panel, index) => {
+      panel.querySelector<HTMLButtonElement>('[data-prev]')?.addEventListener('click', () => activate(index - 1, true));
+      panel.querySelector<HTMLButtonElement>('[data-next]')?.addEventListener('click', () => activate((index + 1) % tabs.length, true));
+    });
+  });
+</script>
+
+<style>
+  .first-ten { background: #f3f4ed; color: #1d2529; font-family: var(--font-body); padding: 88px 36px 94px; }
+  .inner { width: min(1280px, 100%); margin: auto; }
+  .section-heading { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); gap: clamp(40px,8vw,100px); align-items: end; margin-bottom: 36px; }
+  .section-heading h2 { max-width: 760px; margin: 0; color: #102d4a; font-size: clamp(36px,3.5vw,51px); line-height: 1.1; letter-spacing: -.05em; }
+  .section-heading > p { max-width: 500px; margin: 0 0 3px; color: #25343c; font-size: 16px; line-height: 1.75; }
+  .action-shell { box-shadow: 0 16px 36px #102d4a16; }
+  .action-header { display: grid; grid-template-columns: 68px minmax(0,1fr) auto; gap: 22px; align-items: center; padding: 20px 28px; background: #102d4a; color: #fff; }
+  .clock-mark { display: grid; place-content: center; width: 68px; height: 68px; border: 1px solid #92a9ba; border-radius: 50%; }
+  .clock-mark strong { font-size: 30px; line-height: .9; }
+  .clock-mark span { margin-top: 5px; color: #c8d9ff; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-align: center; }
+  .safety-copy strong { color: #c8d9ff; font-size: 11px; font-weight: 800; letter-spacing: .13em; }
+  .safety-copy p { max-width: 740px; margin: 6px 0 0; color: #edf2ff; font-size: 15px; line-height: 1.6; }
+  .safety-note { padding: 9px 12px; background: #1e4565; color: #ffb09c; font-size: 11px; font-weight: 800; letter-spacing: .08em; white-space: nowrap; }
+  .progress-track { height: 5px; background: #d5e0e9; overflow: hidden; }
+  .progress-track span { display: block; width: 16.6667%; height: 100%; background: #f25232; transition: width .4s cubic-bezier(.2,.75,.2,1); }
+  .action-body { display: grid; grid-template-columns: 36% 64%; min-height: 568px; }
+  .step-nav { display: grid; grid-template-rows: repeat(6,1fr); background: #123652; }
+  .step-tab { position: relative; display: grid; grid-template-columns: 46px minmax(0,1fr) 20px; gap: 13px; align-items: center; min-height: 90px; width: 100%; padding: 15px 22px; border: 0; border-bottom: 1px solid #ffffff24; background: transparent; color: #fff; text-align: left; font: inherit; cursor: pointer; transition: background .25s ease, padding-left .25s ease; }
+  .step-tab:last-child { border-bottom: 0; }
+  .step-tab:hover { background: #1b4869; padding-left: 28px; }
+  .step-tab.active { background: #2451b7; }
+  .step-tab.active::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: #f25232; }
+  .tab-number { color: #ff9b84; font-size: 14px; font-weight: 800; letter-spacing: .04em; }
+  .tab-title { font-size: clamp(15px,1.28vw,18px); line-height: 1.32; font-weight: 700; letter-spacing: -.03em; }
+  .tab-arrow { color: #9db7cc; font-size: 19px; line-height: 1; transition: color .25s ease, transform .25s ease; }
+  .step-tab:hover .tab-arrow, .step-tab.active .tab-arrow { color: #fff; transform: translate(3px,-3px); }
+  .step-tab:focus-visible { outline: 2px solid #ff9b84; outline-offset: -4px; z-index: 1; }
+  .step-panels { min-width: 0; background: #fff; }
+  .step-panel { display: flex; flex-direction: column; min-height: 568px; padding: 39px 48px 32px; animation: panel-in .38s ease both; }
+  .step-panel[hidden] { display: none; }
+  .panel-top { display: flex; align-items: flex-start; justify-content: space-between; min-height: 95px; }
+  .panel-kicker { color: #2451b7; font-size: 11px; font-weight: 800; letter-spacing: .13em; padding-top: 5px; }
+  .panel-number { color: #e7edf4; font-size: 83px; font-weight: 800; letter-spacing: -.09em; line-height: .9; }
+  .panel-main { max-width: 650px; margin: auto 0; padding-bottom: 20px; }
+  .panel-main h3 { max-width: 600px; margin: 0 0 22px; color: #102d4a; font-size: clamp(31px,3vw,42px); line-height: 1.13; letter-spacing: -.05em; }
+  .panel-main p { margin: 0; color: #26363d; font-size: 17px; line-height: 1.72; }
+  .panel-main a { color: #2451b7; font-weight: 800; text-decoration-color: #f25232; text-underline-offset: 4px; white-space: nowrap; }
+  .panel-main a:focus-visible { outline: 2px solid #f25232; outline-offset: 3px; }
+  .panel-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #e2e8ea; padding-top: 21px; }
+  .panel-controls button { display: inline-flex; align-items: center; gap: 11px; padding: 10px 0; border: 0; background: transparent; color: #2451b7; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: color .2s ease, transform .2s ease; }
+  .panel-controls button:hover { color: #f25232; transform: translateX(2px); }
+  .panel-controls button:first-child:hover { transform: translateX(-2px); }
+  .panel-controls button:disabled { color: #9da9ad; cursor: default; transform: none; }
+  .panel-controls button:focus-visible { outline: 2px solid #f25232; outline-offset: 3px; }
+  .panel-controls button span { font-size: 18px; line-height: 1; }
+  .first-ten-cta { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 25px; align-items: center; margin-top: 20px; padding: 23px 26px; background: #fff; color: #102d4a; border-left: 4px solid #f25232; }
+  .first-ten-cta p { max-width: 760px; margin: 0; font-size: 16px; line-height: 1.65; }
+  .first-ten-cta > a { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 210px; padding: 14px 16px; background: #f25232; color: #fff; font-size: 15px; font-weight: 800; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+  .first-ten-cta > a:hover { background: #d94327; transform: translateY(-2px); }
+  .first-ten-cta > a:focus-visible { outline: 2px solid #2451b7; outline-offset: 4px; }
+  .first-ten-cta > a span { font-size: 18px; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 1000px) {
+    .first-ten { padding: 70px 25px 78px; }
+    .action-body { grid-template-columns: 39% 61%; }
+    .step-tab { padding: 14px 17px; grid-template-columns: 35px minmax(0,1fr) 16px; gap: 9px; }
+    .step-tab:hover { padding-left: 20px; }
+    .tab-title { font-size: 15px; }
+    .step-panel { padding: 32px; }
+    .panel-main p { font-size: 15px; }
+  }
+  @media (max-width: 700px) {
+    .first-ten { padding: 58px 18px 66px; }
+    .section-heading { display: block; margin-bottom: 27px; }
+    .section-heading h2 { font-size: 36px; }
+    .section-heading > p { margin-top: 15px; font-size: 15px; }
+    .action-header { grid-template-columns: 54px minmax(0,1fr); gap: 13px; padding: 16px; }
+    .clock-mark { width: 54px; height: 54px; }
+    .clock-mark strong { font-size: 25px; }
+    .safety-copy p { font-size: 13px; }
+    .safety-note { grid-column: 2; width: fit-content; margin-top: -5px; }
+    .action-body { display: block; min-height: 0; }
+    .step-nav { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: #7292b6 #123652; }
+    .step-tab { flex: 0 0 230px; min-height: 92px; grid-template-columns: 30px minmax(0,1fr); padding: 15px; border-right: 1px solid #ffffff24; border-bottom: 0; scroll-snap-align: start; }
+    .step-tab:hover { padding-left: 18px; }
+    .step-tab.active::before { inset: auto 0 0; height: 4px; width: auto; }
+    .tab-arrow { display: none; }
+    .step-panel { min-height: 410px; padding: 26px; }
+    .panel-top { min-height: 70px; }
+    .panel-number { font-size: 60px; }
+    .panel-main h3 { font-size: 30px; margin-bottom: 16px; }
+    .panel-main p { font-size: 15px; }
+    .first-ten-cta { grid-template-columns: 1fr; gap: 15px; padding: 20px; }
+    .first-ten-cta > a { width: fit-content; min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress-track span, .step-tab, .tab-arrow, .panel-controls button, .first-ten-cta > a { transition: none; }
+    .step-tab:hover .tab-arrow, .step-tab.active .tab-arrow, .panel-controls button:hover, .first-ten-cta > a:hover { transform: none; }
+    .step-panel { animation: none; }
+  }
+</style>

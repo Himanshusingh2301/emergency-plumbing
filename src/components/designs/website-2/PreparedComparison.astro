@@ -1,0 +1,95 @@
+---
+import inspectionPhoto from './images/specialist-inspection.png';
+
+const comparisons = [
+  { matter: 'After-Hours & Dispatch Fees', prepared: 'Stated clearly on the phone before dispatch', guesswork: 'Hidden until the truck is in your driveway' },
+  { matter: 'Extra Tools & Add-Ons', prepared: 'Written approval required before any specialty add-on starts', guesswork: 'Surprise charges tacked onto the final bill' },
+  { matter: 'Truck Readiness', prepared: 'Stocked for Atlanta’s copper, PEX, cast-iron, and polybutylene repairs', guesswork: 'Multiple supply-house runs while your water stays off' },
+  { matter: 'Root-Cause Verification', prepared: 'Pinpoints the exact leak or blockage before cutting drywall or digging clay', guesswork: 'Tears open walls or yards by trial and error' },
+  { matter: 'Billing & Utility Proof', prepared: 'Itemized paid invoice formatted for insurance claims and county water credits', guesswork: 'Vague handwritten receipt that utilities reject' },
+];
+---
+<section class="comparison-section" id="prepared-comparison" aria-labelledby="comparison-title">
+  <div class="inner">
+    <div class="intro">
+      <div class="intro-copy"><span>THE DIFFERENCE IS IN THE DETAILS</span><h2 id="comparison-title">Prepared Local Specialist <em>vs.</em> Blind Guesswork</h2></div>
+      <img src={inspectionPhoto.src} width={inspectionPhoto.width} height={inspectionPhoto.height} alt="A plumber checks a residential water meter and pipework before recommending a repair" loading="lazy" />
+    </div>
+    <div class="comparison-table">
+      <table>
+        <colgroup><col class="matter-col" /><col class="prepared-col" /><col class="guesswork-col" /></colgroup>
+        <thead><tr><th scope="col">What Matters Most</th><th scope="col">Prepared Specialist <small>(via Josh Emergency Plumbers)</small></th><th scope="col">Typical Blind-Guesswork Dispatcher</th></tr></thead>
+        <tbody>{comparisons.map((row) => <tr><th scope="row">{row.matter}</th><td class="prepared"><span aria-hidden="true">✓</span>{row.prepared}</td><td class="guesswork">{row.guesswork}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <aside class="second-opinion" aria-labelledby="second-opinion-title">
+      <h3 id="second-opinion-title">Already Quoted a Major Dig or Full Replacement? <em>Get a Second Opinion.</em></h3>
+      <p>If another company told you to dig up your yard, jackhammer your slab, or replace your entire water heater on the spot, pause before you sign. Call <a href="tel:+1404XXXXXXX"><strong>(404) XXX-XXXX</strong></a> to have a vetted, licensed local specialist verify the diagnosis first.</p>
+    </aside>
+  </div>
+</section>
+<style>
+.comparison-section { background: #f3f4ed; color: #1d2529; font-family: var(--font-body); padding: 74px 36px 86px; }
+.inner { width: min(1280px, 100%); margin: auto; }
+.intro { height: 305px; background: #102d4a; display: grid; grid-template-columns: 53% 47%; overflow: hidden; }
+.intro-copy { padding: 46px 50px 62px; display: flex; flex-direction: column; justify-content: center; }
+.intro-copy > span { display: block; color: #c8d9ff; font-size: 12px; font-weight: 800; letter-spacing: .14em; margin-bottom: 17px; }
+.intro h2 { font-size: clamp(34px, 3.15vw, 47px); line-height: 1.1; letter-spacing: -.055em; color: #fff; margin: 0; max-width: 560px; }
+.intro h2 em { font-style: normal; color: #ff8a6c; }
+.intro > img { width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+.comparison-table { position: relative; margin: -34px 30px 0; background: #fff; box-shadow: 0 14px 32px #1a30421a; overflow-x: auto; }
+.comparison-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.matter-col { width: 26%; }
+.prepared-col { width: 40%; }
+.guesswork-col { width: 34%; }
+thead { background: #2451b7; color: #fff; }
+thead th { padding: 19px 23px; text-align: left; font-size: 14px; line-height: 1.45; font-weight: 800; vertical-align: middle; }
+thead th + th { border-left: 1px solid #ffffff3b; }
+thead small { display: block; font-size: 12px; font-weight: 500; color: #dce7ff; margin-top: 3px; }
+tbody tr { border-bottom: 1px solid #e1e6e8; }
+tbody tr:last-child { border-bottom: 0; }
+tbody th, tbody td { padding: 20px 23px; text-align: left; vertical-align: middle; font-size: 16px; line-height: 1.6; }
+tbody th { font-weight: 700; color: #1d2529; }
+tbody td + td, tbody td:first-of-type { border-left: 1px solid #e4e9ed; }
+tbody tr:nth-child(even) { background: #fafbf9; }
+tbody td.prepared { background: #eef3ff; color: #153768; font-weight: 600; }
+tbody td.prepared span { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #2451b7; color: #fff; font-size: 12px; font-weight: 800; margin-right: 10px; vertical-align: 1px; }
+tbody td.guesswork { color: #4d585e; }
+.second-opinion { display: grid; grid-template-columns: .92fr 1.08fr; gap: 45px; align-items: center; background: #fff; border-left: 4px solid #f25232; margin: 24px 30px 0; padding: 28px 32px; }
+.second-opinion h3 { font-size: clamp(21px, 2vw, 28px); line-height: 1.24; letter-spacing: -.04em; margin: 0; }
+.second-opinion h3 em { font-style: normal; color: #f25232; }
+.second-opinion p { font-size: 16px; line-height: 1.75; margin: 0; color: #1d2529; }
+.second-opinion a { color: #2451b7; text-decoration-color: #f25232; text-underline-offset: 4px; }
+.second-opinion a:hover { color: #f25232; }
+.second-opinion a:focus-visible { outline: 2px solid #2451b7; outline-offset: 4px; }
+@media (max-width: 900px) {
+  .comparison-section { padding: 60px 25px 70px; }
+  .intro { height: 270px; }
+  .intro-copy { padding: 35px; }
+  .intro h2 { font-size: 36px; }
+  .comparison-table { margin: -25px 20px 0; }
+  .comparison-table table { min-width: 780px; }
+  .second-opinion { margin: 20px 20px 0; gap: 25px; padding: 24px; }
+}
+@media (max-width: 650px) {
+  .comparison-section { padding: 50px 20px 60px; }
+  .intro { height: auto; display: flex; flex-direction: column; }
+  .intro-copy { padding: 31px 26px 35px; }
+  .intro h2 { font-size: 34px; }
+  .intro > img { height: 220px; }
+  .comparison-table { margin: -14px 12px 0; overflow: visible; box-shadow: none; background: transparent; }
+  .comparison-table table, .comparison-table tbody, .comparison-table tr, .comparison-table th, .comparison-table td { display: block; width: 100%; min-width: 0; }
+  .comparison-table colgroup { display: none; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .comparison-table tbody tr { background: #fff; margin-bottom: 12px; border: 1px solid #e1e6e8; }
+  .comparison-table tbody th { font-size: 16px; padding: 17px 18px 13px; border-bottom: 1px solid #e1e6e8; }
+  .comparison-table tbody td { font-size: 15px; padding: 15px 18px; border-left: 0 !important; }
+  .comparison-table tbody td.prepared::before, .comparison-table tbody td.guesswork::before { display: block; font-size: 12px; font-weight: 800; letter-spacing: .1em; margin-bottom: 7px; }
+  .comparison-table tbody td.prepared::before { content: 'PREPARED SPECIALIST'; color: #2451b7; }
+  .comparison-table tbody td.guesswork::before { content: 'TYPICAL DISPATCHER'; color: #67727b; }
+  .comparison-table tbody td.guesswork { background: #fff; }
+  .second-opinion { display: block; margin: 20px 12px 0; padding: 23px; }
+  .second-opinion h3 { font-size: 23px; margin-bottom: 14px; }
+  .second-opinion p { font-size: 15px; }
+}
+</style>

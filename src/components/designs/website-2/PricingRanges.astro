@@ -1,0 +1,192 @@
+---
+interface PriceRow {
+  service: string;
+  range: string;
+  drivers: string;
+}
+
+interface Props {
+  sectionId?: string;
+  heading?: string;
+  intro?: string;
+  pricingRows?: PriceRow[];
+  priceFactors?: string[];
+  savingsCopy?: string;
+  phoneDisplay?: string;
+  phoneHref?: string;
+}
+
+const {
+  sectionId = 'metro-atlanta-plumbing-prices',
+  heading = 'Typical Metro Atlanta Emergency Plumbing Ranges',
+  intro = 'Emergency plumbing prices in Metro Atlanta vary by the hour of the day, how hard the pipe is to reach, and the parts required. Use these real Atlanta market ranges to know what to expect before you call:',
+  pricingRows = [
+    { service: 'Standard Hours Dispatch Fee', range: '$89 – $99', drivers: 'Often credited toward the repair if you approve the written quote.' },
+    { service: 'After-Hours, Weekend & Holiday Dispatch', range: '$150 – $300+', drivers: 'Covers overnight, weekend, or holiday call-outs; labor may carry an after-hours rate.' },
+    { service: 'Burst Pipe / Active Leak Repair', range: '$150 – $1,000+', drivers: 'Open crawlspace or basement pipe vs. cutting drywall or a concrete slab.' },
+    { service: 'Main Sewer Backup Clearing (Auger)', range: '$150 – $450+', drivers: 'Accessible outdoor cleanout vs. pulling a toilet to reach the main line.' },
+    { service: 'Hydro-Jetting (Main Sewer / Roots)', range: '$250 – $1,400', drivers: 'Branch line clearing vs. full main lateral scouring with root-cutting nozzles.' },
+    { service: 'Sewer Camera Inspection', range: '$175 – $600', drivers: 'Standard video check vs. HD recording with electronic depth locating.' },
+    { service: 'Emergency Water Heater Replacement', range: '$800 – $2,500+', drivers: 'Tank capacity (40–50 gal), unit type, code upgrades, and haul-away.' },
+    { service: 'Main Water Line Repair / Replacement', range: '$650 – $1,000 (repair) / $2,200 – $4,000+ (replace)', drivers: 'Depth in Georgia red clay, total linear footage, and yard restoration.' },
+  ],
+  priceFactors = [
+    'Pipe Access: An exposed burst line in an unfinished basement costs far less than a leak buried behind tile, under a concrete slab, or four feet down in Georgia red clay.',
+    'Pipe Material: Repairing modern PEX or copper is fast; brittle 1980s–90s polybutylene (PB) or corroded intown cast-iron often requires transition fittings or replacing a longer section.',
+    'Time of Call: Overnight, weekend, and holiday emergencies carry higher dispatch and labor rates than weekday business hours.',
+    'Georgia Code Upgrades: Emergency water heater replacements may require an expansion tank, drain pan, or updated shutoff valve to meet current local code.',
+  ],
+  savingsCopy = 'Waiting until morning to save on an after-hours dispatch fee almost always backfires when water is actively running. A $300–$800 emergency pipe repair tonight prevents $5,000+ in warped hardwood, collapsed ceilings, mold remediation, and a runaway City of Atlanta DWM or county water bill—and paid plumber invoices help you qualify for utility leak-adjustment credits.',
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+1404XXXXXXX',
+} = Astro.props;
+---
+
+<section class="pricing-ranges" id={sectionId} aria-labelledby={`${sectionId}-heading`}>
+  <div class="inner">
+    <header class="section-heading">
+      <div>
+        <h2 id={`${sectionId}-heading`}>{heading}</h2>
+      </div>
+      <p>{intro}</p>
+    </header>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Service or fee</th>
+            <th scope="col">Typical Atlanta market range</th>
+            <th scope="col">What usually drives the range</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pricingRows.map((row, index) => (
+            <tr class="pricing-row" style={`--row-index:${index}`}>
+              <th scope="row" data-label="Service or fee">{row.service}</th>
+              <td class="price" data-label="Typical Atlanta market range">{row.range}</td>
+              <td class="drivers" data-label="What usually drives the range">{row.drivers}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="pricing-note">
+      <span class="note-mark" aria-hidden="true">!</span>
+      <p><strong>Important pricing note:</strong> These figures are typical Metro Atlanta market ranges, not a binding quote. Independent Georgia-licensed plumbing partners set their own rates. You will always hear the exact dispatch fee on the phone and approve a written flat-rate quote on site before any repair starts.</p>
+    </aside>
+
+    <div class="insight-grid">
+      <article class="insight-card factors-card">
+        <h3>What Moves Your Exact Price</h3>
+        <ul>
+          {priceFactors.map((factor) => <li>{factor}</li>)}
+        </ul>
+      </article>
+      <article class="insight-card savings-card">
+        <span class="savings-kicker">ACTING EARLY CAN LIMIT DAMAGE</span>
+        <h3>Why Fast Action Saves Thousands</h3>
+        <p>{savingsCopy}</p>
+      </article>
+    </div>
+
+    <aside class="pricing-cta">
+      <p>Want to know the exact dispatch fee for your ZIP right now? <strong>Zero obligation to book if the upfront fee does not fit your budget.</strong></p>
+      <a href={phoneHref}>Call {phoneDisplay}<span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pricing-ranges').forEach((section) => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        section.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(section);
+  });
+</script>
+
+<style>
+  .pricing-ranges { background: #f3f4ed; color: #1d2529; font-family: var(--font-body); padding: 88px 36px 94px; }
+  .inner { width: min(1280px, 100%); margin: auto; }
+  .section-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: clamp(40px, 8vw, 100px); align-items: end; margin-bottom: 36px; }
+  .section-heading h2 { max-width: 760px; margin: 0; color: #102d4a; font-size: clamp(36px, 3.5vw, 51px); line-height: 1.1; letter-spacing: -.05em; }
+  .section-heading > p { max-width: 500px; margin: 0 0 3px; color: #25343c; font-size: 16px; line-height: 1.75; }
+  .table-wrap { overflow: hidden; background: #fff; border: 1px solid #dfe5e4; box-shadow: 0 12px 30px #173b5c12; }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: #102d4a; color: #fff; }
+  thead th { padding: 18px 22px; text-align: left; font-size: 14px; line-height: 1.45; font-weight: 800; letter-spacing: .02em; }
+  thead th + th { border-left: 1px solid #ffffff30; }
+  tbody tr { border-bottom: 1px solid #e3e8e5; transition: background-color .22s ease, box-shadow .22s ease; }
+  tbody tr:last-child { border-bottom: 0; }
+  tbody tr:nth-child(even) { background: #fafbf9; }
+  tbody tr:hover { position: relative; background: #edf2ff; box-shadow: inset 4px 0 #f25232; }
+  tbody th, tbody td { padding: 17px 22px; text-align: left; vertical-align: top; font-size: 15px; line-height: 1.55; }
+  tbody th { width: 29%; color: #102d4a; font-weight: 800; }
+  tbody td.price { width: 29%; color: #2451b7; font-size: 16px; font-weight: 800; }
+  tbody td.drivers { width: 42%; color: #35434a; }
+  .pricing-note { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 15px; align-items: start; margin-top: 17px; padding: 20px 22px; background: #fff6ed; border-left: 4px solid #f25232; }
+  .note-mark { display: grid; place-items: center; width: 32px; height: 32px; background: #f25232; color: #fff; font-size: 18px; font-weight: 800; }
+  .pricing-note p { margin: 0; color: #27363d; font-size: 15px; line-height: 1.7; }
+  .pricing-note strong { color: #102d4a; }
+  .insight-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 17px; margin-top: 18px; }
+  .insight-card { min-width: 0; padding: 25px 27px 27px; background: #fff; border: 1px solid #dfe5e4; transition: transform .25s ease, box-shadow .25s ease; }
+  .insight-card:hover { transform: translateY(-4px); box-shadow: 0 15px 32px #173b5c18; }
+  .insight-card h3 { margin: 0 0 18px; color: #102d4a; font-size: 23px; line-height: 1.25; letter-spacing: -.035em; }
+  .factors-card { border-top: 3px solid #2451b7; }
+  .factors-card ul { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+  .factors-card li { position: relative; padding-left: 19px; color: #35434a; font-size: 15px; line-height: 1.65; }
+  .factors-card li::before { position: absolute; top: .65em; left: 0; width: 7px; height: 7px; background: #f25232; content: ''; }
+  .savings-card { background: #102d4a; border: 1px solid #102d4a; border-top: 3px solid #f25232; }
+  .savings-kicker { display: block; margin-bottom: 13px; color: #ffb09c; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+  .savings-card h3 { color: #fff; }
+  .savings-card p { margin: 0; color: #edf2ff; font-size: 16px; line-height: 1.7; }
+  .pricing-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; margin-top: 20px; padding: 23px 26px; background: #2451b7; color: #fff; }
+  .pricing-cta p { max-width: 760px; margin: 0; color: #fff; font-size: 16px; line-height: 1.65; }
+  .pricing-cta strong { display: block; margin-top: 4px; color: #e6edff; }
+  .pricing-cta a { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 220px; padding: 14px 16px; background: #fff; color: #102d4a; font-size: 16px; font-weight: 800; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+  .pricing-cta a:hover { background: #fff0ec; transform: translateY(-2px); }
+  .pricing-cta a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .pricing-cta a span { font-size: 19px; }
+  .is-visible .pricing-row { animation: pricing-row-in .45s ease both; animation-delay: calc(var(--row-index) * 55ms); }
+  @keyframes pricing-row-in { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 900px) {
+    .pricing-ranges { padding: 70px 25px 78px; }
+    .section-heading { gap: 32px; }
+    .insight-card { padding: 23px; }
+    .pricing-cta { gap: 18px; }
+  }
+  @media (max-width: 700px) {
+    .pricing-ranges { padding: 58px 18px 66px; }
+    .section-heading { display: block; margin-bottom: 27px; }
+    .section-heading h2 { font-size: 36px; }
+    .section-heading > p { margin-top: 15px; font-size: 16px; }
+    .table-wrap { overflow: visible; border: 0; box-shadow: none; background: transparent; }
+    table, tbody, tr, th, td { display: block; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    tbody tr { margin-bottom: 11px; background: #fff; border: 1px solid #dfe5e4; box-shadow: 0 3px 12px #173b5c0b; }
+    tbody tr:nth-child(even) { background: #fff; }
+    tbody th, tbody td { width: 100%; padding: 14px 17px; border: 0; }
+    tbody th { font-size: 16px; }
+    tbody td::before { display: block; margin-bottom: 5px; color: #5b6b72; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; content: attr(data-label); }
+    tbody td.price { background: #f4f6fb; color: #2451b7; font-size: 16px; }
+    tbody td.drivers { font-size: 15px; }
+    .pricing-note { padding: 18px; }
+    .pricing-note p { font-size: 15px; }
+    .insight-grid { grid-template-columns: 1fr; gap: 13px; }
+    .insight-card { padding: 22px; }
+    .insight-card h3 { font-size: 22px; }
+    .pricing-cta { grid-template-columns: 1fr; gap: 16px; padding: 21px; }
+    .pricing-cta a { width: fit-content; min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .insight-card, .pricing-cta a { transition: none; }
+    .insight-card:hover, .pricing-cta a:hover { transform: none; }
+    .is-visible .pricing-row { animation: none; }
+  }
+</style>

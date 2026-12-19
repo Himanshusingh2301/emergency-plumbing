@@ -1,0 +1,144 @@
+---
+import waterDamagePhoto from './images/water-damage-clock.png';
+
+const stages = [
+  {
+    time: 'Minutes 1–15',
+    detail: 'Water spreads across flooring, saturates baseboards, and seeps into subfloor seams and drywall edges.',
+  },
+  {
+    time: 'Hours 1–4',
+    detail: 'Drywall swells and loses strength; hardwood floors cup; ceilings above a burst line begin to sag and risk collapsing.',
+  },
+  {
+    time: 'Hours 24–48',
+    detail: 'Mold spores activate inside damp Georgia crawlspaces, wall cavities, and carpet pads—turning a plumbing job into mold remediation.',
+  },
+  {
+    time: 'Day 3+',
+    detail: 'Structural wood warps, electrical wiring faces corrosion risk, and sewage backups create severe biohazard cleanup costs.',
+  },
+];
+---
+
+<section class="damage-clock" id="water-damage-clock" aria-labelledby="damage-clock-title">
+  <div class="inner">
+    <header class="section-heading">
+      <h2 id="damage-clock-title">The Emergency Water Damage Clock <span>— Why Waiting Costs More</span></h2>
+      <p>In Atlanta’s humidity, standing water turns a simple pipe fix into a major restoration bill fast.</p>
+    </header>
+
+    <div class="clock-layout">
+      <div class="photo-wrap">
+        <img src={waterDamagePhoto.src} width={waterDamagePhoto.width} height={waterDamagePhoto.height} alt="Standing water spreading across hardwood flooring and damp baseboards inside a home" loading="lazy" />
+        <div class="photo-rule" aria-hidden="true"></div>
+      </div>
+
+      <ol class="timeline">
+        {stages.map((stage, index) => (
+          <li class="stage">
+            <span class="marker" aria-hidden="true"><span></span></span>
+            <div class="stage-copy">
+              <div class="stage-heading"><span class="stage-index">{String(index + 1).padStart(2, '0')}</span><h3>{stage.time}</h3></div>
+              <p>{stage.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .damage-clock {
+    background: #0d263d;
+    color: #fff;
+    font-family: var(--font-body);
+    padding: 88px 36px 95px;
+  }
+  .inner { width: min(1280px, 100%); margin: auto; }
+  .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(270px, .55fr);
+    gap: clamp(40px, 8vw, 120px);
+    align-items: end;
+    margin-bottom: 42px;
+  }
+  .section-heading h2 {
+    max-width: 780px;
+    margin: 0;
+    font-size: clamp(36px, 3.3vw, 50px);
+    line-height: 1.12;
+    letter-spacing: -.055em;
+    font-weight: 700;
+  }
+  .section-heading h2 span { color: #ff8a6c; }
+  .section-heading p { margin: 0 0 5px; color: #d8e5ee; font-size: 17px; line-height: 1.7; }
+  .clock-layout {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    min-height: 578px;
+    background: #12334f;
+    overflow: hidden;
+  }
+  .photo-wrap { position: relative; min-height: 578px; overflow: hidden; }
+  .photo-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 65%, #0d263d30); pointer-events: none; }
+  .photo-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% center; transition: transform .7s ease; }
+  .clock-layout:hover .photo-wrap img { transform: scale(1.035); }
+  .photo-rule { position: absolute; z-index: 1; left: 0; bottom: 0; height: 7px; width: 38%; background: #f25232; }
+
+  .timeline { display: grid; grid-template-rows: repeat(4, 1fr); list-style: none; margin: 0; padding: 21px 0; }
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: center;
+    min-height: 134px;
+    padding: 18px 34px 18px 19px;
+    border-bottom: 1px solid #d6e9f224;
+    transition: background .28s ease;
+  }
+  .stage:last-child { border-bottom: 0; }
+  .stage:hover { background: #1a4261; }
+  .marker { position: relative; display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #ef8064; border-radius: 50%; transition: transform .28s ease, border-color .28s ease; }
+  .marker::before, .marker::after { content: ''; position: absolute; left: 12px; width: 1px; height: 58px; background: #6c8292; }
+  .marker::before { bottom: calc(100% + 1px); }
+  .marker::after { top: calc(100% + 1px); }
+  .stage:first-child .marker::before, .stage:last-child .marker::after { display: none; }
+  .marker span { width: 7px; height: 7px; border-radius: 50%; background: #f25232; transition: transform .28s ease, background .28s ease; }
+  .stage:hover .marker { transform: scale(1.12); border-color: #fff; }
+  .stage:hover .marker span { transform: scale(1.4); background: #fff; }
+  .stage-copy { transition: transform .28s ease; }
+  .stage:hover .stage-copy { transform: translateX(5px); }
+  .stage-heading { display: flex; align-items: baseline; gap: 13px; margin-bottom: 8px; }
+  .stage-index { color: #ff8a6c; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+  .stage h3 { margin: 0; font-size: clamp(21px, 1.95vw, 27px); line-height: 1.2; letter-spacing: -.04em; }
+  .stage p { max-width: 560px; margin: 0; color: #d8e5ee; font-size: 16px; line-height: 1.65; }
+
+  @media (max-width: 950px) {
+    .damage-clock { padding: 68px 25px 75px; }
+    .section-heading { gap: 35px; }
+    .section-heading h2 { font-size: 38px; }
+    .section-heading p { font-size: 16px; }
+    .clock-layout { grid-template-columns: 38% 62%; }
+    .stage { padding-right: 22px; grid-template-columns: 48px minmax(0,1fr); }
+    .stage p { font-size: 15px; }
+  }
+  @media (max-width: 680px) {
+    .damage-clock { padding: 57px 18px 65px; }
+    .section-heading { display: block; margin-bottom: 27px; }
+    .section-heading h2 { font-size: 37px; margin-bottom: 18px; }
+    .section-heading p { font-size: 15px; }
+    .clock-layout { display: block; }
+    .photo-wrap { min-height: 0; height: 265px; }
+    .timeline { padding: 0; }
+    .stage { min-height: 142px; padding: 24px 20px 24px 16px; grid-template-columns: 43px minmax(0,1fr); }
+    .marker::before, .marker::after { height: 57px; }
+    .stage h3 { font-size: 23px; }
+    .stage p { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-wrap img, .stage, .marker, .marker span, .stage-copy { transition: none; }
+    .clock-layout:hover .photo-wrap img, .stage:hover .marker, .stage:hover .marker span, .stage:hover .stage-copy { transform: none; }
+  }
+</style>

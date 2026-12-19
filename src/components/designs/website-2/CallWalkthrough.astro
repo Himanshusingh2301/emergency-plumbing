@@ -1,0 +1,174 @@
+---
+import shutoffPhoto from './images/main-shutoff-guidance.png';
+import specialistPhoto from './images/specialist-inspection.png';
+import approvalPhoto from './images/approval-wide.png';
+
+const moments = [
+  {
+    time: 'Seconds 0–15',
+    title: 'Immediate Triage',
+    description: 'A live dispatcher answers and asks if water or sewage is actively spreading. If you need help finding your main shutoff valve, we walk you through it right away.',
+    photo: shutoffPhoto,
+  },
+  {
+    time: 'Seconds 15–40',
+    title: 'ZIP & Specialist Match',
+    description: 'You share your Atlanta ZIP code and what you see (burst pipe, sewer backup, leaking water heater, or soggy yard). We match you with the closest available licensed local plumber.',
+    photo: specialistPhoto,
+  },
+  {
+    time: 'Seconds 40–60',
+    title: 'Upfront Fee & Realistic ETA',
+    description: 'You hear the exact dispatch fee and a realistic arrival window before anyone heads out. If the fee works for you, we dispatch immediately—and zero repair work starts without your written flat-rate approval on site.',
+    photo: approvalPhoto,
+  },
+];
+---
+
+<section class="call-walkthrough" id="call-walkthrough" aria-labelledby="call-walkthrough-title">
+  <div class="inner">
+    <header class="section-heading">
+      <span class="eyebrow"><span aria-hidden="true"></span> THE FIRST MINUTE</span>
+      <h2 id="call-walkthrough-title">What Happens the Second You Call <em>(60-Second Walkthrough)</em></h2>
+      <p>No automated phone trees. When you call <a href="tel:+1404XXXXXXX">(404) XXX-XXXX</a>, here is exactly what happens in the first minute:</p>
+    </header>
+
+    <div class="walkthrough-stage">
+      <div class="photo-panel" aria-hidden="true">
+        {moments.map((moment, index) => (
+          <div class:list={['photo-frame', { active: index === 0 }]} data-photo>
+            <img src={moment.photo.src} width={moment.photo.width} height={moment.photo.height} alt="" loading="lazy" />
+          </div>
+        ))}
+        <div class="photo-shade"></div>
+        <div class="photo-caption">
+          <span>LIVE ATLANTA DISPATCH</span>
+          <span class="photo-number"><strong data-photo-number>01</strong> / 03</span>
+        </div>
+      </div>
+
+      <div class="steps-panel">
+        <div class="steps-topline"><span>THE CALL, STEP BY STEP</span><span>00:00 → 01:00</span></div>
+        <ol class="steps-list">
+          {moments.map((moment, index) => (
+            <li class:list={['step', { active: index === 0 }]} data-step>
+              <button class="step-trigger" type="button" id={'call-minute-trigger-' + index}
+                aria-expanded={index === 0 ? 'true' : 'false'}
+                aria-controls={'call-minute-panel-' + index} data-trigger>
+                <span class="step-time">{moment.time}</span>
+                <span class="step-title">{moment.title}</span>
+                <span class="step-arrow" aria-hidden="true">↗</span>
+              </button>
+              <div class="step-answer" id={'call-minute-panel-' + index} role="region"
+                aria-labelledby={'call-minute-trigger-' + index} hidden={index !== 0} data-answer>
+                <p>{moment.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="steps-bottom"><span>Clear fee before rollout</span><span>Written approval before repair</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.call-walkthrough').forEach((section) => {
+    const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-step]'));
+    const photos = Array.from(section.querySelectorAll<HTMLElement>('[data-photo]'));
+    const number = section.querySelector<HTMLElement>('[data-photo-number]');
+    steps.forEach((step, index) => {
+      step.querySelector<HTMLButtonElement>('[data-trigger]')?.addEventListener('click', () => {
+        steps.forEach((item, itemIndex) => {
+          const active = itemIndex === index;
+          item.classList.toggle('active', active);
+          item.querySelector<HTMLButtonElement>('[data-trigger]')?.setAttribute('aria-expanded', String(active));
+          const answer = item.querySelector<HTMLElement>('[data-answer]');
+          if (answer) answer.hidden = !active;
+          photos[itemIndex]?.classList.toggle('active', active);
+        });
+        if (number) number.textContent = String(index + 1).padStart(2, '0');
+      });
+    });
+  });
+</script>
+
+<style>
+  .call-walkthrough { padding: 96px 36px 108px; background: #f3f4ed; color: #102d4a; font-family: var(--font-body); }
+  .inner { width: min(1280px, 100%); margin: auto; }
+  .section-heading { max-width: 940px; margin-bottom: 42px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 13px; margin-bottom: 21px; color: #cf442b; font-size: 12px; font-weight: 800; letter-spacing: .15em; }
+  .eyebrow span { width: 30px; height: 2px; background: currentColor; }
+  .section-heading h2 { max-width: 900px; margin: 0; font-size: clamp(42px, 5vw, 70px); line-height: 1.06; letter-spacing: -.065em; }
+  .section-heading h2 em { display: block; color: #2451b7; font-style: normal; }
+  .section-heading p { max-width: 760px; margin: 21px 0 0; color: #263b48; font-size: 19px; line-height: 1.65; }
+  .section-heading a { color: #1747b1; font-weight: 800; text-decoration-color: #f25232; text-underline-offset: 4px; white-space: nowrap; }
+  .section-heading a:focus-visible { outline: 2px solid #f25232; outline-offset: 4px; }
+  .walkthrough-stage { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); min-height: 590px; box-shadow: 0 24px 55px #102d4a18; }
+  .photo-panel { position: relative; overflow: hidden; min-height: 590px; background: #102d4a; }
+  .photo-frame { position: absolute; inset: 0; opacity: 0; transform: scale(1.045); transition: opacity .65s ease, transform 1.1s ease; }
+  .photo-frame.active { opacity: 1; transform: scale(1); }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+  .photo-frame:nth-child(3) img { object-position: 63% center; }
+  .photo-shade { position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #071b2ad9); }
+  .photo-caption { position: absolute; right: 34px; bottom: 33px; left: 34px; display: flex; align-items: end; justify-content: space-between; gap: 20px; color: #fff; }
+  .photo-caption > span:first-child { padding-bottom: 5px; font-size: 12px; font-weight: 800; letter-spacing: .13em; }
+  .photo-number { white-space: nowrap; font-size: 16px; font-weight: 700; }
+  .photo-number strong { font-size: 60px; line-height: .85; letter-spacing: -.07em; }
+  .steps-panel { display: flex; flex-direction: column; min-width: 0; padding: 33px clamp(30px, 4vw, 56px) 27px; background: #102d4a; color: #fff; }
+  .steps-topline, .steps-bottom { display: flex; justify-content: space-between; gap: 20px; color: #a9c3d3; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+  .steps-topline { padding-bottom: 27px; border-bottom: 1px solid #ffffff35; }
+  .steps-topline span:last-child { color: #ffad96; white-space: nowrap; }
+  .steps-list { display: grid; flex: 1; grid-template-rows: repeat(3, auto); align-content: stretch; margin: 0; padding: 0; list-style: none; }
+  .step { display: flex; flex-direction: column; justify-content: center; padding: 15px 0; border-bottom: 1px solid #ffffff35; transition: padding .35s ease, background .3s ease; }
+  .step.active { padding: 22px 0 27px; }
+  .step:hover { background: #ffffff09; }
+  .step-trigger { display: grid; grid-template-columns: minmax(0, 1fr) 27px; gap: 8px 16px; align-items: center; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+  .step-time { grid-column: 1; color: #ff9c7d; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .step-title { grid-column: 1; font-size: clamp(24px, 2.3vw, 31px); line-height: 1.18; font-weight: 800; letter-spacing: -.045em; }
+  .step-arrow { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: center; display: grid; place-items: center; width: 27px; height: 27px; color: #ff9c7d; font-size: 23px; line-height: 1; transition: transform .3s ease, color .3s ease; }
+  .step:hover .step-arrow, .step.active .step-arrow { color: #fff; transform: rotate(45deg); }
+  .step-trigger:focus-visible { outline: 2px solid #ff9c7d; outline-offset: 7px; }
+  .step-answer[hidden] { display: none; }
+  .step-answer { animation: answer-in .35s ease both; }
+  .step-answer p { max-width: 550px; margin: 14px 33px 0 0; color: #e0ebf1; font-size: 16px; line-height: 1.65; }
+  .steps-bottom { padding-top: 21px; font-size: 10px; line-height: 1.5; }
+  .steps-bottom span::before { content: '✓'; margin-right: 7px; color: #ff9c7d; }
+  @keyframes answer-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 900px) {
+    .call-walkthrough { padding: 76px 25px 85px; }
+    .section-heading h2 { font-size: clamp(40px, 6vw, 57px); }
+    .section-heading p { font-size: 17px; }
+    .walkthrough-stage { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+    .steps-panel { padding: 28px; }
+    .step-title { font-size: 24px; }
+    .step-answer p { font-size: 14px; }
+    .steps-bottom { flex-wrap: wrap; }
+  }
+  @media (max-width: 700px) {
+    .call-walkthrough { padding: 60px 18px 68px; }
+    .section-heading { margin-bottom: 29px; }
+    .eyebrow { margin-bottom: 17px; }
+    .section-heading h2 { font-size: clamp(38px, 9vw, 48px); }
+    .section-heading p { margin-top: 16px; font-size: 16px; }
+    .walkthrough-stage { display: block; min-height: 0; }
+    .photo-panel { min-height: 270px; }
+    .photo-caption { right: 22px; bottom: 22px; left: 22px; }
+    .photo-number strong { font-size: 48px; }
+    .steps-panel { padding: 27px 23px 25px; }
+    .step { padding: 20px 0; }
+    .step.active { padding: 22px 0 26px; }
+    .step-title { font-size: 25px; }
+    .step-answer p { margin-right: 0; font-size: 15px; }
+  }
+  @media (max-width: 430px) {
+    .section-heading h2 { font-size: 37px; }
+    .steps-topline { font-size: 9px; }
+    .photo-caption > span:first-child { font-size: 10px; }
+    .step-title { font-size: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-frame, .step, .step-arrow { transition: none; }
+    .step-answer { animation: none; }
+  }
+</style>

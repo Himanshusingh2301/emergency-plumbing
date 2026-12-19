@@ -1,0 +1,309 @@
+---
+interface CoverageRegion {
+  title: string;
+  cities: string[];
+  zips: string[];
+  failures: string;
+}
+
+interface Props {
+  sectionId?: string;
+  heading?: string;
+  intro?: string;
+  coverageNote?: string;
+  phoneDisplay?: string;
+  phoneHref?: string;
+  regions?: CoverageRegion[];
+}
+
+const {
+  sectionId = 'metro-atlanta-coverage',
+  heading = 'Where We Dispatch Across Metro Atlanta',
+  intro = 'Local pipe patterns can vary from one neighborhood to the next. Explore the areas we serve and the plumbing issues homeowners commonly encounter.',
+  coverageNote = 'We connect homeowners across Fulton, DeKalb, Cobb, and Gwinnett counties.',
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+1404XXXXXXX',
+  regions = [
+    {
+      title: 'Intown Atlanta',
+      cities: ['Buckhead', 'Midtown', 'Virginia-Highland', 'Inman Park'],
+      zips: ['30305', '30306', '30308', '30309'],
+      failures: 'Cast-iron sewer backups from mature oak roots, low pressure from rusted galvanized lines, and crawlspace freeze bursts in 1920s–1950s bungalows and Tudors.',
+    },
+    {
+      title: 'North Metro (Fulton, DeKalb & Gwinnett)',
+      cities: ['Sandy Springs', 'Brookhaven', 'Dunwoody', 'Roswell', 'Alpharetta', 'Norcross', 'Duluth'],
+      zips: ['30319', '30328', '30338', '30075', '30004', '30092', '30096'],
+      failures: 'Sudden 1980s–1990s polybutylene (PB) supply-line bursts, finished-basement sump pump failures during storms, and high-pressure main line leaks on sloped lots.',
+    },
+    {
+      title: 'East Metro (DeKalb County)',
+      cities: ['Decatur', 'Druid Hills', 'Tucker', 'Avondale Estates'],
+      zips: ['30030', '30033', '30084'],
+      failures: 'Clay-tile and cast-iron main sewer collapses under dense tree canopies, plus underground water line breaks tied to shifting red clay.',
+    },
+    {
+      title: 'West & South Metro (Cobb & South Fulton)',
+      cities: ['Marietta', 'Smyrna', 'Vinings', 'East Point'],
+      zips: ['30060', '30080', '30339', '30344'],
+      failures: 'Slab leaks in mid-century ranch homes, aging basement water heaters failing without warning, and main-line root intrusions near older sewer cleanouts.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="service-area" id={sectionId} aria-labelledby={`${sectionId}-heading`}>
+  <div class="inner">
+    <header class="section-heading">
+      <div>
+        <h2 id={`${sectionId}-heading`}>{heading} <em>(Local Pipe Patterns)</em></h2>
+      </div>
+      <p>{intro}</p>
+    </header>
+
+    <div class="coverage-explorer">
+      <aside class="map-panel" aria-label="Interactive Metro Atlanta dispatch map">
+        <div class="map-heading">
+          <span>SELECT A REGION</span>
+          <strong>METRO ATLANTA</strong>
+        </div>
+        <svg viewBox="0 0 440 350" role="group" aria-label="Illustrative, interactive Metro Atlanta service area map; not to scale">
+          {[
+            { regionIndex: 3, label: 'WEST + SOUTH', path: 'M36 58 165 33 185 151 183 196 212 214 237 286 148 318 41 249Z', x: 105, y: 245 },
+            { regionIndex: 1, label: 'NORTH', path: 'M165 33 325 43 347 145 263 158 230 138 185 151Z', x: 260, y: 95 },
+            { regionIndex: 2, label: 'EAST', path: 'M275 184 347 145 404 231 339 293 234 214Z', x: 330, y: 235 },
+            { regionIndex: 0, label: 'INTOWN', path: 'M185 151 230 138 263 158 275 184 234 214 183 196Z', x: 205, y: 205 },
+          ].map((zone) => {
+            const region = regions[zone.regionIndex];
+            if (!region) return null;
+            return (
+              <g
+                class:list={['map-region', { 'is-active': zone.regionIndex === 0 }]}
+                data-map-region={zone.regionIndex}
+                role="button"
+                tabindex="0"
+                aria-label={`Select ${region.title}`}
+              >
+                <path d={zone.path} />
+                <text x={zone.x} y={zone.y}>{zone.label}</text>
+              </g>
+            );
+          })}
+          <path class="map-road road-main" d="M28 211C93 192 137 167 190 155S296 125 409 110" />
+          <path class="map-road road-cross" d="M89 28C116 91 161 135 222 177S292 249 337 324" />
+          <path class="map-road road-cross" d="M23 104C124 116 204 159 280 259" />
+          <circle class="atlanta-point" cx="230" cy="177" r="5" />
+          <circle class="atlanta-pulse" cx="230" cy="177" r="11" />
+          <text class="atlanta-label" x="239" y="181">ATLANTA</text>
+        </svg>
+        <div class="map-status" aria-live="polite">
+          <span>ACTIVE DISPATCH ZONE</span>
+          <strong data-map-label>{regions[0]?.title ?? 'Metro Atlanta'}</strong>
+        </div>
+        <p class="map-disclaimer">Illustrative service-area map · Not to scale</p>
+      </aside>
+
+      <div class="coverage-content">
+        <div class="area-tabs" role="tablist" aria-label="Metro Atlanta dispatch regions">
+          {regions.map((region, index) => (
+            <button
+              type="button"
+              class:list={['area-tab', { 'is-active': index === 0 }]}
+              role="tab"
+              id={`${sectionId}-tab-${index}`}
+              aria-controls={`${sectionId}-panel-${index}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-label={region.title}
+              data-region-index={index}
+              data-region-name={region.title}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{region.title}</strong>
+            </button>
+          ))}
+        </div>
+
+        <div class="area-panels">
+          {regions.map((region, index) => (
+            <article
+              class="area-panel"
+              role="tabpanel"
+              id={`${sectionId}-panel-${index}`}
+              aria-labelledby={`${sectionId}-tab-${index}`}
+              tabindex="0"
+              hidden={index !== 0}
+              data-region-panel={index}
+            >
+              <div class="panel-heading">
+                <span class="panel-kicker">AREAS &amp; ZIP CODES</span>
+                <h3>{region.cities.join(' · ')}</h3>
+                <ul class="zip-list" aria-label={`ZIP codes for ${region.title}`}>
+                  {region.zips.map((zip) => <li>{zip}</li>)}
+                </ul>
+              </div>
+              <div class="panel-failure">
+                <span class="panel-kicker">COMMON PIPE PATTERNS</span>
+                <p>{region.failures}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <aside class="coverage-callout">
+      <span class="callout-mark" aria-hidden="true">+</span>
+      <p><strong>Live outside these ZIPs?</strong> {coverageNote} Call to confirm local coverage and upfront dispatch pricing for your address.</p>
+      <a href={phoneHref}>Call {phoneDisplay}<span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.service-area').forEach((section) => {
+    const tabs = [...section.querySelectorAll<HTMLButtonElement>('[data-region-index]')];
+    const panels = [...section.querySelectorAll<HTMLElement>('[data-region-panel]')];
+    const mapRegions = [...section.querySelectorAll<SVGGElement>('[data-map-region]')];
+    const mapLabel = section.querySelector<HTMLElement>('[data-map-label]');
+
+    const activate = (index: number, focus = false) => {
+      tabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focus) tab.focus();
+      });
+      panels.forEach((panel, panelIndex) => {
+        const active = panelIndex === index;
+        panel.hidden = !active;
+      });
+      mapRegions.forEach((region, regionIndex) => {
+        const active = Number(region.dataset.mapRegion) === index;
+        region.classList.toggle('is-active', active);
+      });
+      const selectedName = tabs[index]?.dataset.regionName;
+      if (mapLabel && selectedName) mapLabel.textContent = selectedName;
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? tabs.length - 1
+            : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        activate(next, true);
+      });
+    });
+
+    mapRegions.forEach((region) => {
+      const index = Number(region.dataset.mapRegion);
+      region.addEventListener('click', () => activate(index));
+      region.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        activate(index);
+      });
+    });
+  });
+</script>
+
+<style>
+  .service-area { background: #f3f4ed; color: #1d2529; font-family: var(--font-body); padding: 88px 36px 94px; }
+  .inner { width: min(1280px, 100%); margin: auto; }
+  .section-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: clamp(40px, 8vw, 100px); align-items: end; margin-bottom: 38px; }
+  .section-heading h2 { max-width: 760px; margin: 0; color: #102d4a; font-size: clamp(36px, 3.5vw, 51px); line-height: 1.1; letter-spacing: -.05em; }
+  .section-heading h2 em { color: #f25232; font-style: normal; }
+  .section-heading > p { max-width: 500px; margin: 0 0 3px; color: #25343c; font-size: 16px; line-height: 1.75; }
+  .coverage-explorer { display: grid; grid-template-columns: minmax(340px, .82fr) minmax(0, 1.18fr); background: #fff; border: 1px solid #dfe5e4; box-shadow: 0 12px 30px #173b5c12; }
+  .map-panel { position: relative; display: flex; flex-direction: column; min-height: 510px; padding: 25px 24px 20px; overflow: hidden; background: #102d4a; color: #fff; }
+  .map-heading { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1; }
+  .map-heading span { color: #c8d9ff; font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+  .map-heading strong { color: #fff; font-size: 17px; font-weight: 800; letter-spacing: .06em; }
+  .map-panel svg { width: min(100%, 440px); max-height: 370px; margin: auto; overflow: visible; }
+  .map-road { fill: none; stroke: #ffffff65; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+  .road-cross { stroke-dasharray: 5 7; }
+  .map-region { cursor: pointer; outline: none; }
+  .map-region path { fill: #dfe7ea; stroke: #102d4a; stroke-width: 3; transition: fill .25s ease, filter .25s ease; }
+  .map-region:hover path, .map-region:focus-visible path { fill: #9db8d9; }
+  .map-region.is-active path { fill: #f25232; filter: drop-shadow(0 7px 10px #071d3470); }
+  .map-region text { fill: #102d4a; font-family: var(--font-body); font-size: 10px; font-weight: 800; letter-spacing: .05em; text-anchor: middle; pointer-events: none; }
+  .map-region.is-active text { fill: #fff; }
+  .map-region:focus-visible path { stroke: #fff; stroke-width: 4; }
+  .atlanta-point { fill: #f25232; stroke: #fff; stroke-width: 2; pointer-events: none; }
+  .atlanta-pulse { fill: none; stroke: #ff9a82; stroke-width: 2; animation: coverage-pulse 2s ease-out infinite; pointer-events: none; }
+  .atlanta-label { fill: #fff; font-family: var(--font-body); font-size: 9px; font-weight: 800; letter-spacing: .08em; pointer-events: none; }
+  .map-status { position: absolute; left: 24px; bottom: 43px; display: flex; flex-direction: column; gap: 4px; padding-left: 12px; border-left: 3px solid #f25232; }
+  .map-status span { color: #c8d9ff; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+  .map-status strong { color: #fff; font-size: 15px; }
+  .map-disclaimer { position: absolute; right: 24px; bottom: 18px; margin: 0; color: #c8d9ff; font-size: 11px; }
+  .coverage-content { min-width: 0; }
+  .area-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #dfe5e4; }
+  .area-tab { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 84px; padding: 14px 18px; border: 0; border-right: 1px solid #e3e8e5; border-bottom: 1px solid #e3e8e5; background: #f8f9f6; color: #30424d; text-align: left; cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .area-tab:nth-child(even) { border-right: 0; }
+  .area-tab:nth-last-child(-n+2) { border-bottom: 0; }
+  .area-tab span { color: #2451b7; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+  .area-tab strong { font-size: 15px; line-height: 1.35; }
+  .area-tab:hover { background: #edf2ff; }
+  .area-tab.is-active { background: #fff; color: #102d4a; box-shadow: inset 0 -3px #f25232; }
+  .area-tab.is-active span { color: #f25232; }
+  .area-tab:focus-visible { z-index: 1; outline: 3px solid #f25232; outline-offset: -4px; }
+  .area-panels { min-height: 300px; }
+  .area-panel { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr); gap: 28px; padding: 34px 30px; }
+  .area-panel[hidden] { display: none; }
+  .panel-heading { padding-right: 25px; border-right: 1px solid #dfe5e4; }
+  .panel-kicker { display: block; margin-bottom: 12px; color: #2451b7; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+  .panel-heading h3 { margin: 0; color: #102d4a; font-size: 20px; line-height: 1.45; }
+  .zip-list { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 18px 0 0; padding: 0; }
+  .zip-list li { padding: 7px 9px; background: #edf2ff; color: #102d4a; font-size: 14px; font-weight: 700; line-height: 1.2; }
+  .panel-failure { align-self: center; }
+  .panel-failure .panel-kicker { color: #c83e25; }
+  .panel-failure p { margin: 0; color: #25343c; font-size: 16px; line-height: 1.7; }
+  .coverage-callout { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 17px; align-items: center; margin-top: 22px; padding: 22px 24px; background: #102d4a; color: #fff; }
+  .callout-mark { display: grid; place-items: center; width: 36px; height: 36px; background: #f25232; color: #fff; font-size: 23px; font-weight: 500; line-height: 1; }
+  .coverage-callout p { margin: 0; color: #f3f5fa; font-size: 16px; line-height: 1.7; }
+  .coverage-callout strong { color: #fff; }
+  .coverage-callout a { display: inline-flex; align-items: center; justify-content: space-between; gap: 15px; min-width: 190px; padding: 14px 16px; background: #fff; color: #102d4a; font-size: 15px; font-weight: 800; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+  .coverage-callout a:hover { background: #e8efff; transform: translateY(-2px); }
+  .coverage-callout a:focus-visible { outline: 2px solid #f25232; outline-offset: 4px; }
+
+  @keyframes coverage-pulse { 0% { r: 11; opacity: .8; } 70%, 100% { r: 23; opacity: 0; } }
+  @media (max-width: 950px) {
+    .service-area { padding: 70px 25px 78px; }
+    .section-heading { gap: 32px; }
+    .coverage-explorer { grid-template-columns: minmax(300px, .78fr) minmax(0, 1.22fr); }
+    .map-panel { min-height: 520px; padding: 22px 18px 20px; }
+    .area-panel { grid-template-columns: 1fr; gap: 22px; padding: 27px 24px; }
+    .panel-heading { padding: 0 0 20px; border-right: 0; border-bottom: 1px solid #dfe5e4; }
+    .coverage-callout { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+    .coverage-callout a { grid-column: 2; width: fit-content; }
+  }
+  @media (max-width: 760px) {
+    .service-area { padding: 58px 18px 66px; }
+    .section-heading { display: block; margin-bottom: 27px; }
+    .section-heading h2 { font-size: 36px; }
+    .section-heading > p { margin-top: 15px; font-size: 16px; }
+    .coverage-explorer { display: block; }
+    .map-panel { min-height: 420px; }
+    .map-panel svg { max-height: 300px; }
+    .area-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .area-tab { min-height: 75px; padding: 12px; }
+    .area-tab strong { font-size: 14px; }
+    .area-panels { min-height: 0; }
+    .area-panel { padding: 25px 22px 28px; }
+    .coverage-callout { grid-template-columns: 36px minmax(0, 1fr); padding: 19px; }
+    .callout-mark { width: 32px; height: 32px; }
+    .coverage-callout p { font-size: 16px; }
+    .coverage-callout a { grid-column: 1 / -1; width: fit-content; margin-top: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .atlanta-pulse { animation: none; }
+    .coverage-callout a { transition: none; }
+    .coverage-callout a:hover { transform: none; }
+  }
+</style>

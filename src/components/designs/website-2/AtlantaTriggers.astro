@@ -1,0 +1,140 @@
+---
+import type { ImageMetadata } from 'astro';
+import mainLinePhoto from './images/service-main-line.png';
+import burstPipePhoto from './images/service-burst-pipe.png';
+import sewerPhoto from './images/service-sewer.png';
+
+type Trigger = {
+  title: string;
+  description: string;
+  image: ImageMetadata;
+  imageAlt: string;
+};
+
+interface Props {
+  sectionId?: string;
+  heading?: string;
+  intro?: string;
+  triggers?: Trigger[];
+}
+
+const {
+  sectionId = 'atlanta-plumbing-triggers',
+  heading = 'Why Plumbing Emergencies Happen Across Metro Atlanta',
+  intro = 'Atlanta’s soil, tree canopy, and mix of historic and boom-era homes put constant stress on residential plumbing. Knowing what fails in your part of the metro helps your plumber bring the right parts on the first trip.',
+  triggers = [
+    {
+      title: 'Georgia Red Clay Soil Shifting',
+      description: 'Heavy summer storms soak Atlanta’s dense red clay, and dry spells shrink it. That constant expansion and contraction bends underground main water lines and cracks rigid sewer laterals.',
+      image: mainLinePhoto,
+      imageAlt: 'Underground water line repair in a Metro Atlanta yard',
+    },
+    {
+      title: 'Aging Intown Pipes & 1980s–90s Polybutylene (PB)',
+      description: 'Historic intown homes often still run on corroded galvanized supply lines and brittle cast-iron sewer stacks, while thousands of 1980s–1990s Metro Atlanta homes contain gray polybutylene (PB) pipes prone to sudden splits.',
+      image: burstPipePhoto,
+      imageAlt: 'Plumber repairing a burst residential water pipe',
+    },
+    {
+      title: 'Mature Oak & Pine Roots + Sudden Cold Snaps',
+      description: 'Atlanta’s “City in a Forest” tree roots hunt for moisture inside tiny sewer joint cracks—and brief January freezes burst exposed crawlspace and exterior-wall pipes not built for northern winters.',
+      image: sewerPhoto,
+      imageAlt: 'Plumber inspecting and clearing a residential sewer line',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="atlanta-triggers" id={sectionId} aria-labelledby={`${sectionId}-heading`}>
+  <div class="inner">
+    <header class="section-heading">
+      <div>
+        <h2 id={`${sectionId}-heading`}>{heading}</h2>
+      </div>
+      <p>{intro}</p>
+    </header>
+
+    <div class="trigger-grid">
+      {triggers.map((trigger, index) => (
+        <article class="trigger-card">
+          <div class="card-image">
+            <img
+              src={trigger.image.src}
+              width={trigger.image.width}
+              height={trigger.image.height}
+              alt={trigger.imageAlt}
+              loading="lazy"
+            />
+            <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          </div>
+          <div class="card-copy">
+            <span class="card-kicker">ATLANTA TRIGGER {String(index + 1).padStart(2, '0')}</span>
+            <h3>{trigger.title}</h3>
+            <p>{trigger.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <aside class="local-note">
+      <span class="note-mark" aria-hidden="true">!</span>
+      <p><strong>Local conditions matter.</strong> Share your home’s age, neighborhood, and symptoms when you call so the right specialist can arrive prepared.</p>
+      <a href="tel:+1404XXXXXXX">Talk to a local specialist <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .atlanta-triggers { background: #f3f4ed; color: #1d2529; font-family: var(--font-body); padding: 88px 36px 94px; }
+  .inner { width: min(1280px, 100%); margin: auto; }
+  .section-heading { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr); gap: clamp(40px, 8vw, 110px); align-items: end; margin-bottom: 39px; }
+  h2 { max-width: 760px; margin: 0; color: #102d4a; font-size: clamp(36px, 3.55vw, 52px); line-height: 1.1; letter-spacing: -.055em; text-wrap: balance; }
+  .section-heading > p { max-width: 500px; margin: 0 0 3px; color: #25343c; font-size: 16px; line-height: 1.75; }
+  .trigger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .trigger-card { min-width: 0; overflow: hidden; background: #fff; color: #1d2529; border: 1px solid #e0e5e3; border-top: 3px solid #f25232; transition: transform .3s ease, box-shadow .3s ease; }
+  .trigger-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px #173b5c1b; }
+  .card-image { position: relative; height: 225px; overflow: hidden; background: #1d3449; }
+  .card-image::after { position: absolute; inset: 45% 0 0; content: ''; background: linear-gradient(0deg, #071d3470, transparent); pointer-events: none; }
+  .card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+  .trigger-card:hover .card-image img { transform: scale(1.045); }
+  .number { position: absolute; z-index: 1; top: 16px; left: 16px; display: grid; place-items: center; width: 42px; height: 42px; background: #f25232; color: #fff; font-size: 13px; font-weight: 800; }
+  .card-copy { padding: 24px 25px 28px; }
+  .card-kicker { color: #2451b7; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+  h3 { margin: 11px 0 12px; color: #102d4a; font-size: clamp(20px, 1.75vw, 24px); line-height: 1.22; letter-spacing: -.04em; }
+  .card-copy p { margin: 0; color: #25343c; font-size: 16px; line-height: 1.7; }
+  .local-note { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 17px; align-items: center; margin-top: 21px; padding: 21px 24px; background: #102d4a; border: 1px solid #102d4a; }
+  .note-mark { display: grid; place-items: center; width: 36px; height: 36px; background: #f25232; color: #fff; font-weight: 800; }
+  .local-note p { margin: 0; color: #fff; font-size: 16px; line-height: 1.65; }
+  .local-note strong { color: #fff; }
+  .local-note a { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 207px; padding: 13px 15px; background: #fff; color: #000; text-decoration: none; font-size: 14px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+  .local-note a:hover { background: #e8efff; transform: translateY(-2px); }
+  .local-note a:focus-visible { outline: 2px solid #f25232; outline-offset: 4px; }
+
+  @media (max-width: 1000px) {
+    .atlanta-triggers { padding: 70px 25px 78px; }
+    .section-heading { gap: 40px; }
+    .trigger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trigger-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(220px, .8fr) 1.2fr; }
+    .trigger-card:last-child .card-image { height: 100%; min-height: 245px; }
+    .card-copy { padding: 22px; }
+  }
+  @media (max-width: 700px) {
+    .atlanta-triggers { padding: 57px 18px 65px; }
+    .section-heading { display: block; margin-bottom: 27px; }
+    h2 { font-size: 37px; }
+    .section-heading > p { margin-top: 16px; font-size: 16px; }
+    .trigger-grid { grid-template-columns: 1fr; gap: 14px; }
+    .trigger-card:last-child { display: block; grid-column: auto; }
+    .card-image, .trigger-card:last-child .card-image { height: 205px; min-height: 0; }
+    .card-copy { padding: 21px 22px 24px; }
+    h3 { font-size: 22px; }
+    .local-note { grid-template-columns: 38px minmax(0, 1fr); gap: 13px; padding: 19px; }
+    .note-mark { width: 34px; height: 34px; }
+    .local-note a { grid-column: 1 / -1; width: fit-content; margin-top: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trigger-card, .card-image img, .local-note a { transition: none; }
+    .trigger-card:hover, .local-note a:hover { transform: none; }
+    .trigger-card:hover .card-image img { transform: none; }
+  }
+</style>

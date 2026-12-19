@@ -7,14 +7,42 @@ import heroPhoto from './images/emergency-plumbing.png';
       <h1>24/7 Emergency Plumbing in Atlanta, GA <span>— Fast Help, Upfront Pricing</span></h1>
       <p>A burst pipe, backed-up sewer, or flooding water heater will not wait for morning. <strong>Josh Emergency Plumbers</strong> connects you fast with vetted, Georgia-licensed Master and Journeyman plumbers across Metro Atlanta—day, night, weekends, and holidays.</p>
       <p id="how-it-works">You hear the dispatch fee on the phone before anyone rolls out, and you approve a written flat-rate quote before any repair begins.</p>
-      <div class="actions" id="contact">
+      <div class="actions">
         <a class="call" href="tel:+1404XXXXXXX">Call Now: (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
-        <a class="callback" href="#contact">Can’t talk right now? Request a fast callback ↓</a>
+        <a class="callback" href="#callback">Can’t talk right now? Request a fast callback ↓</a>
       </div>
     </div>
   </div>
   <div class="hero-photo"><img src={heroPhoto.src} width={heroPhoto.width} height={heroPhoto.height} alt="Plumber responding to a water leak in a home" /></div>
 </section>
 <style>
-.hero{display:grid;grid-template-columns:60% 40%;background:#f3f4ed;color:#1d2529;font-family:Arial,sans-serif;min-height:540px}.hero-copy{display:flex;align-items:center;padding:46px 5vw 50px max(calc((100vw - 1280px)/2),36px)}.copy-inner{max-width:710px}.hero h1{font:900 clamp(40px,3.5vw,54px)/1.02 Arial,sans-serif;letter-spacing:-.065em;margin:0 0 20px}.hero h1 span{display:block;color:#f25232}.hero p{max-width:580px;font-size:13px;line-height:1.62;color:#4d595e;margin:0 0 13px}.hero p strong{color:#1d2529}.actions{display:flex;align-items:flex-start;flex-direction:row;align-items:center;gap:20px;margin-top:22px}.call{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;min-width:270px;padding:14px 18px;background:#2451b7;color:#fff;text-decoration:none;font-size:13px;font-weight:900}.call span{font-size:20px}.call:hover{background:#143f9c}.callback{font-size:12px;font-weight:700;color:#2451b7;text-decoration:underline;text-underline-offset:4px}.callback:hover{color:#f25232}.hero-photo{position:relative;min-height:540px;overflow:hidden;background:#b8c2c1}.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% center}.hero a:focus-visible{outline:2px solid #f25232;outline-offset:4px}@media(max-width:1050px){.hero{grid-template-columns:58% 42%;min-height:540px}.hero-copy{padding-left:35px;padding-right:25px}.hero-photo{min-height:540px}}@media(max-width:720px){.hero{display:flex;flex-direction:column}.hero-copy{padding:42px 20px 43px}.hero h1{font-size:clamp(36px,8vw,50px)}.hero p{font-size:13px}.actions{align-items:flex-start;flex-direction:column;gap:14px}.hero-photo{min-height:280px}}
+.hero { display: grid; grid-template-columns: 60% 40%; background: #f3f4ed; color: #1d2529; font-family: var(--font-body); min-height: 540px; }
+.hero-copy { display: flex; align-items: center; padding: 46px 5vw 50px max(calc((100vw - 1280px)/2), 36px); }
+.copy-inner { max-width: 710px; }
+.hero h1 { font: 700 clamp(40px, 3.2vw, 50px)/1.1 var(--font-display); letter-spacing: -.045em; margin: 0 0 20px; }
+.hero h1 span { display: block; color: #f25232; }
+.hero p { max-width: 580px; font-size: 16px; line-height: 1.75; color: #1d2529; margin: 0 0 13px; }
+.hero p strong { color: #1d2529; }
+.actions { display: flex; align-items: center; gap: 20px; margin-top: 22px; }
+.call { display: inline-flex; align-items: center; justify-content: space-between; gap: 25px; min-width: 270px; padding: 14px 18px; background: #2451b7; color: #fff; text-decoration: none; font-size: 15px; font-weight: 800; }
+.call span { font-size: 20px; }
+.call:hover { background: #143f9c; }
+.callback { font-size: 14px; font-weight: 700; color: #2451b7; text-decoration: underline; text-underline-offset: 4px; }
+.callback:hover { color: #f25232; }
+.hero-photo { position: relative; min-height: 540px; overflow: hidden; background: #b8c2c1; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% center; }
+.hero a:focus-visible { outline: 2px solid #f25232; outline-offset: 4px; }
+@media (max-width: 1050px) {
+  .hero { grid-template-columns: 58% 42%; min-height: 540px; }
+  .hero-copy { padding-left: 35px; padding-right: 25px; }
+  .hero-photo { min-height: 540px; }
+}
+@media (max-width: 720px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero-copy { padding: 42px 20px 43px; }
+  .hero h1 { font-size: clamp(36px, 8vw, 50px); }
+  .hero p { font-size: 16px; }
+  .actions { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .hero-photo { min-height: 280px; }
+}
 </style>

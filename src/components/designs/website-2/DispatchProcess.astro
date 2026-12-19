@@ -1,0 +1,122 @@
+---
+interface DispatchStep {
+  title: string;
+  description: string;
+  includePhone?: boolean;
+}
+
+interface Props {
+  sectionId?: string;
+  heading?: string;
+  phoneDisplay?: string;
+  phoneHref?: string;
+  ctaText?: string;
+  steps?: DispatchStep[];
+}
+
+const {
+  sectionId = 'emergency-dispatch-process',
+  heading = 'How Our 4-Step Emergency Dispatch Works',
+  phoneDisplay = '(404) XXX-XXXX',
+  phoneHref = 'tel:+1404XXXXXXX',
+  ctaText = 'Ready to get a vetted specialist on the way? Confirm your upfront dispatch fee in under a minute.',
+  steps = [
+    {
+      title: 'Call & Stop the Water',
+      description: 'any hour of the day or night. If water is actively flooding, our live dispatcher walks you to your main shutoff valve while we locate the nearest available specialist.',
+      includePhone: true,
+    },
+    {
+      title: 'Upfront Fee & Specialist Match',
+      description: 'You hear the exact standard or after-hours dispatch fee on the phone—and whether it applies toward the repair—before we dispatch a vetted, licensed local plumber.',
+    },
+    {
+      title: 'On-Site Inspection & Written Quote',
+      description: 'Your plumber diagnoses the root cause and gives you a written, flat-rate quote. No repair or add-on begins without your signature.',
+    },
+    {
+      title: 'Tested Repair & Documentation',
+      description: 'Every fix is pressure-tested or flow-tested before the plumber packs up, and you receive an itemized receipt built for Georgia homeowners insurance or City of Atlanta DWM leak-adjustment credits.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="dispatch-process" id={sectionId} aria-labelledby={`${sectionId}-heading`}>
+  <div class="inner">
+    <header class="section-heading">
+      <h2 id={`${sectionId}-heading`}>{heading}</h2>
+    </header>
+
+    <ol class="step-grid">
+      {steps.map((step, index) => (
+        <li class="step-card">
+          <div class="step-top">
+            <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="step-label">STEP {String(index + 1).padStart(2, '0')}</span>
+          </div>
+          <h3>{step.title}</h3>
+          <p>
+            {step.includePhone && <>Call <a href={phoneHref}>{phoneDisplay}</a> </>}
+            {step.description}
+          </p>
+        </li>
+      ))}
+    </ol>
+
+    <aside class="dispatch-callout">
+      <div>
+        <span class="callout-kicker">24/7 EMERGENCY DISPATCH</span>
+        <p>{ctaText}</p>
+      </div>
+      <a href={phoneHref}>Call {phoneDisplay}<span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .dispatch-process { background: #f3f4ed; color: #1d2529; font-family: var(--font-body); padding: 88px 36px 94px; }
+  .inner { width: min(1280px, 100%); margin: auto; }
+  .section-heading { margin: 0 0 38px; }
+  .section-heading h2 { max-width: 860px; margin: 0; color: #102d4a; font-size: clamp(36px, 3.5vw, 51px); line-height: 1.1; letter-spacing: -.05em; }
+  .step-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .step-card { min-width: 0; padding: 25px 23px 27px; background: #fff; border: 1px solid #dfe5e4; border-top: 3px solid #2451b7; box-shadow: 0 5px 18px #173b5c0b; }
+  .step-card:nth-child(even) { border-top-color: #f25232; }
+  .step-top { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; }
+  .step-number { display: grid; place-items: center; width: 42px; height: 42px; background: #edf2ff; color: #2451b7; font-size: 15px; font-weight: 800; }
+  .step-card:nth-child(even) .step-number { background: #fff0ec; color: #c83e25; }
+  .step-label { color: #56646a; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+  .step-card h3 { margin: 0 0 13px; color: #102d4a; font-size: clamp(20px, 1.8vw, 23px); line-height: 1.28; letter-spacing: -.035em; }
+  .step-card p { margin: 0; color: #25343c; font-size: 16px; line-height: 1.7; }
+  .step-card p a { color: #2451b7; font-weight: 800; text-decoration-color: #f25232; text-underline-offset: 3px; white-space: nowrap; }
+  .step-card p a:focus-visible { outline: 2px solid #f25232; outline-offset: 3px; }
+  .dispatch-callout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px; align-items: center; margin-top: 22px; padding: 25px 28px; background: #102d4a; color: #fff; border-left: 4px solid #f25232; }
+  .callout-kicker { color: #c8d9ff; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+  .dispatch-callout p { max-width: 760px; margin: 7px 0 0; color: #fff; font-size: 17px; line-height: 1.6; font-weight: 600; }
+  .dispatch-callout > a { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 225px; padding: 15px 17px; background: #f25232; color: #fff; font-size: 16px; font-weight: 800; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+  .dispatch-callout > a:hover { background: #d94327; transform: translateY(-2px); }
+  .dispatch-callout > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .dispatch-callout > a span { font-size: 19px; line-height: 1; }
+  @media (max-width: 1000px) {
+    .dispatch-process { padding: 70px 25px 78px; }
+    .step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step-card { padding: 23px; }
+    .step-card h3 { font-size: 22px; }
+  }
+  @media (max-width: 650px) {
+    .dispatch-process { padding: 58px 18px 66px; }
+    .section-heading { margin-bottom: 27px; }
+    .section-heading h2 { font-size: 36px; }
+    .step-grid { grid-template-columns: 1fr; gap: 12px; }
+    .step-card { padding: 21px 22px 24px; }
+    .step-top { margin-bottom: 18px; }
+    .step-card h3 { font-size: 22px; }
+    .step-card p { font-size: 16px; }
+    .dispatch-callout { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+    .dispatch-callout > a { width: fit-content; min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dispatch-callout > a { transition: none; }
+    .dispatch-callout > a:hover { transform: none; }
+  }
+</style>
