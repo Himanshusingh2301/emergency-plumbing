@@ -1,0 +1,130 @@
+---
+const faqs = [
+  {
+    question: 'Do you charge extra for nights, weekends, or holidays?',
+    answer: 'After-hours, weekend, and holiday dispatch fees in Metro Atlanta typically run $150–$300+ (compared to $89–$99 during standard hours). You hear the exact dispatch fee on the phone—and whether it credits toward your repair—before anyone heads to your home.',
+  },
+  {
+    question: 'Will a plumber charge me for a sewer camera or hydro-jetter without asking?',
+    answer: 'Never. Your plumber inspects the problem and hands you a written, flat-rate quote first. No repair or specialty diagnostic tool begins without your signature.',
+  },
+  {
+    question: 'How fast can an emergency plumber get to my Atlanta home?',
+    answer: 'Active flooding and main sewer backups get top priority, and we match you with the closest available Georgia-licensed specialist. Exact arrival depends on Metro Atlanta traffic and active calls—we give you a realistic ETA on the phone instead of fake arrival-time guarantees.',
+  },
+  {
+    question: 'Can I get a credit on my City of Atlanta DWM or county water bill after a leak?',
+    answer: 'Often, yes. City of Atlanta DWM as well as Fulton, DeKalb, Cobb, and Gwinnett county utilities review partial leak-adjustment credits when submitted within each utility’s filing window—but they require a paid, itemized plumber’s invoice. Your specialist provides documentation formatted for these requests.',
+  },
+  {
+    question: 'Who owns the pipe at the water meter or sewer cleanout—me or the city?',
+    answer: 'In most Metro Atlanta jurisdictions, the utility owns the water line up to and including the street meter, while the homeowner is responsible for the underground service line from the meter into the house. For sewer lines, you are typically responsible for the private lateral running from your home to the city main connection.',
+  },
+  {
+    question: 'Does Georgia homeowners insurance cover emergency plumbing repairs?',
+    answer: 'Most Georgia policies cover sudden and accidental water damage (such as a burst pipe ruining hardwood or drywall), though they rarely cover the cost of the broken pipe itself or slow, gradual leaks. Pairing your plumber’s receipt with timestamped photos helps protect your claim.',
+  },
+  {
+    question: 'Are the plumbers licensed in Georgia?',
+    answer: 'Yes. Josh Emergency Plumbers connects you with vetted, independent Master and Journeyman plumbers licensed through the Georgia State Construction Industry Licensing Board.',
+  },
+  {
+    question: 'My Atlanta home has 1980s–90s gray polybutylene (PB) pipes—can you fix a burst tonight?',
+    answer: 'Yes. The specialists we dispatch carry code-compliant transition fittings to isolate and repair polybutylene bursts on the spot, then walk you through honest next steps if other sections show stress.',
+  },
+  {
+    question: 'Can you replace a leaking water heater overnight or on a weekend?',
+    answer: 'In many cases, yes—especially for standard 40- and 50-gallon residential tanks. If a specialty unit requires a morning supply-house pickup, your plumber will safely shut down and drain the leaking tank tonight so your home stays dry until installation.',
+  },
+  {
+    question: 'Is Josh Emergency Plumbers a single shop or a local dispatch network?',
+    answer: 'We are a 24/7 Atlanta emergency plumbing connection service that matches homeowners with vetted, independent, Georgia-licensed local specialists. That model gives you faster coverage across Fulton, DeKalb, Cobb, and Gwinnett counties than waiting on one overbooked truck.',
+  },
+];
+---
+
+<section class="emergency-faq" id="emergency-faq" aria-labelledby="faq-title">
+  <div class="faq-inner">
+    <header class="faq-heading">
+      <div class="faq-count" aria-hidden="true">
+        <strong>10</strong>
+        <span>answers</span>
+        <i></i><i></i><i></i>
+      </div>
+      <h2 id="faq-title">Frequently Asked Questions About <span>Emergency Plumbing</span> in Atlanta</h2>
+    </header>
+
+    <div class="faq-list">
+      {faqs.map((faq, index) => (
+        <details class="faq-item">
+          <summary>
+            <span class="faq-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{faq.question}</h3>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <div class="faq-answer-inner"><p>{faq.answer}</p></div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .emergency-faq { overflow: hidden; padding: 112px 0 124px; background: #f5f5f3; color: #1b1d1e; }
+  .faq-inner { display: grid; grid-template-columns: minmax(360px, .92fr) minmax(0, 1.08fr); gap: clamp(40px, 5.5vw, 75px); width: min(1260px, calc(100% - 64px)); margin: 0 auto; align-items: start; }
+  .faq-heading { position: sticky; top: 35px; }
+  .faq-count { position: relative; display: flex; align-items: flex-end; gap: 12px; width: fit-content; margin-bottom: 27px; padding: 5px 26px 10px 0; border-bottom: 5px solid #f45124; }
+  .faq-count strong { color: #f45124; font-size: 88px; font-weight: 900; line-height: .8; letter-spacing: -.09em; }
+  .faq-count > span { padding-bottom: 4px; color: #686e6e; font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .faq-count i { position: absolute; top: -5px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: #ff916f; box-shadow: 0 0 0 5px #f451241d; }
+  .faq-count i:nth-of-type(2) { top: 13px; right: 20px; width: 5px; height: 5px; }
+  .faq-count i:nth-of-type(3) { top: -11px; right: 29px; width: 4px; height: 4px; }
+  .faq-heading h2 { max-width: 550px; margin: 0; font-size: clamp(38px, 3.8vw, 52px); font-weight: 900; line-height: 1.04; letter-spacing: -.06em; }
+  .faq-heading h2 span { color: #f45124; }
+  .faq-list { display: grid; gap: 11px; }
+  .faq-item { overflow: hidden; border: 1px solid #dedfdd; border-radius: 14px 14px 40px 14px; background: #fff; box-shadow: 0 8px 20px #1f28230a; transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
+  .faq-item[open] { border-color: #f451246b; box-shadow: 0 14px 28px #1f282310; }
+  .faq-item[open] { background: #fffaf7; }
+  .faq-item summary { display: grid; grid-template-columns: 39px minmax(0, 1fr) 28px; gap: 14px; align-items: center; min-height: 78px; padding: 16px 21px; cursor: pointer; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-number { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #f4512452; border-radius: 11px; background: #fff5ef; color: #d74720; font-size: 11px; font-weight: 900; }
+  .faq-item h3 { margin: 0; color: #25292a; font-size: 16px; font-weight: 850; line-height: 1.35; letter-spacing: -.015em; }
+  .faq-toggle { position: relative; width: 26px; height: 26px; border-radius: 50%; background: #f45124; transition: transform .2s ease, background-color .2s ease; }
+  .faq-toggle::before, .faq-toggle::after { content: ''; position: absolute; top: 50%; left: 50%; width: 11px; height: 2px; border-radius: 2px; background: #fff; transform: translate(-50%, -50%); }
+  .faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s ease; }
+  .faq-item[open] .faq-toggle { transform: rotate(180deg); background: #202426; }
+  .faq-item[open] .faq-toggle::after { transform: translate(-50%, -50%) rotate(0); }
+  .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
+  .faq-item[open] .faq-answer { grid-template-rows: 1fr; }
+  .faq-answer-inner { min-height: 0; overflow: hidden; margin: 0 63px 0 74px; border-top: 1px solid transparent; transition: border-color .25s ease; }
+  .faq-item[open] .faq-answer-inner { border-color: #e8e9e7; }
+  .faq-answer p { margin: 0; padding: 0; color: #525858; font-size: 14px; line-height: 1.58; transition: padding .32s ease; }
+  .faq-item[open] .faq-answer p { padding: 15px 0 21px; }
+  .faq-item summary:focus-visible { outline: 3px solid #f45124; outline-offset: -4px; border-radius: 12px; }
+  @media (max-width: 900px) {
+    .faq-inner { grid-template-columns: 1fr; gap: 34px; }
+    .faq-heading { position: relative; top: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 30px; }
+    .faq-count { margin: 0; }
+    .faq-heading h2 { max-width: 700px; }
+  }
+  @media (max-width: 600px) {
+    .emergency-faq { padding: 78px 0 88px; }
+    .faq-inner { width: calc(100% - 34px); gap: 32px; }
+    .faq-heading { grid-template-columns: 1fr; gap: 21px; }
+    .faq-count strong { font-size: 70px; }
+    .faq-heading h2 { font-size: clamp(36px, 8.3vw, 49px); }
+    .faq-list { gap: 9px; }
+    .faq-item summary { grid-template-columns: 33px minmax(0, 1fr) 25px; gap: 10px; min-height: 70px; padding: 13px; }
+    .faq-number { width: 32px; height: 32px; border-radius: 9px; font-size: 10px; }
+    .faq-item h3 { font-size: 14px; }
+    .faq-toggle { width: 24px; height: 24px; }
+    .faq-answer-inner { margin: 0 16px 0 56px; }
+    .faq-answer p { font-size: 13px; }
+    .faq-item[open] .faq-answer p { padding: 12px 0 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item, .faq-toggle, .faq-toggle::after, .faq-answer, .faq-answer-inner, .faq-answer p { transition: none; }
+  }
+</style>

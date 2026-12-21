@@ -1,0 +1,132 @@
+---
+const equipment = [
+  {
+    name: 'HD Sewer Camera & Sonde Locator',
+    does: 'Sends a waterproof fiber-optic camera down your main line and marks exact pipe depth above ground.',
+    benefit: 'You see live proof of root intrusion or cracked cast-iron—no blind yard digging.',
+  },
+  {
+    name: 'High-Pressure Hydro-Jetter',
+    does: 'Scours the full inside wall of sewer laterals with pressurized water to clear grease, scale, and oak/pine roots.',
+    benefit: 'Restores full pipe flow instead of poking a small hole that backs up next week.',
+  },
+  {
+    name: 'Acoustic & Electronic Leak Locator',
+    does: 'Tracks the sound and path of pressurized water escaping under concrete slabs or underground main lines.',
+    benefit: 'Pinpoints hidden leaks within inches before cutting a floor or opening your lawn.',
+  },
+  {
+    name: 'ProPress & PEX Expansion Tools',
+    does: 'Seals copper and PEX pipe joints mechanically without open torches or solder wait times.',
+    benefit: 'Restores water pressure fast—even on damp pipes in tight Atlanta crawlspaces.',
+  },
+  {
+    name: 'Digital Moisture Meter',
+    does: 'Reads hidden water saturation inside drywall, baseboards, and subfloors without cutting holes.',
+    benefit: 'Maps the true spread of water damage so your insurance documentation is airtight.',
+  },
+];
+---
+
+<section class="diagnostic-equipment" id="diagnostic-equipment" aria-labelledby="equipment-title">
+  <div class="equipment-bubbles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="equipment-inner">
+    <header class="equipment-heading">
+      <h2 id="equipment-title">Professional <span>Diagnostic & Repair</span> Equipment</h2>
+      <p>Guesswork tears up drywall and digs unnecessary trenches in Georgia red clay. The licensed local plumbers we dispatch carry specialized tools to pinpoint the exact failure before making a cut.</p>
+    </header>
+
+    <div class="equipment-table" role="list">
+      <div class="equipment-table-head" aria-hidden="true">
+        <span>Equipment</span>
+        <span>What it does</span>
+        <span>Homeowner benefit</span>
+      </div>
+      {equipment.map((item, index) => (
+        <article class="equipment-row" role="listitem">
+          <div class="equipment-name">
+            <span class="equipment-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.name}</h3>
+          </div>
+          <div class="equipment-description">
+            <span class="mobile-label">What it does</span>
+            <p>{item.does}</p>
+          </div>
+          <div class="equipment-benefit">
+            <span class="mobile-label">Homeowner benefit</span>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <p>{item.benefit}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .diagnostic-equipment { position: relative; overflow: hidden; padding: 112px 0 120px; background: #f5f5f3; color: #1b1d1e; }
+  .equipment-inner { position: relative; z-index: 1; width: min(1260px, calc(100% - 64px)); margin: 0 auto; }
+  .equipment-bubbles { position: absolute; top: 18px; right: 2%; width: 340px; height: 250px; pointer-events: none; }
+  .equipment-bubbles span { position: absolute; display: block; border: 1px solid #f4512445; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff 0 4%, #fff6f1 22%, #ffd8c7 68%, #f7a887 100%); box-shadow: inset -9px -11px 20px #dc6d4428, inset 7px 8px 14px #fff, 0 14px 28px #c85f3517; animation: equipmentBubble 6s ease-in-out infinite alternate; }
+  .equipment-bubbles span:nth-child(1) { top: 8px; right: 55px; width: 98px; height: 98px; }
+  .equipment-bubbles span:nth-child(2) { top: 98px; right: 158px; width: 60px; height: 60px; animation-delay: -2s; }
+  .equipment-bubbles span:nth-child(3) { top: 126px; right: 24px; width: 112px; height: 112px; animation-delay: -3.5s; }
+  .equipment-bubbles span:nth-child(4) { top: 39px; right: 204px; width: 34px; height: 34px; animation-delay: -1s; }
+  .equipment-bubbles span:nth-child(5) { top: 192px; right: 143px; width: 23px; height: 23px; animation-delay: -4s; }
+  @keyframes equipmentBubble { to { transform: translateY(-8px); } }
+  .equipment-heading { position: relative; max-width: 930px; margin: 0 0 48px; }
+  .equipment-heading h2 { max-width: 850px; margin: 0; font-size: clamp(42px, 5vw, 66px); font-weight: 900; line-height: 1.03; letter-spacing: -.06em; }
+  .equipment-heading h2 span { color: #f45124; }
+  .equipment-heading p { max-width: 780px; margin: 22px 0 0; color: #4a5051; font-size: 18px; line-height: 1.58; }
+  .equipment-table { overflow: hidden; border: 1px solid #dcddda; border-radius: 18px 18px 72px 18px; background: #fff; box-shadow: 0 24px 48px #262c2b12; }
+  .equipment-table-head, .equipment-row { display: grid; grid-template-columns: minmax(230px, .82fr) minmax(0, 1.18fr) minmax(0, 1.1fr); column-gap: 28px; }
+  .equipment-table-head { padding: 18px 28px; background: #202426; color: #ff916f; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .equipment-row { align-items: center; min-height: 132px; padding: 20px 28px; border-bottom: 1px solid #e6e7e5; transition: background-color .25s ease; }
+  .equipment-row:nth-child(even) { background: #fbfbf9; }
+  .equipment-row:last-child { border-bottom: 0; }
+  .equipment-row:hover { background: #fff6f1; }
+  .equipment-name { display: flex; align-items: flex-start; gap: 14px; }
+  .equipment-index { display: grid; flex: 0 0 42px; place-items: center; width: 42px; height: 42px; border: 1px solid #f4512470; border-radius: 50%; background: #fff3ed; color: #e84a22; font-size: 13px; font-weight: 900; }
+  .equipment-name h3 { margin: 2px 0 0; font-size: 18px; font-weight: 900; line-height: 1.24; letter-spacing: -.025em; }
+  .equipment-description p { margin: 0; color: #53595a; font-size: 15px; line-height: 1.55; }
+  .equipment-benefit { display: flex; align-items: flex-start; gap: 11px; min-height: 80px; padding: 15px 16px; border: 1px solid #f4512422; border-radius: 12px 12px 26px 12px; background: #fff5ef; }
+  .equipment-benefit p { margin: 0; color: #333839; font-size: 14px; font-weight: 650; line-height: 1.5; }
+  .benefit-check { display: grid; flex: 0 0 22px; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #f45124; color: #fff; font-size: 13px; font-weight: 900; line-height: 1; }
+  .mobile-label { display: none; }
+  @media (max-width: 1000px) {
+    .equipment-table-head, .equipment-row { grid-template-columns: minmax(180px, .8fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; }
+    .equipment-table-head, .equipment-row { padding-right: 22px; padding-left: 22px; }
+    .equipment-name { gap: 10px; }
+    .equipment-index { flex-basis: 34px; width: 34px; height: 34px; }
+    .equipment-name h3 { font-size: 16px; }
+    .equipment-description p, .equipment-benefit p { font-size: 13px; }
+    .equipment-benefit { gap: 8px; padding: 12px; }
+  }
+  @media (max-width: 760px) {
+    .equipment-table { display: grid; gap: 13px; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .equipment-table-head { display: none; }
+    .equipment-row, .equipment-row:nth-child(even) { display: grid; grid-template-columns: 1fr; gap: 16px; min-height: 0; padding: 22px; border: 1px solid #dedfdd; border-radius: 15px 15px 44px 15px; background: #fff; }
+    .equipment-row:last-child { border-bottom: 1px solid #dedfdd; }
+    .equipment-row:hover { background: #fffaf7; }
+    .equipment-name h3 { font-size: 19px; }
+    .equipment-description, .equipment-benefit { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .equipment-description p { font-size: 14px; }
+    .mobile-label { display: block; color: #d74720; font-size: 10px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .equipment-benefit { grid-template-columns: auto 1fr; padding: 14px; }
+    .equipment-benefit .mobile-label { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .diagnostic-equipment { padding: 78px 0 84px; }
+    .equipment-inner { width: calc(100% - 34px); }
+    .equipment-heading { margin-bottom: 34px; }
+    .equipment-heading h2 { font-size: clamp(37px, 8.5vw, 51px); }
+    .equipment-heading p { font-size: 16px; }
+    .equipment-bubbles { top: 12px; right: -70px; transform: scale(.7); transform-origin: top right; }
+    .equipment-row, .equipment-row:nth-child(even) { padding: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .equipment-row, .equipment-bubbles span { transition: none; animation: none; }
+  }
+</style>

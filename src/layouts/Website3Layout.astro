@@ -1,0 +1,25 @@
+---
+const {
+  title = '24/7 Emergency Plumbing in Atlanta | Josh Emergency Plumbers',
+  description = 'Connect with emergency plumbing help across Metro Atlanta, day or night.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+  </head>
+  <body><slot /></body>
+</html>
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #fb5426; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

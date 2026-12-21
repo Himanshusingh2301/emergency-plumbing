@@ -1,13 +1,66 @@
 ---
-import SiteLayout from '../../../layouts/SiteLayout.astro';
-import GalleryBack from '../../../components/gallery/GalleryBack.astro';
+import Website3Layout from '../../../layouts/Website3Layout.astro';
+import Navbar from '../../../components/designs/website-3/Navbar.astro';
 import Hero from '../../../components/designs/website-3/Hero.astro';
-import Proof from '../../../components/designs/website-3/Proof.astro';
-import Services from '../../../components/designs/website-3/Services.astro';
-import FAQ from '../../../components/designs/website-3/FAQ.astro';
-import Close from '../../../components/designs/website-3/Close.astro';
+import FeatureBar from '../../../components/designs/website-3/FeatureBar.astro';
+import ApprovalPromise from '../../../components/designs/website-3/ApprovalPromise.astro';
+import PreparedComparison from '../../../components/designs/website-3/PreparedComparison.astro';
+import EmergencySigns from '../../../components/designs/website-3/EmergencySigns.astro';
+import WaterDamageClock from '../../../components/designs/website-3/WaterDamageClock.astro';
+import CoreServices from '../../../components/designs/website-3/CoreServices.astro';
+import AtlantaTriggers from '../../../components/designs/website-3/AtlantaTriggers.astro';
+import MetroCoverage from '../../../components/designs/website-3/MetroCoverage.astro';
+import DiagnosticEquipment from '../../../components/designs/website-3/DiagnosticEquipment.astro';
+import EmergencyDispatch from '../../../components/designs/website-3/EmergencyDispatch.astro';
+import AtlantaPricing from '../../../components/designs/website-3/AtlantaPricing.astro';
+import FirstTenMinutes from '../../../components/designs/website-3/FirstTenMinutes.astro';
+import EmergencyFaq from '../../../components/designs/website-3/EmergencyFaq.astro';
+import EmergencyCallWalkthrough from '../../../components/designs/website-3/EmergencyCallWalkthrough.astro';
+import EmergencyCallback from '../../../components/designs/website-3/EmergencyCallback.astro';
+import WebsiteFooter from '../../../components/designs/website-3/WebsiteFooter.astro';
 ---
-<SiteLayout title="Emergency Plumbing Austin TX | Pipeworks Pro" description="24/7 emergency plumbing in Austin, Texas. Request a licensed technician for leak detection, drain and sewer repair, water heaters, and flooding.">
-  <main id="top"><GalleryBack /><Hero /><Proof /><Services /><section class="area"><span>SERVICE AREA / GREATER AUSTIN, TEXAS</span><b>Austin · Round Rock · Cedar Park · Pflugerville</b><a href="tel:+18005550147">CONFIRM YOUR LOCATION ↗</a></section><FAQ /><Close /></main>
-</SiteLayout>
-<style>.area{padding:17px max(calc((100% - 1120px)/2),6vw);background:#273d49;color:#e6ece5;display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 8px Inter,sans-serif;letter-spacing:.07em}.area span{color:#abbab6}.area a{color:#f38a66;text-decoration:none}@media(max-width:650px){.area{padding:15px 18px;align-items:flex-start;flex-direction:column;font-size:7px;gap:8px}}</style>
+<Website3Layout>
+  <div class="top-shell">
+    <Navbar />
+    <main><Hero /></main>
+  </div>
+  <FeatureBar />
+  <ApprovalPromise />
+  <PreparedComparison />
+  <EmergencySigns />
+  <WaterDamageClock />
+  <CoreServices />
+  <AtlantaTriggers />
+  <MetroCoverage />
+  <DiagnosticEquipment />
+  <EmergencyDispatch />
+  <AtlantaPricing />
+  <FirstTenMinutes />
+  <EmergencyFaq />
+  <EmergencyCallWalkthrough />
+  <EmergencyCallback />
+  <WebsiteFooter />
+</Website3Layout>
+<style>
+  .top-shell {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 22px 22px 0 0;
+    background: #f5f5f3;
+  }
+  .top-shell::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -4%;
+    right: -14%;
+    width: 68%;
+    height: 140%;
+    border-radius: 55% 0 0 55% / 50%;
+    background: linear-gradient(132deg, #ff810d 5%, #fb5921 57%, #e9433b 100%);
+  }
+  @media (max-width: 700px) {
+    .top-shell::before { display: none; }
+  }
+</style>

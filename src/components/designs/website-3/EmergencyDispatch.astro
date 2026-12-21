@@ -1,0 +1,121 @@
+---
+const steps = [
+  {
+    title: 'Call & Stop the Water',
+    description: 'Call (404) XXX-XXXX any hour of the day or night. If water is actively flooding, our live dispatcher walks you to your main shutoff valve while we locate the nearest available specialist.',
+  },
+  {
+    title: 'Upfront Fee & Specialist Match',
+    description: 'You hear the exact standard or after-hours dispatch fee on the phone—and whether it applies toward the repair—before we dispatch a vetted, licensed local plumber.',
+  },
+  {
+    title: 'On-Site Inspection & Written Quote',
+    description: 'Your plumber diagnoses the root cause and gives you a written, flat-rate quote. No repair or add-on begins without your signature.',
+  },
+  {
+    title: 'Tested Repair & Documentation',
+    description: 'Every fix is pressure-tested or flow-tested before the plumber packs up, and you receive an itemized receipt built for Georgia homeowners insurance or City of Atlanta DWM leak-adjustment credits.',
+  },
+];
+---
+
+<section class="emergency-dispatch" id="emergency-dispatch" aria-labelledby="dispatch-title">
+  <div class="dispatch-inner">
+    <header class="dispatch-heading">
+      <h2 id="dispatch-title">How Our <span>4-Step</span> Emergency Dispatch Works</h2>
+    </header>
+
+    <ol class="dispatch-steps">
+      {steps.map((step, index) => (
+        <li class="dispatch-step">
+          <div class="step-marker">
+            <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="step-label">Step {index + 1}</span>
+          </div>
+          <div class="step-card">
+            <span class="step-watermark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <aside class="dispatch-callout">
+      <div class="callout-copy">
+        <span class="callout-overline">Need help now?</span>
+        <h3>Ready to get a vetted specialist on the way?</h3>
+        <p>Confirm your upfront dispatch fee in under a minute.</p>
+      </div>
+      <a href="tel:+1404XXXXXXX">
+        <span class="call-label">Call now</span>
+        <strong>(404) XXX-XXXX</strong>
+        <span class="call-arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="callout-bubbles" aria-hidden="true"><i></i><i></i><i></i></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .emergency-dispatch { overflow: hidden; padding: 112px 0 120px; background: #f5f5f3; color: #1b1d1e; }
+  .dispatch-inner { width: min(1260px, calc(100% - 64px)); margin: 0 auto; }
+  .dispatch-heading { max-width: 930px; margin: 0 auto 60px; text-align: center; }
+  .dispatch-heading h2 { margin: 0; font-size: clamp(42px, 5vw, 66px); font-weight: 900; line-height: 1.04; letter-spacing: -.06em; }
+  .dispatch-heading h2 span { color: #f45124; }
+  .dispatch-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .dispatch-steps::before { content: ''; position: absolute; top: 34px; right: 12.5%; left: 12.5%; height: 3px; background: linear-gradient(90deg, #f45124, #ffae83 72%, #f45124); }
+  .dispatch-step { position: relative; min-width: 0; }
+  .step-marker { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 9px; margin-bottom: 20px; }
+  .step-number { display: grid; place-items: center; width: 68px; height: 68px; border: 5px solid #fff; border-radius: 50%; background: #f45124; box-shadow: 0 0 0 1px #f45124, 0 9px 22px #b8492d38; color: #fff; font-size: 19px; font-weight: 900; transition: transform .25s ease, box-shadow .25s ease; }
+  .dispatch-step:hover .step-number { transform: translateY(-4px) scale(1.05); box-shadow: 0 0 0 1px #f45124, 0 13px 26px #b8492d52; }
+  .step-label { color: #d84a24; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .step-card { position: relative; min-height: 300px; padding: 27px 24px; overflow: hidden; border: 1px solid #e4e4e1; border-radius: 17px 17px 54px 17px; background: #f8f8f6; box-shadow: 0 14px 32px #2228200a; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .dispatch-step:hover .step-card { transform: translateY(-4px); border-color: #f4512466; box-shadow: 0 20px 38px #22282013; }
+  .step-watermark { position: absolute; top: 8px; right: 13px; color: #f451240c; font-size: 74px; font-weight: 900; line-height: 1; letter-spacing: -.08em; pointer-events: none; }
+  .step-card h3 { position: relative; max-width: 240px; margin: 0 0 17px; font-size: clamp(21px, 1.85vw, 26px); font-weight: 900; line-height: 1.12; letter-spacing: -.04em; }
+  .step-card p { position: relative; margin: 0; color: #4a5051; font-size: 14px; line-height: 1.58; }
+  .dispatch-callout { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 40px; padding: 31px 38px; overflow: hidden; border-radius: 22px 22px 76px 22px; background: linear-gradient(112deg, #f45124, #f06432 60%, #e74728); color: #fff; box-shadow: 0 20px 40px #bd482c30; }
+  .callout-copy { position: relative; z-index: 1; }
+  .callout-overline { display: block; margin-bottom: 7px; color: #ffe2d5; font-size: 10px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+  .callout-copy h3 { margin: 0; font-size: clamp(24px, 2.5vw, 34px); font-weight: 900; line-height: 1.1; letter-spacing: -.045em; }
+  .callout-copy p { margin: 9px 0 0; color: #fff0e8; font-size: 15px; }
+  .dispatch-callout > a { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 22px; min-width: 265px; padding: 15px 20px; border: 1px solid #ffffff50; border-radius: 15px; background: #202426; color: #fff; text-decoration: none; box-shadow: 0 10px 24px #a5321d30; transition: transform .25s ease, background-color .25s ease; }
+  .dispatch-callout > a:hover { transform: translateY(-3px); background: #15191a; }
+  .call-label { grid-column: 1; color: #ff9a79; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .dispatch-callout > a strong { grid-column: 1; margin-top: 3px; font-size: 19px; }
+  .call-arrow { grid-column: 2; grid-row: 1 / span 2; font-size: 26px; }
+  .dispatch-callout > a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .callout-bubbles i { position: absolute; display: block; border: 1px solid #ffffff35; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ffffff55, #ffffff0a 70%); }
+  .callout-bubbles i:nth-child(1) { top: -35px; right: 295px; width: 110px; height: 110px; }
+  .callout-bubbles i:nth-child(2) { right: 245px; bottom: -34px; width: 80px; height: 80px; }
+  .callout-bubbles i:nth-child(3) { top: 16px; right: 260px; width: 22px; height: 22px; }
+  @media (max-width: 1050px) {
+    .dispatch-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+    .dispatch-steps::before { display: none; }
+    .step-marker { flex-direction: row; justify-content: flex-start; margin: 0 0 12px 8px; }
+    .step-number { width: 56px; height: 56px; border-width: 4px; }
+    .step-card { min-height: 250px; }
+  }
+  @media (max-width: 700px) {
+    .emergency-dispatch { padding: 78px 0 88px; }
+    .dispatch-inner { width: calc(100% - 36px); }
+    .dispatch-heading { margin-bottom: 38px; text-align: left; }
+    .dispatch-heading h2 { font-size: clamp(37px, 8.5vw, 51px); }
+    .dispatch-steps { grid-template-columns: 1fr; gap: 18px; }
+    .dispatch-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 13px; align-items: start; }
+    .step-marker { display: flex; margin: 8px 0 0; }
+    .step-number { width: 48px; height: 48px; border-width: 3px; font-size: 15px; }
+    .step-label { display: none; }
+    .step-card { min-height: 0; padding: 22px 20px 23px; border-radius: 14px 14px 42px 14px; }
+    .step-card h3 { font-size: 22px; }
+    .dispatch-callout { align-items: stretch; flex-direction: column; gap: 22px; margin-top: 27px; padding: 27px 23px; border-radius: 18px 18px 55px 18px; }
+    .dispatch-callout > a { min-width: 0; width: 100%; }
+    .callout-bubbles i:nth-child(1) { right: -24px; }
+    .callout-bubbles i:nth-child(2) { right: 28px; }
+    .callout-bubbles i:nth-child(3) { right: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step-number, .step-card, .dispatch-callout > a { transition: none; }
+  }
+</style>

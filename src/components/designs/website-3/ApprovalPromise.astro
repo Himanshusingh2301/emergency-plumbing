@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import approvalPhoto from './images/approval-promise.png';
+
+const steps = [
+  {
+    title: 'Upfront Dispatch Fee on the Phone',
+    description: 'Before anyone heads to your home, you hear the exact standard or after-hours dispatch fee—and whether that fee credits toward your repair.',
+  },
+  {
+    title: 'Written Flat-Rate Quote Before Work Starts',
+    description: 'Your Georgia-licensed specialist inspects the problem and hands you a written, itemized quote. No repair, extra diagnostics, or specialty add-on begins without your signature.',
+  },
+  {
+    title: 'Tested Fix + Paperwork That Protects You',
+    description: 'Every repair is pressure-tested or flow-tested before the plumber leaves, and you receive a clear written receipt ready for Georgia homeowners insurance or City of Atlanta DWM leak-adjustment credits.',
+  },
+];
+---
+
+<section class="approval-section" id="approval-promise" aria-labelledby="approval-title">
+  <div class="approval-inner">
+    <header class="approval-heading">
+      <h2 id="approval-title">Our 3-Step <span>No-Surprise</span> Approval Promise</h2>
+      <p>Most homeowners hate calling an emergency plumber because they fear a blank check at 2 AM. <strong>Josh Emergency Plumbers</strong> removes that guesswork with three clear checkpoints before you pay for a repair:</p>
+    </header>
+
+    <div class="approval-layout">
+      <div class="approval-visual">
+        <div class="photo-frame">
+          <Image
+            src={approvalPhoto}
+            alt="Plumber reviewing a written repair quote with a homeowner"
+            format="webp"
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 700px) 100vw, 48vw"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <ol class="approval-list">
+        {steps.map((step, index) => (
+          <li class="approval-step">
+            <span class="step-number" aria-hidden="true">0{index + 1}</span>
+            <div class="step-copy">
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .approval-section { padding: 95px 0 120px; background: #fff; color: #171717; }
+  .approval-inner { width: min(1280px, calc(100% - 12vw)); margin: 0 auto; }
+  .approval-heading { display: grid; grid-template-columns: 1fr .78fr; align-items: end; gap: 65px; margin-bottom: 62px; }
+  .approval-heading h2 { max-width: 720px; margin: 0; font-size: clamp(42px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.055em; }
+  .approval-heading h2 span { color: #f45124; }
+  .approval-heading p { max-width: 510px; margin: 0 0 3px; color: #383a3b; font-size: 17px; line-height: 1.6; }
+  .approval-heading strong { color: #151719; }
+  .approval-layout { display: grid; grid-template-columns: .95fr 1.05fr; align-items: stretch; gap: clamp(52px, 6vw, 95px); }
+  .approval-visual { position: relative; min-height: 675px; }
+  .approval-visual::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    right: 25px;
+    bottom: 27px;
+    left: -24px;
+    border-radius: 48% 30px 42% 30px / 35% 30px 42% 30px;
+    background: linear-gradient(155deg, #ff831b, #f45124 68%, #e94528);
+  }
+  .approval-visual::after {
+    content: '';
+    position: absolute;
+    right: -34px;
+    bottom: 28px;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 28% 22%, #ffb36f, #f45124 58%, #df3f1e);
+    box-shadow: inset -12px -14px 22px #b9321b4d, inset 8px 9px 16px #ffffff55, 0 14px 27px #ad3c2038;
+    pointer-events: none;
+  }
+  .photo-frame { position: absolute; inset: 0 0 0 22px; overflow: hidden; border-radius: 36px 36px 150px 36px; box-shadow: 0 30px 50px #1b1d2026; }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 66% center; transition: transform .7s ease; }
+  .approval-visual:hover img { transform: scale(1.04); }
+  .approval-list { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .approval-list::before { content: ''; position: absolute; top: 68px; bottom: 68px; left: 27px; width: 2px; background: linear-gradient(#f45124, #f4512452); }
+  .approval-step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 25px; padding: 27px 0; border-bottom: 1px solid #e8e6e3; }
+  .approval-step:last-child { border-bottom: 0; }
+  .step-number { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid #f45124; border-radius: 50%; background: #fff; color: #e94b21; font-size: 16px; font-weight: 900; transition: background-color .3s ease, color .3s ease, transform .3s ease; }
+  .approval-step:hover .step-number { transform: scale(1.08); background: #f45124; color: #fff; }
+  .step-copy { transition: transform .3s ease; }
+  .approval-step:hover .step-copy { transform: translateX(5px); }
+  .step-copy h3 { max-width: 530px; margin: 0 0 10px; font-size: clamp(22px, 1.8vw, 27px); line-height: 1.16; letter-spacing: -.038em; transition: color .3s ease; }
+  .approval-step:hover h3 { color: #e94b21; }
+  .step-copy p { max-width: 560px; margin: 0; color: #3d4142; font-size: 16px; line-height: 1.55; }
+  @media (max-width: 1100px) {
+    .approval-heading { grid-template-columns: 1fr; gap: 20px; }
+    .approval-heading p { max-width: 760px; }
+    .approval-layout { gap: 45px; }
+    .approval-visual { min-height: 700px; }
+    .step-copy h3 { font-size: 22px; }
+  }
+  @media (max-width: 800px) {
+    .approval-layout { grid-template-columns: 1fr; gap: 55px; }
+    .approval-visual { min-height: 470px; }
+    .photo-frame img { object-position: center 45%; }
+    .approval-list { max-width: 680px; }
+  }
+  @media (max-width: 700px) {
+    .approval-section { padding: 78px 0 90px; }
+    .approval-inner { width: calc(100% - 40px); }
+    .approval-heading { margin-bottom: 45px; }
+    .approval-heading h2 { font-size: clamp(38px, 8vw, 52px); }
+    .approval-heading p { font-size: 16px; }
+    .approval-visual { min-height: 370px; }
+    .approval-visual::before { left: -12px; top: -13px; right: 12px; bottom: 14px; }
+    .approval-visual::after { right: -14px; width: 65px; height: 65px; }
+    .photo-frame { left: 12px; border-radius: 26px 26px 95px 26px; }
+    .approval-layout { gap: 40px; }
+    .approval-step { grid-template-columns: 46px minmax(0, 1fr); gap: 15px; padding: 25px 0; }
+    .approval-list::before { left: 22px; top: 60px; bottom: 60px; }
+    .step-number { width: 46px; height: 46px; font-size: 14px; }
+    .step-copy h3 { font-size: 21px; }
+    .step-copy p { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-frame img, .step-number, .step-copy, .step-copy h3 { transition: none; }
+    .approval-visual:hover img, .approval-step:hover .step-number, .approval-step:hover .step-copy { transform: none; }
+  }
+</style>

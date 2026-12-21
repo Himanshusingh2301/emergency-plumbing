@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import atlantaLinePhoto from './images/atlanta-red-clay-line.png';
+
+const triggers = [
+  {
+    id: 'trigger-clay',
+    title: 'Georgia Red Clay Soil Shifting',
+    description: 'Heavy summer storms soak Atlanta’s dense red clay, and dry spells shrink it. That constant expansion and contraction bends underground main water lines and cracks rigid sewer laterals.',
+  },
+  {
+    id: 'trigger-pipes',
+    title: 'Aging Intown Pipes & 1980s–90s Polybutylene (PB)',
+    description: 'Historic intown homes often still run on corroded galvanized supply lines and brittle cast-iron sewer stacks, while thousands of 1980s–1990s Metro Atlanta homes contain gray polybutylene (PB) pipes prone to sudden splits.',
+  },
+  {
+    id: 'trigger-roots',
+    title: 'Mature Oak & Pine Roots + Sudden Cold Snaps',
+    description: 'Atlanta’s “City in a Forest” tree roots hunt for moisture inside tiny sewer joint cracks—and brief January freezes burst exposed crawlspace and exterior-wall pipes not built for northern winters.',
+  },
+];
+---
+
+<section class="atlanta-triggers" id="atlanta-plumbing-triggers" aria-labelledby="triggers-title">
+  <div class="triggers-inner">
+    <header class="triggers-heading">
+      <h2 id="triggers-title">Why Plumbing Emergencies Happen <span>Across Metro Atlanta</span></h2>
+      <p>Atlanta’s soil, tree canopy, and mix of historic and boom-era homes put constant stress on residential plumbing. Knowing what fails in your part of the metro helps your plumber bring the right parts on the first trip.</p>
+    </header>
+
+    <figure class="triggers-visual">
+      <Image
+        src={atlantaLinePhoto}
+        alt="Exposed residential water line in Georgia red clay near an Atlanta brick home and mature oak trees"
+        format="webp"
+        widths={[800, 1400, 2000]}
+        sizes="100vw"
+        loading="lazy"
+      />
+      <a class="hotspot hotspot-clay" href="#trigger-clay" aria-label="Read about Georgia red clay soil shifting">01</a>
+      <a class="hotspot hotspot-pipes" href="#trigger-pipes" aria-label="Read about aging intown pipes">02</a>
+      <a class="hotspot hotspot-roots" href="#trigger-roots" aria-label="Read about roots and cold snaps">03</a>
+    </figure>
+
+    <div class="triggers-content">
+      <p class="triggers-label">The Big 3 Atlanta Plumbing Triggers</p>
+      <ol class="triggers-list">
+        {triggers.map((trigger, index) => (
+          <li class="trigger" id={trigger.id}>
+            <span class="trigger-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{trigger.title}</h3>
+            <p>{trigger.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .atlanta-triggers { overflow: hidden; padding: 112px 0 124px; background: #f5f5f3; color: #1b1d1e; }
+  .triggers-inner { width: min(1260px, calc(100% - 64px)); margin: 0 auto; }
+  .triggers-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: end; gap: 58px; margin-bottom: 58px; }
+  .triggers-heading h2 { max-width: 780px; margin: 0; font-size: clamp(43px, 5vw, 67px); font-weight: 900; line-height: 1.04; letter-spacing: -.06em; }
+  .triggers-heading h2 span { color: #f45124; }
+  .triggers-heading p { max-width: 500px; margin: 0 0 5px; color: #3f4446; font-size: 19px; line-height: 1.55; }
+  .triggers-visual { position: relative; height: clamp(370px, 38vw, 500px); margin: 0; overflow: hidden; border-radius: 16px 82px 16px 16px; background: #783b2a; }
+  .triggers-visual::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #15171544); pointer-events: none; }
+  .triggers-visual :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 56%; transition: transform .6s cubic-bezier(.2,.75,.2,1); }
+  .triggers-visual:hover :global(img) { transform: scale(1.025); }
+  .hotspot { position: absolute; z-index: 2; display: grid; place-items: center; width: 72px; height: 72px; border: 3px solid #fff; border-radius: 50%; background: #f45124; box-shadow: 0 0 0 8px #f4512455, 0 10px 25px #0007; color: #fff; font-size: 21px; font-weight: 900; text-decoration: none; transform: translate(-50%, -50%); transition: transform .25s ease, box-shadow .25s ease; }
+  .hotspot:hover, .hotspot:focus-visible { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 12px #f4512470, 0 14px 28px #0007; }
+  .hotspot:focus-visible { outline: 3px solid #fff; outline-offset: 13px; }
+  .hotspot-clay { top: 72%; left: 20%; }
+  .hotspot-pipes { top: 31%; left: 49%; }
+  .hotspot-roots { top: 22%; left: 80%; }
+  .triggers-label { margin: 45px 0 20px; color: #e84a22; font-size: 13px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+  .triggers-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 4px solid #f45124; }
+  .trigger { min-width: 0; padding: 27px 28px 12px 0; scroll-margin-top: 30px; transition: background-color .25s ease, padding-left .25s ease; }
+  .trigger + .trigger { padding-left: 28px; border-left: 1px solid #d9dbda; }
+  .trigger:hover, .trigger:target { background: #fff6f1; }
+  .trigger-number { display: block; margin-bottom: 15px; color: #f45124; font-size: 47px; font-weight: 900; line-height: 1; letter-spacing: -.08em; }
+  .trigger h3 { max-width: 370px; margin: 0 0 12px; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.13; letter-spacing: -.04em; }
+  .trigger p { max-width: 390px; margin: 0; color: #3d4243; font-size: 17px; line-height: 1.54; }
+  .atlanta-triggers:has(.trigger:nth-child(1):hover) .hotspot-clay,
+  .atlanta-triggers:has(.trigger:nth-child(2):hover) .hotspot-pipes,
+  .atlanta-triggers:has(.trigger:nth-child(3):hover) .hotspot-roots { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 12px #f4512470, 0 14px 28px #0007; }
+  @media (max-width: 1050px) {
+    .triggers-heading { grid-template-columns: 1fr; gap: 22px; }
+    .triggers-heading p { max-width: 760px; }
+    .trigger { padding-right: 20px; }
+    .trigger + .trigger { padding-left: 20px; }
+    .trigger h3 { font-size: 25px; }
+    .trigger p { font-size: 16px; }
+  }
+  @media (max-width: 820px) {
+    .triggers-visual { height: auto; aspect-ratio: 1.6; }
+    .triggers-list { grid-template-columns: 1fr; }
+    .trigger, .trigger + .trigger { padding: 25px 0 28px; border-left: 0; border-bottom: 1px solid #d9dbda; }
+    .trigger-number { margin-bottom: 10px; }
+    .trigger h3, .trigger p { max-width: 740px; }
+  }
+  @media (max-width: 600px) {
+    .atlanta-triggers { padding: 76px 0 86px; }
+    .triggers-inner { width: calc(100% - 34px); }
+    .triggers-heading { margin-bottom: 38px; }
+    .triggers-heading h2 { font-size: clamp(37px, 8.5vw, 51px); }
+    .triggers-heading p { font-size: 17px; }
+    .triggers-visual { border-radius: 12px 55px 12px 12px; aspect-ratio: 1.15; }
+    .hotspot { width: 53px; height: 53px; border-width: 2px; box-shadow: 0 0 0 5px #f4512455, 0 8px 18px #0007; font-size: 16px; }
+    .hotspot-clay { top: 75%; left: 19%; }
+    .hotspot-pipes { top: 36%; left: 51%; }
+    .hotspot-roots { top: 21%; left: 79%; }
+    .triggers-label { margin-top: 35px; font-size: 11px; }
+    .trigger-number { font-size: 39px; }
+    .trigger h3 { font-size: 25px; }
+    .trigger p { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .triggers-visual :global(img), .hotspot, .trigger { transition: none; }
+    .triggers-visual:hover :global(img) { transform: none; }
+    .hotspot:hover, .hotspot:focus-visible, .atlanta-triggers:has(.trigger:nth-child(1):hover) .hotspot-clay, .atlanta-triggers:has(.trigger:nth-child(2):hover) .hotspot-pipes, .atlanta-triggers:has(.trigger:nth-child(3):hover) .hotspot-roots { transform: translate(-50%, -50%); }
+  }
+</style>

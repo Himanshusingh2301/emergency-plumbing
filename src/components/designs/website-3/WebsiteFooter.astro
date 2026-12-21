@@ -1,0 +1,91 @@
+<footer class="website-footer" aria-label="Josh Emergency Plumbers footer">
+  <div class="footer-inner">
+    <div class="footer-columns">
+      <div class="footer-brand-column">
+        <a class="footer-brand" href="#home" aria-label="Josh Emergency Plumbers, back to top">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 1 29 10 39 5 37 16 47 20 38 25 45 35 34 34 30 45 23 37 14 45 13 34 2 32 10 24 2 16 13 15 15 4 23 11Z" fill="currentColor"/>
+            <circle cx="24" cy="24" r="7" fill="#202426"/>
+          </svg>
+          <span><strong>JOSH</strong><small>EMERGENCY PLUMBERS</small></span>
+        </a>
+        <p>24/7 emergency plumbing connections across Atlanta and Metro Atlanta.</p>
+        <a class="footer-phone" href="tel:+1404XXXXXXX">Call (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <h2>Explore</h2>
+        <a href="#home">Home</a>
+        <a href="#core-services">Services</a>
+        <a href="#metro-coverage">Service areas</a>
+        <a href="#atlanta-pricing">Pricing</a>
+        <a href="#emergency-faq">FAQs</a>
+        <a href="#emergency-callback">Contact</a>
+      </nav>
+
+      <section class="footer-disclosure" aria-labelledby="partner-disclosure-title">
+        <h2 id="partner-disclosure-title">Partner Disclosure</h2>
+        <p>Josh Emergency Plumbers is a 24/7 emergency plumbing connection service for homeowners in Atlanta, GA and Metro Atlanta (Fulton, DeKalb, Cobb, and Gwinnett counties). We are not a direct plumbing contractor; we connect homeowners with vetted, independent, Georgia-licensed Master and Journeyman plumbing specialists. Independent local partners set their own dispatch fees, repair pricing, and warranties. All repair quotes are provided in writing on site before work begins.</p>
+      </section>
+    </div>
+
+    <div class="footer-bottom">
+      <span><i aria-hidden="true"></i> 24/7 ATLANTA EMERGENCY CONNECTION SERVICE</span>
+      <a href="#home">Back to top <b aria-hidden="true">↑</b></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .website-footer { border-top: 5px solid #f45124; background: #202426; color: #fff; }
+  .footer-inner { width: min(1260px, calc(100% - 64px)); margin: 0 auto; }
+  .footer-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, .55fr) minmax(0, 1.45fr); gap: clamp(35px, 5vw, 75px); padding: 66px 0 61px; }
+  .footer-brand-column { min-width: 0; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+  .footer-brand svg { width: 40px; height: 40px; color: #f45124; }
+  .footer-brand > span { display: grid; gap: 4px; }
+  .footer-brand strong { font-size: 24px; font-weight: 900; line-height: 1; letter-spacing: -.06em; }
+  .footer-brand small { color: #bbc1c0; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+  .footer-brand-column > p { max-width: 290px; margin: 21px 0 19px; color: #c4c9c8; font-size: 14px; line-height: 1.6; }
+  .footer-phone { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 6px; border-bottom: 1px solid #ff784d; color: #fff; font-size: 14px; font-weight: 850; text-decoration: none; transition: color .22s ease, gap .22s ease; }
+  .footer-phone span { color: #ff916f; font-size: 18px; }
+  .footer-phone:hover { gap: 17px; color: #ffb49a; }
+  .footer-links, .footer-disclosure { min-width: 0; padding-top: 6px; }
+  .footer-links h2, .footer-disclosure h2 { margin: 0 0 19px; color: #fff; font-size: 15px; font-weight: 900; letter-spacing: -.02em; }
+  .footer-links { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; }
+  .footer-links h2 { margin-bottom: 4px; }
+  .footer-links a { color: #c4c9c8; font-size: 13px; text-decoration: none; transition: color .22s ease, transform .22s ease; }
+  .footer-links a:hover { color: #ff9a79; transform: translateX(3px); }
+  .footer-disclosure h2 { display: flex; align-items: center; gap: 11px; }
+  .footer-disclosure h2::before { content: ''; width: 26px; height: 3px; background: #f45124; }
+  .footer-disclosure p { margin: 0; color: #c4c9c8; font-size: 13px; line-height: 1.7; }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; border-top: 1px solid #ffffff27; }
+  .footer-bottom > span { color: #aeb8b7; font-size: 9px; font-weight: 900; letter-spacing: .13em; }
+  .footer-bottom i { display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: #ff6334; box-shadow: 0 0 0 4px #f4512422; }
+  .footer-bottom a { color: #e8ebea; font-size: 12px; font-weight: 750; text-decoration: none; transition: color .2s ease; }
+  .footer-bottom a b { margin-left: 8px; color: #ff916f; font-size: 16px; }
+  .footer-bottom a:hover { color: #ffad96; }
+  .website-footer a:focus-visible { outline: 2px solid #ff9a79; outline-offset: 4px; }
+  @media (max-width: 900px) {
+    .footer-columns { grid-template-columns: minmax(0, 1fr) minmax(150px, .65fr); gap: 42px; }
+    .footer-disclosure { grid-column: 1 / -1; padding-top: 27px; border-top: 1px solid #ffffff27; }
+  }
+  @media (max-width: 600px) {
+    .footer-inner { width: calc(100% - 36px); }
+    .footer-columns { grid-template-columns: 1fr 1fr; gap: 30px 22px; padding: 48px 0; }
+    .footer-brand-column { grid-column: 1 / -1; padding-bottom: 25px; border-bottom: 1px solid #ffffff27; }
+    .footer-disclosure { grid-column: 1 / -1; padding-top: 25px; }
+    .footer-bottom { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; padding: 20px 0 23px; }
+    .footer-bottom > span { font-size: 8px; }
+  }
+  @media (max-width: 420px) {
+    .footer-columns { grid-template-columns: 1fr; gap: 26px; }
+    .footer-brand-column, .footer-disclosure { grid-column: 1; }
+    .footer-links { padding-bottom: 25px; border-bottom: 1px solid #ffffff27; }
+    .footer-disclosure { padding-top: 0; border-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-phone, .footer-links a, .footer-bottom a { transition: none; }
+    .footer-links a:hover { transform: none; }
+  }
+</style>

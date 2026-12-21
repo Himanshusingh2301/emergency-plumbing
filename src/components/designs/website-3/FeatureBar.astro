@@ -1,0 +1,212 @@
+---
+const features = [
+  {
+    title: '24/7 Live Dispatch',
+    description: 'Real people answer day, night, weekends, and holidays across Metro Atlanta.',
+  },
+  {
+    title: 'Georgia-Licensed Plumbers',
+    description: 'Vetted independent Master and Journeyman plumbers licensed by the State of Georgia.',
+  },
+  {
+    title: 'Upfront Fee & Quote Gate',
+    description: 'Dispatch fee stated on the phone; written repair quote approved before work starts.',
+  },
+  {
+    title: 'Insurance & DWM-Ready',
+    description: 'Itemized paid invoices built for Georgia homeowners insurance and City of Atlanta DWM leak credits.',
+  },
+];
+---
+
+<section class="bubble-section" aria-labelledby="bubble-title">
+  <div class="bubble-inner">
+    <div class="section-intro">
+      <h2 id="bubble-title">Clarity from the first call.</h2>
+    </div>
+
+    <div class="bubble-row">
+      {features.map((feature, index) => (
+        <article class="feature-bubble" style={`--bubble-delay: ${index * -0.6}s`}>
+          <span class="bubble-number" aria-hidden="true">0{index + 1}</span>
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="answer-cluster" aria-labelledby="quick-answer-title">
+      <div class="question-bubble">
+        <span class="question-label">QUICK ANSWER</span>
+        <h2 id="quick-answer-title">Need an emergency plumber in Atlanta right now?</h2>
+      </div>
+      <div class="answer-bubble">
+        <p>Call <strong>Josh Emergency Plumbers</strong> at <strong>(404) XXX-XXXX</strong> 24/7 for burst pipes, main sewer backups, leaking water heaters, and underground water line breaks. We match you with a vetted, licensed local plumber with upfront dispatch fees and written flat-rate quotes before work begins.</p>
+        <a href="tel:+1404XXXXXXX">Call (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bubble-section { overflow: hidden; padding: 90px 0 115px; background: #fff; color: #171717; }
+  .bubble-inner { width: min(1300px, calc(100% - 8vw)); margin: 0 auto; }
+  .section-intro { margin: 0 0 52px; text-align: center; }
+  .section-intro h2 { margin: 0; font-size: clamp(36px, 4vw, 55px); line-height: 1.08; letter-spacing: -.055em; }
+  .bubble-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .feature-bubble {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 30px;
+    border: 1px solid #ffbea4;
+    border-radius: 50%;
+    background: radial-gradient(circle at 28% 15%, #fff 0%, #fffaf7 28%, #ffede3 67%, #f7d4c4 100%);
+    box-shadow: inset -16px -18px 32px #dc6d4430, inset 12px 14px 26px #fff, 0 21px 38px #c85f3519;
+    text-align: center;
+    animation: bubbleFloat 5s ease-in-out infinite;
+    animation-delay: var(--bubble-delay);
+    transition: border-color .3s ease, background .3s ease, box-shadow .3s ease, scale .3s ease;
+  }
+  .feature-bubble:nth-child(even) { margin-top: 34px; }
+  .feature-bubble::before {
+    content: '';
+    position: absolute;
+    top: 11%;
+    left: 21%;
+    width: 28%;
+    height: 12%;
+    border-radius: 50%;
+    background: #ffffffad;
+    filter: blur(9px);
+    transform: rotate(-25deg);
+    pointer-events: none;
+  }
+  .feature-bubble::after {
+    content: '';
+    position: absolute;
+    right: 11%;
+    bottom: 8%;
+    width: 21px;
+    height: 21px;
+    border: 1px solid #f9ad8a;
+    border-radius: 50%;
+    background: #fff9f5;
+    box-shadow: 14px 18px 0 -7px #f7aa86;
+    transition: transform .35s ease;
+  }
+  .feature-bubble:hover {
+    scale: 1.055;
+    border-color: #f45124;
+    background: radial-gradient(circle at 28% 15%, #fff 0%, #fff3ec 26%, #ffd8c7 76%, #ffc0a8 100%);
+    box-shadow: inset -20px -20px 35px #dc6d4445, inset 12px 14px 26px #fff, 0 30px 50px #c85f3540;
+    animation-play-state: paused;
+  }
+  .feature-bubble:hover::after { transform: translate(9px, 9px) scale(1.3); }
+  .bubble-number { position: relative; z-index: 1; margin-bottom: 10px; color: #ed4e23; font-size: 14px; font-weight: 900; letter-spacing: .12em; }
+  .feature-bubble h3 { position: relative; z-index: 1; max-width: 225px; margin: 0; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.13; letter-spacing: -.04em; }
+  .feature-bubble p { position: relative; z-index: 1; max-width: 225px; margin: 11px 0 0; color: #3b3531; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.38; }
+  .answer-cluster { position: relative; display: flex; align-items: center; min-height: 420px; margin-top: 76px; }
+  .question-bubble {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 0 0 370px;
+    flex-direction: column;
+    justify-content: center;
+    width: 370px;
+    height: 370px;
+    padding: 55px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 26% 16%, #ff8554, #f45124 56%, #db3f1c 100%);
+    box-shadow: inset -18px -20px 30px #bc371a4a, inset 10px 12px 20px #ffffff38, 0 25px 45px #ad3c2038;
+    color: #fff;
+    transform: translateX(32px);
+    transition: transform .35s ease;
+  }
+  .answer-cluster:hover .question-bubble { transform: translate(32px, -7px); }
+  .question-label { font-size: 12px; font-weight: 900; letter-spacing: .17em; }
+  .question-bubble h2 { margin: 19px 0 0; font-size: clamp(30px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -.05em; }
+  .answer-bubble {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 345px;
+    padding: 55px 80px 55px 110px;
+    border-radius: 50% / 50%;
+    background: #1b1d1f;
+    box-shadow: 0 25px 50px #18191b1c;
+    color: #fff;
+  }
+  .answer-bubble::before { content: ''; position: absolute; top: 12%; right: 11%; width: 46px; height: 46px; border: 1px solid #ffffff38; border-radius: 50%; }
+  .answer-bubble p { position: relative; z-index: 1; max-width: 660px; margin: 0; color: #e9e9e8; font-size: 17px; line-height: 1.58; }
+  .answer-bubble strong { color: #fff; }
+  .answer-bubble a {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 22px;
+    margin-top: 22px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: #f45124;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: transform .25s ease, background-color .25s ease;
+  }
+  .answer-bubble a:hover { transform: translateY(-3px); background: #ff7143; }
+  .answer-bubble a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  @keyframes bubbleFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+  @media (max-width: 1160px) {
+    .bubble-row { grid-template-columns: repeat(2, minmax(0, 370px)); justify-content: center; gap: 18px 26px; }
+    .feature-bubble h3 { font-size: 22px; }
+    .feature-bubble p { font-size: 16px; }
+    .answer-cluster { margin-top: 65px; }
+    .question-bubble { flex-basis: 320px; width: 320px; height: 320px; padding: 47px; }
+    .answer-bubble { padding-right: 60px; }
+  }
+  @media (max-width: 850px) {
+    .answer-cluster { flex-direction: column; min-height: 0; margin-top: 80px; }
+    .question-bubble { flex: none; transform: none; }
+    .answer-cluster:hover .question-bubble { transform: translateY(-7px); }
+    .answer-bubble { width: 100%; min-height: 0; margin-top: -25px; padding: 80px 70px 55px; border-radius: 38% 38% 31% 31% / 14% 14% 13% 13%; }
+  }
+  @media (max-width: 650px) {
+    .bubble-section { padding: 75px 0 85px; }
+    .bubble-inner { width: calc(100% - 36px); }
+    .section-intro { margin-bottom: 38px; }
+    .bubble-row { grid-template-columns: minmax(0, 380px); gap: 24px; }
+    .feature-bubble:nth-child(even) { margin-top: 0; }
+    .feature-bubble { width: min(100%, 380px); justify-self: center; padding: 35px; }
+    .feature-bubble h3 { font-size: 21px; }
+    .feature-bubble p { font-size: 16px; }
+    .answer-cluster { margin-top: 65px; }
+    .question-bubble { width: 300px; height: 300px; padding: 43px; }
+    .question-bubble h2 { font-size: 31px; }
+    .answer-bubble { padding: 75px 30px 45px; border-radius: 38% 38% 26% 26% / 10% 10% 7% 7%; }
+    .answer-bubble p { font-size: 16px; }
+  }
+  @media (max-width: 360px) {
+    .feature-bubble { padding: 29px; }
+    .feature-bubble p { font-size: 15px; }
+    .question-bubble { width: 280px; height: 280px; }
+    .question-bubble h2 { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .feature-bubble { animation: none; }
+    .feature-bubble, .feature-bubble::after, .question-bubble, .answer-bubble a { transition: none; }
+    .feature-bubble:hover { scale: 1; }
+    .answer-cluster:hover .question-bubble, .answer-bubble a:hover { transform: none; }
+  }
+</style>
